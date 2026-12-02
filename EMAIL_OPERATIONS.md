@@ -150,3 +150,15 @@ node scripts/send-corporate-email.mjs --status <email_id>
 2. **Лимит вложений:** максимум 10 МБ с учётом Base64-кодирования (~7.5 МБ исходного файла).
 3. **Хранение входящей переписки:** проект не хранит входящие письма в БД (используется Cloudflare Email Routing + корпоративный почтовый ящик).
 4. **DMARC (`_dmarc.corebitsystems.io`):** сейчас установлен `p=none; adkim=s; aspf=s`. Выравнивание проходит за счёт строгого DKIM (`adkim=s`); перед переходом на `p=quarantine`/`p=reject` следует проанализировать DMARC-отчёты.
+
+---
+
+## 11. Журнал подтверждённых тестов доставки
+- **2026-12-02 — Контролируемая корпоративная отправка (ChatGPT + Resend):**
+  - `From`: `Corebit Studio <corebitstudio@corebitsystems.io>`
+  - `To`: `corebitsystems.office@gmail.com`
+  - `Reply-To`: `corebitstudio@corebitsystems.io`
+  - `Subject`: `Corebit Studio — Corporate Email Verification`
+  - `Email ID`: `01a2356d-d02c-77c9-9748-43256fd7204f`
+  - `Resend status`: **DELIVERED**
+  - *Примечание:* проверка заголовков `SPF`/`DKIM`/`DMARC` во входящем письме и обратного ответа через Cloudflare Email Routing выполняется владельцем в почтовом ящике.
