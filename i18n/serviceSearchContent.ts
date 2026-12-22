@@ -7,6 +7,7 @@ type ServiceId = (typeof serviceSearchIds)[number];
 type ServiceCopy = [title: string, description: string, question: string, answer: string];
 
 const serviceByProject: Partial<Record<ProjectReferenceId, ServiceId>> = {
+  polako: 'tivat',
   'umami-bistro': 'budva_restoran',
   'shift-drive': 'podgorica_sto',
 };

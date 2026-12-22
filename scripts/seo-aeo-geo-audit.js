@@ -10,7 +10,7 @@ const logoPath = '/apple-icon.png';
 const languages = { en: 'en', ru: 'ru', cnr: 'sr-ME', srb: 'sr-RS', sq: 'sq-AL' };
 const socialLocales = { en: 'en_US', ru: 'ru_RU', cnr: 'sr_ME', srb: 'sr_RS', sq: 'sq_AL' };
 const policySlugs = ['privacy-policy', 'cookie-policy', 'terms-of-service'];
-const projects = ['cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'];
+const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'];
 const priorityServices = [
   { id: 'budva_restoran', project: 'umami-bistro' },
   { id: 'podgorica_sto', project: 'shift-drive' },

@@ -49,8 +49,12 @@
   },
   "portfolio": {
     "title": "Selected projects",
-    "subtitle": "See how reservations, appointments and online orders work in our projects.",
+    "subtitle": "Delivered websites, web platforms and interactive solutions — from brief to launch.",
     "items": {
+      "polako": {
+        "title": "POLAKO",
+        "desc": "A multilingual web platform built for POLAKO, a practical Montenegro guide for travellers and residents."
+      },
       "cupertino-roast": {
         "title": "Cupertino Roast",
         "desc": "A website and interactive menu for an artisan coffee house."
@@ -127,7 +131,22 @@
     },
     "tech_stack": "Technology Stack",
     "features": "Advanced Features",
-    "back": "Back to Home"
+    "back": "Back to Home",
+    "polako_case": {
+      "label": "Delivered development for POLAKO",
+      "heading": "From everyday questions to a working guide",
+      "brief": "The brief was to bring practical information about living and travelling in Montenegro into one easy-to-use service. The result includes a responsive interface, cross-section search, eSIM comparison, transport, pharmacies, events and city guides. The site supports seven languages, works as a PWA and regularly refreshes its data.",
+      "live": "Visit mypolako.app",
+      "view": "View case study",
+      "metrics": [
+        "Languages",
+        "Mobile performance",
+        "Accessibility, best practices, SEO"
+      ],
+      "report": "Google PageSpeed Insights, home page, 22 December 2026.",
+      "desktop": "POLAKO home page on desktop",
+      "mobile": "POLAKO home page on mobile"
+    }
   },
   "pricing": {
     "project_terms": {
@@ -204,7 +223,8 @@
       "cupertino-roast": "What should the menu include and how should guests place an order?",
       "shift-drive": "Which services need online booking, and how do customers choose a time today?",
       "umami-bistro": "How many dining rooms do you have, and how do guests currently book a table?",
-      "aura-wellness": "Which treatments should clients be able to book, and how do you schedule staff?"
+      "aura-wellness": "Which treatments should clients be able to book, and how do you schedule staff?",
+      "polako": "What data, sections, languages and features does your web platform need?"
     },
     "project_reference": "Reference project",
     "clear_project_reference": "Remove reference",
@@ -291,6 +311,23 @@
         "Smooth step-by-step onboarding forms",
         "Staff calendar synchronization",
         "Deposit payment authorization"
+      ]
+    },
+    "polako": {
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "features": [
+        "Responsive interface and PWA",
+        "Multilingual directory, city guides and search",
+        "eSIM comparison and directories of local services",
+        "Automated updates of published data",
+        "SEO: localised pages, sitemap and structured data"
       ]
     }
   },

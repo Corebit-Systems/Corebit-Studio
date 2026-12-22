@@ -49,8 +49,12 @@
   },
   "portfolio": {
     "title": "Odabrani projekti",
-    "subtitle": "Pogledajte kako na našim projektima funkcionišu rezervacije, zakazivanje i onlajn naručivanje.",
+    "subtitle": "Realizovani sajtovi, veb platforme i interaktivna rešenja — od zahteva do objave.",
     "items": {
+      "polako": {
+        "title": "POLAKO",
+        "desc": "Višejezična veb platforma izrađena za POLAKO, praktični vodič kroz Crnu Goru za turiste i stanovnike."
+      },
       "cupertino-roast": {
         "title": "Cupertino Roast",
         "desc": "Sajt i interaktivni meni za zanatsku kafeteriju."
@@ -127,7 +131,22 @@
     },
     "tech_stack": "Tehnološki Stek",
     "features": "Napredne Funkcije",
-    "back": "Nazad na Početnu"
+    "back": "Nazad na Početnu",
+    "polako_case": {
+      "label": "Realizovana izrada za POLAKO",
+      "heading": "Od svakodnevnih pitanja do vodiča koji radi",
+      "brief": "Zadatak je bio da se praktične informacije o životu i putovanjima po Crnoj Gori objedine u jednom preglednom servisu. Realizovani su prilagodljiv interfejs, pretraga, poređenje eSIM paketa, prevoz, apoteke, događaji i gradski vodiči. Sajt podržava sedam jezika, funkcioniše kao PWA i redovno osvežava podatke.",
+      "live": "Otvori mypolako.app",
+      "view": "Pogledaj projekat",
+      "metrics": [
+        "Jezika",
+        "Brzina na telefonu",
+        "Pristupačnost, najbolje prakse, SEO"
+      ],
+      "report": "Google PageSpeed Insights, početna stranica, 22. decembar 2026.",
+      "desktop": "Početna stranica POLAKO na računaru",
+      "mobile": "Početna stranica POLAKO na telefonu"
+    }
   },
   "pricing": {
     "project_terms": {
@@ -204,7 +223,8 @@
       "cupertino-roast": "Šta treba da bude u meniju i kako gosti treba da naručuju?",
       "shift-drive": "Za koje usluge je potrebno onlajn zakazivanje i kako klijenti sada biraju termin?",
       "umami-bistro": "Koliko sala imate i kako gosti sada rezervišu sto?",
-      "aura-wellness": "Koje tretmane klijenti treba da mogu da zakažu i kako je organizovan raspored osoblja?"
+      "aura-wellness": "Koje tretmane klijenti treba da mogu da zakažu i kako je organizovan raspored osoblja?",
+      "polako": "Koji su podaci, rubrike, jezici i funkcije potrebni vašoj veb platformi?"
     },
     "project_reference": "Primer projekta",
     "clear_project_reference": "Ukloni primer",
@@ -291,6 +311,23 @@
         "Glatki obrasci za korak-po-korak zakazivanje",
         "Sinhronizacija kalendara osoblja",
         "Autorizacija depozitnog plaćanja"
+      ]
+    },
+    "polako": {
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "features": [
+        "Prilagodljiv interfejs i PWA",
+        "Višejezični katalog, gradski vodiči i pretraga",
+        "Poređenje eSIM paketa i imenici lokalnih usluga",
+        "Automatsko ažuriranje objavljenih podataka",
+        "SEO: lokalizovane stranice, sitemap i strukturirani podaci"
       ]
     }
   },

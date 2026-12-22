@@ -1,5 +1,6 @@
 import { CalendarClock, Check, Coffee, LayoutGrid, Sparkles } from 'lucide-react';
 import BentoCard from './BentoCard';
+import Image from 'next/image';
 import PortfolioGallery from './PortfolioGallery';
 import type { Locale } from '@/i18n/getDictionary';
 import { projectWorkflowAnchor, type ProjectReferenceId } from './projectReference';
@@ -10,7 +11,7 @@ export interface PortfolioShowcaseDict {
   items: Record<ProjectReferenceId, { title: string; desc: string }>;
 }
 
-const projects = ['cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'] as const;
+const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'] as const;
 const slots = ['10:00', '11:30', '14:00', '15:30'];
 const drinks = ['Espresso', 'Cappuccino', 'Latte'];
 const panel = 'flex min-w-0 flex-col justify-center rounded-xl border border-white/10 bg-[#0a100f] p-3 shadow-[0_12px_26px_rgba(0,0,0,.35)]';
@@ -18,6 +19,9 @@ const active = 'border-emerald-300/55 bg-emerald-400/20 text-emerald-200 group-h
 
 function ProjectPreview({ project }: { project: ProjectReferenceId }) {
   switch (project) {
+    case 'polako':
+      return <Image src="/portfolio-scenes/polako.webp" alt="" width={1440} height={900} unoptimized className="h-full w-auto max-w-full rounded-lg border border-white/15 object-contain shadow-2xl" />;
+
     case 'cupertino-roast':
       return (
         <div className={`${panel} w-full max-w-[18rem] gap-1.5`}>
@@ -82,8 +86,8 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
       </div>
       <div className="grid items-stretch gap-4 sm:grid-cols-2 sm:gap-6">
         {projects.map((project, index) => (
+          <div key={project} className={project === 'polako' ? 'sm:col-span-2' : ''}>
           <BentoCard
-            key={project}
             href={`/${locale}/portfolio/${project}#${projectWorkflowAnchor}`}
             title={dict.items[project].title}
             description={dict.items[project].desc}
@@ -97,6 +101,7 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
             }
             delay={0.07 * index}
           />
+          </div>
         ))}
       </div>
     </section>

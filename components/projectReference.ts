@@ -2,6 +2,7 @@ export const projectReferenceQuery = 'example';
 export const projectWorkflowAnchor = 'project-workflow';
 
 export const projectReferences = {
+  polako: 'POLAKO',
   'cupertino-roast': 'Cupertino Roast',
   'shift-drive': 'Shift & Drive STO',
   'umami-bistro': 'Umami Bistro',

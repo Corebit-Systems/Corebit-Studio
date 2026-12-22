@@ -49,8 +49,12 @@
   },
   "portfolio": {
     "title": "Projekte të përzgjedhura",
-    "subtitle": "Shihni si funksionojnë rezervimet, caktimi i takimeve dhe porositë online në projektet tona.",
+    "subtitle": "Faqe, platforma web dhe zgjidhje interaktive të realizuara, nga kërkesa deri te publikimi.",
     "items": {
+      "polako": {
+        "title": "POLAKO",
+        "desc": "Platformë web shumëgjuhëshe e zhvilluar për POLAKO, udhërrëfyes praktik për turistët dhe banorët në Mal të Zi."
+      },
       "cupertino-roast": {
         "title": "Cupertino Roast",
         "desc": "Faqe me menu interaktive për një kafene artizanale."
@@ -127,7 +131,22 @@
     },
     "tech_stack": "Teknologjia",
     "features": "Karakteristika të Avancuara",
-    "back": "Kthehu në Fillim"
+    "back": "Kthehu në Fillim",
+    "polako_case": {
+      "label": "Zhvillim i realizuar për POLAKO",
+      "heading": "Nga pyetjet e përditshme te një udhërrëfyes funksional",
+      "brief": "Detyra ishte të bashkoheshin informacionet praktike për jetën dhe udhëtimet në Mal të Zi në një shërbim të lehtë për t'u përdorur. U realizuan një ndërfaqe e përshtatshme për pajisje të ndryshme, kërkimi, krahasimi i eSIM-ve, transporti, farmacitë, ngjarjet dhe udhërrëfyesit e qyteteve. Faqja mbështet shtatë gjuhë, funksionon si PWA dhe përditëson rregullisht të dhënat.",
+      "live": "Hap mypolako.app",
+      "view": "Shiko projektin",
+      "metrics": [
+        "Gjuhë",
+        "Performanca në celular",
+        "Aksesueshmëria, praktikat e mira, SEO"
+      ],
+      "report": "Google PageSpeed Insights, faqja kryesore, 22 dhjetor 2026.",
+      "desktop": "Faqja kryesore e POLAKO në kompjuter",
+      "mobile": "Faqja kryesore e POLAKO në celular"
+    }
   },
   "pricing": {
     "project_terms": {
@@ -204,7 +223,8 @@
       "cupertino-roast": "Çfarë duhet të përfshijë menuja dhe si duhet të porosisin mysafirët?",
       "shift-drive": "Për cilat shërbime nevojiten rezervime online dhe si e zgjedhin klientët orarin tani?",
       "umami-bistro": "Sa salla keni dhe si rezervojnë mysafirët një tavolinë tani?",
-      "aura-wellness": "Cilat trajtime duhet të mund të rezervojnë klientët dhe si organizohet orari i stafit?"
+      "aura-wellness": "Cilat trajtime duhet të mund të rezervojnë klientët dhe si organizohet orari i stafit?",
+      "polako": "Cilat të dhëna, seksione, gjuhë dhe funksione i duhen platformës suaj web?"
     },
     "project_reference": "Projekti si shembull",
     "clear_project_reference": "Hiq shembullin",
@@ -291,6 +311,23 @@
         "Formularë hap-pas-hapi të qetë",
         "Sinkronizim i kalendarit të stafit",
         "Autorizim i pagesës së depozitës"
+      ]
+    },
+    "polako": {
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "features": [
+        "Ndërfaqe responsive dhe PWA",
+        "Katalog shumëgjuhësh, udhërrëfyes qytetesh dhe kërkim",
+        "Krahasim i eSIM-ve dhe katalogë të shërbimeve lokale",
+        "Përditësim automatik i të dhënave të publikuara",
+        "SEO: faqe të lokalizuara, sitemap dhe të dhëna të strukturuara"
       ]
     }
   },

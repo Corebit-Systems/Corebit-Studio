@@ -8,6 +8,7 @@ import type { ProjectReferenceId } from './projectReference';
 import styles from './PortfolioGallery.module.css';
 
 const scenes = {
+  polako: { artwork: 'polako', anchor: 'project-workflow' },
   'cupertino-roast': { artwork: 'cupertino', anchor: 'roast-order' },
   'shift-drive': { artwork: 'shift', anchor: 'workshop-schedule' },
   'umami-bistro': { artwork: 'umami', anchor: 'umami-table-plan' },
@@ -27,6 +28,8 @@ interface Project {
   title: string;
   desc: string;
 }
+
+const liveCaseLabel: Record<Locale, string> = { ru: 'Смотреть кейс', en: 'View case study', cnr: 'Pogledaj projekat', srb: 'Pogledaj projekat', sq: 'Shiko projektin' };
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
 
@@ -159,13 +162,13 @@ export default function PortfolioGallery({ locale, projects }: { locale: Locale;
                   onTouchCancel={() => { touch.current = undefined; }}
                   onTouchEnd={finishDemoTap}
                   className={`pointer-events-auto mt-1 inline-flex min-h-12 max-w-full items-center gap-2 rounded-xl bg-emerald-300 px-4 py-2 text-sm font-semibold text-emerald-950 hover:bg-emerald-200 ${focus}`}>
-                  {tryLabel}<ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
+                  {current.id === 'polako' ? liveCaseLabel[locale] : tryLabel}<ArrowUpRight aria-hidden="true" size={16} className="shrink-0" />
                 </a>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 border-t border-emerald-200/15 bg-[#070e0c] p-3 sm:p-4">
-              <div className="grid flex-1 grid-cols-2 gap-1.5 min-[620px]:grid-cols-4">
+              <div className="grid flex-1 grid-cols-2 gap-1.5 min-[620px]:grid-cols-5">
                 {projects.map((project, index) => (
                   <button type="button" key={project.id} aria-pressed={index === position.current} onClick={() => setProject(index)}
                     className={`min-h-11 min-w-0 rounded-lg border border-transparent px-2 py-1.5 text-left text-xs font-medium text-neutral-300 hover:bg-white/5 aria-pressed:border-emerald-300/30 aria-pressed:bg-emerald-300/10 aria-pressed:text-emerald-200 sm:px-3 sm:text-sm ${focus}`}>
