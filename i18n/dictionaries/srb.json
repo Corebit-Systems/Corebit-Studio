@@ -145,7 +145,40 @@
       ],
       "report": "Google PageSpeed Insights, početna stranica, 22. decembar 2026.",
       "desktop": "Početna stranica POLAKO na računaru",
-      "mobile": "Početna stranica POLAKO na telefonu"
+      "mobile": "Početna stranica POLAKO na telefonu",
+      "architecture": {
+        "title": "Kako platforma funkcioniše",
+        "intro": "Iza stranica radi automatizovani sistem koji prikuplja, proverava i osvežava informacije bez svakodnevnog ručnog pokretanja.",
+        "items": [
+          [
+            "Automatizovano prikupljanje podataka",
+            "Veb krauleri i parseri prikupljaju informacije iz javnih izvora, uključujući kataloge prodavnica, cene, obaveštenja o isključenjima komunalnih usluga, rasporede apoteka i događaje. Zakazani poslovi izvršavaju se u oblaku, čak i kada je računar programera isključen."
+          ],
+          [
+            "Kvalitet i aktuelnost podataka",
+            "Prikupljeni zapisi proveravaju se prema strukturi, datumima i izvorima. Neuspelo ažuriranje ne prepisuje naslepo sačuvane podatke; gde postoji kontrola aktuelnosti, nepotvrđene ili zastarele informacije se označavaju. Složeni slučajevi ostaju za uredničku proveru."
+          ],
+          [
+            "POLAKO AI asistent",
+            "Posetioci postavljaju pitanja prirodnim jezikom. Asistent koristi bazu znanja sajta, a za složenije upite može pozvati jezički model. Odgovori su dostupni direktno u četu, bez pretraživanja više rubrika."
+          ],
+          [
+            "Prevod na sedam jezika",
+            "Uz lokalizovani interfejs i fraze, AI prevodilac obrađuje i slobodno unete izraze. Korisnici mogu pripremiti frazu za prodavnicu, apoteku ili razgovor sa lokalnim stanovništvom; zahtevi se obrađuju na serveru."
+          ],
+          [
+            "Brzina i otpornost",
+            "Unapred pripremljene stranice isporučuju se kroz CDN, dok serverless funkcije obrađuju interaktivne zadatke. PWA na telefonu funkcioniše kao aplikacija, a deo funkcija je dostupan bez stalne veze. Za prikaz kataloga nije potreban stalno aktivan namenski aplikativni server."
+          ],
+          [
+            "Širenje i vidljivost u pretrazi",
+            "Podaci su odvojeni od interfejsa, pa se novi gradovi, pružaoci usluga i jezici dodaju bez preuređivanja celog proizvoda. Automatizovana izrada generiše sitemap, lokalizovane adrese i strukturirane podatke te proverava ispravnost pre objave."
+          ]
+        ],
+        "result": "Za naručioca to znači manje rutinskog ručnog rada, predvidljivije troškove infrastrukture i mogućnost nezavisnog razvoja pojedinih modula."
+      },
+      "priceLabel": "Procenjena cena razvoja slične platforme",
+      "priceNote": "Od 15.000 € za projekat uporedivog obima. Konačna ponuda zavisi od broja izvora, jezika i integracija; održavanje i spoljne usluge obračunavaju se posebno."
     }
   },
   "pricing": {
@@ -320,7 +353,10 @@
         "Vite",
         "Tailwind CSS",
         "GitHub Actions",
-        "Vercel"
+        "Vercel",
+        "Node.js",
+        "Cloudflare Workers AI",
+        "Gemini API"
       ],
       "features": [
         "Prilagodljiv interfejs i PWA",

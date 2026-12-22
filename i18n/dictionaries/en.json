@@ -145,7 +145,40 @@
       ],
       "report": "Google PageSpeed Insights, home page, 22 December 2026.",
       "desktop": "POLAKO home page on desktop",
-      "mobile": "POLAKO home page on mobile"
+      "mobile": "POLAKO home page on mobile",
+      "architecture": {
+        "title": "How the platform works",
+        "intro": "Behind the pages is an automated system that collects, checks and refreshes information without daily manual intervention.",
+        "items": [
+          [
+            "Automated data collection",
+            "Crawlers and parsers collect public-source information, including store listings, prices, utility outage notices, pharmacy schedules and events. Scheduled jobs run in the cloud even when the developer’s computer is offline."
+          ],
+          [
+            "Data quality and freshness",
+            "Collected records are checked against their structure, dates and sources. A failed update does not blindly overwrite saved records; where freshness checks are available, unconfirmed or stale information is labelled. Complex cases remain subject to editorial review."
+          ],
+          [
+            "POLAKO AI assistant",
+            "Visitors ask questions in plain language. The assistant uses the site’s knowledge base and can call a language model for more complex requests. People can find useful answers directly in the chat rather than navigating several sections."
+          ],
+          [
+            "Translation across seven languages",
+            "Alongside the translated interface and phrasebook, AI-powered translation handles custom phrases. People can prepare a phrase for a shop, pharmacy or conversation; requests are handled by a server-side function."
+          ],
+          [
+            "Speed and resilience",
+            "Prebuilt pages are delivered through a CDN, while serverless functions handle interactive tasks. The PWA feels like an app on a phone and supports some features without a constant connection. Serving the directory does not require an always-on dedicated application server."
+          ],
+          [
+            "Room to grow and be discovered",
+            "Data is separated from the interface, so new cities, providers and language pages can be added without rebuilding the whole product. The automated build generates sitemaps, localized URLs and structured data, checking integrity before release."
+          ]
+        ],
+        "result": "For the client, that means less routine manual work, more predictable infrastructure costs and the ability to develop individual modules independently."
+      },
+      "priceLabel": "Estimated development cost for a comparable platform",
+      "priceNote": "From €15,000 for a project of comparable scope. The final quote depends on sources, languages and integrations; ongoing maintenance and external services are priced separately."
     }
   },
   "pricing": {
@@ -320,7 +353,10 @@
         "Vite",
         "Tailwind CSS",
         "GitHub Actions",
-        "Vercel"
+        "Vercel",
+        "Node.js",
+        "Cloudflare Workers AI",
+        "Gemini API"
       ],
       "features": [
         "Responsive interface and PWA",

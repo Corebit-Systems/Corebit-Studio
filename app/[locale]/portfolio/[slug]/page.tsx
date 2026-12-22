@@ -6,7 +6,7 @@ import { socialMetadata } from '@/i18n/socialMetadata';
 import { searchAlternates, searchLanguageTags, searchOrganizationId, searchSiteUrl as SITE_URL, searchWebsiteId } from '@/i18n/searchUrls';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, Cpu, Table2, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarCheck, CheckCircle2, ClipboardList, Cpu, Table2, ArrowUpRight, Database, ShieldCheck, MessageCircle, Languages, Zap, Search } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import ProjectFlowPreview, { type ProjectPreviewCopy } from '@/components/ProjectFlowPreview';
 import UmamiTablePlan from '@/components/UmamiTablePlan';
@@ -111,7 +111,7 @@ interface PortfolioPageDict {
   back: string;
   similar_project: string;
   preview_label: string;
-  polako_case: { label: string; heading: string; brief: string; live: string; view: string; metrics: string[]; report: string; desktop: string; mobile: string };
+  polako_case: { label: string; heading: string; brief: string; live: string; view: string; metrics: string[]; report: string; desktop: string; mobile: string; architecture: { title: string; intro: string; items: [string, string][]; result: string }; priceLabel: string; priceNote: string };
   previews: Partial<Record<ProjectReferenceId, ProjectPreviewCopy>>;
   umami_booking: {
     title: string;
@@ -121,6 +121,7 @@ interface PortfolioPageDict {
 }
 
 const bookingIcons = [Table2, CalendarCheck, ClipboardList];
+const polakoArchitectureIcons = [Database, ShieldCheck, MessageCircle, Languages, Zap, Search];
 interface PageDict {
   portfolio:      { items: Record<string, PortfolioItem | undefined> };
   portfolio_page: PortfolioPageDict;
@@ -224,10 +225,35 @@ export default async function PortfolioProjectPage({
             {['7', '98/100', '100/100'].map((value, index) => <div key={index} className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><dt className="text-sm text-neutral-300">{polako.metrics[index]}</dt><dd className="mt-1 text-3xl font-bold text-emerald-300">{value}</dd></div>)}
           </dl>
           <a href="https://pagespeed.web.dev/analysis/https-www-mypolako-app/ls4lry3b2k6c6ap2xiqevm?hl=ru&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-neutral-300 underline underline-offset-4">{polako.report}</a>
+          <div className="mt-6 rounded-xl border border-emerald-300/25 bg-emerald-500/[0.06] p-4 sm:p-5">
+            <p className="text-sm font-medium text-neutral-200">{polako.priceLabel}</p>
+            <p className="mt-1 text-3xl font-bold text-emerald-300">€15,000+</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-300">{polako.priceNote}</p>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="https://www.mypolako.app/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald-300 px-5 text-sm font-semibold text-emerald-950 hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400">{polako.live}<ArrowUpRight aria-hidden="true" size={16} /></a>
             <Link href={contactHref} className="inline-flex min-h-12 items-center rounded-xl border border-white/25 px-5 text-sm font-semibold text-white hover:border-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400">{dict.portfolio_page.similar_project}</Link>
           </div>
+        </section>
+      )}
+
+      {polako && (
+        <section aria-labelledby="polako-architecture-title" className="flex flex-col gap-5 sm:gap-7">
+          <div>
+            <h2 id="polako-architecture-title" className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{polako.architecture.title}</h2>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-neutral-300">{polako.architecture.intro}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 sm:gap-5">
+            {polako.architecture.items.map(([title, description], index) => {
+              const Icon = polakoArchitectureIcons[index];
+              return <article key={title} className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6">
+                {Icon && <Icon aria-hidden="true" size={24} className="mb-3 text-emerald-300" />}
+                <h3 className="text-lg font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">{description}</p>
+              </article>
+            })}
+          </div>
+          <p className="rounded-xl border-l-2 border-emerald-300 bg-emerald-400/[0.05] p-4 text-base leading-relaxed text-neutral-200 sm:p-5">{polako.architecture.result}</p>
         </section>
       )}
 

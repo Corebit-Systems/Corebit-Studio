@@ -48,6 +48,9 @@ try{
    await page.waitForSelector('#polako-title');
    assert.equal(await page.$eval('h1',el=>el.textContent.trim()),'POLAKO');
    assert.equal(await page.$eval('#polako-title',el=>el.textContent),d.portfolio_page.polako_case.heading);
+   assert.equal(await page.$eval('#polako-architecture-title',el=>el.textContent),d.portfolio_page.polako_case.architecture.title);
+   assert.ok((await page.$eval('#project-workflow',el=>el.textContent)).includes('€15,000+'));
+   assert.ok((await page.$eval('[aria-labelledby="polako-architecture-title"]',el=>el.textContent)).includes(d.portfolio_page.polako_case.architecture.items[5][0]));
    assert.ok(await page.$('#project-workflow a[href="https://www.mypolako.app/"]'));
    assert.ok(await page.$('#project-workflow a[href*="pagespeed.web.dev/analysis"]'));
    assert.ok(await page.$('#project-workflow a[href*="example=polako"]'));

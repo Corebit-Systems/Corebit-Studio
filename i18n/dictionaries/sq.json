@@ -145,7 +145,40 @@
       ],
       "report": "Google PageSpeed Insights, faqja kryesore, 22 dhjetor 2026.",
       "desktop": "Faqja kryesore e POLAKO në kompjuter",
-      "mobile": "Faqja kryesore e POLAKO në celular"
+      "mobile": "Faqja kryesore e POLAKO në celular",
+      "architecture": {
+        "title": "Si funksionon platforma",
+        "intro": "Pas faqeve funksionon një sistem i automatizuar që mbledh, kontrollon dhe përditëson informacionet pa pasur nevojë për nisje manuale çdo ditë.",
+        "items": [
+          [
+            "Mbledhja automatike e të dhënave",
+            "Kërkuesit automatikë të webit dhe parserët mbledhin informacione nga burime publike: katalogët e dyqaneve, çmimet, njoftimet për ndërprerjet e shërbimeve, oraret e farmacive dhe ngjarjet. Proceset e planifikuara ekzekutohen në cloud edhe kur kompjuteri i zhvilluesit është i fikur."
+          ],
+          [
+            "Cilësia dhe aktualiteti i të dhënave",
+            "Të dhënat kontrollohen sipas strukturës, datave dhe burimeve. Një përditësim i dështuar nuk mbishkruan verbërisht të dhënat e ruajtura; aty ku kontrollohet aktualiteti, informacionet e pakonfirmuara ose të vjetruara shënohen. Rastet e ndërlikuara mbeten për shqyrtim redaktorial."
+          ],
+          [
+            "Asistenti POLAKO AI",
+            "Vizitorët parashtrojnë pyetje në gjuhë të zakonshme. Asistenti përdor bazën e njohurive të faqes dhe mund të përdorë një model gjuhësor për kërkesat më komplekse. Përgjigjet gjenden direkt në bisedë, pa kaluar në disa seksione."
+          ],
+          [
+            "Përkthim në shtatë gjuhë",
+            "Krahas ndërfaqes së lokalizuar dhe frazave, përkthyesi me AI përpunon shprehje të personalizuara. Përdoruesit mund të përgatisin një frazë për dyqan, farmaci ose bisedë me banorët; kërkesat përpunohen në një funksion serveri."
+          ],
+          [
+            "Shpejtësia dhe qëndrueshmëria",
+            "Faqet e përgatitura paraprakisht shpërndahen përmes CDN-së, ndërsa funksionet serverless përpunojnë detyrat interaktive. PWA funksionon si aplikacion në telefon dhe disa funksione janë të disponueshme pa lidhje të vazhdueshme. Katalogu nuk ka nevojë për një server të dedikuar që qëndron gjithmonë aktiv."
+          ],
+          [
+            "Zgjerimi dhe dukshmëria në kërkim",
+            "Të dhënat janë të ndara nga ndërfaqja, kështu që mund të shtohen qytete, ofrues dhe gjuhë pa rindërtuar produktin. Procesi automatik i ndërtimit krijon sitemap, URL të lokalizuara dhe të dhëna të strukturuara, duke kontrolluar integritetin para publikimit."
+          ]
+        ],
+        "result": "Për porositësin kjo do të thotë më pak punë rutinë manuale, kosto më të parashikueshme të infrastrukturës dhe mundësi për të zhvilluar modulet veçmas."
+      },
+      "priceLabel": "Kostoja e vlerësuar për zhvillimin e një platforme të ngjashme",
+      "priceNote": "Nga 15 000 € për një projekt me përmasë të krahasueshme. Oferta përfundimtare varet nga burimet, gjuhët dhe integrimet; mirëmbajtja dhe shërbimet e jashtme llogariten veçmas."
     }
   },
   "pricing": {
@@ -320,7 +353,10 @@
         "Vite",
         "Tailwind CSS",
         "GitHub Actions",
-        "Vercel"
+        "Vercel",
+        "Node.js",
+        "Cloudflare Workers AI",
+        "Gemini API"
       ],
       "features": [
         "Ndërfaqe responsive dhe PWA",
