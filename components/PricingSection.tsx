@@ -74,6 +74,16 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
     maximumFractionDigits: 2,
   });
 
+  // Albanian ICU versions disagree about grouping four-digit amounts.
+  // Keep server and browser text identical without changing EUR amounts.
+  const formatEuro = (value: number) => {
+    if (locale !== 'sq') return euro.format(value);
+    const [whole, decimals] = value.toFixed(2).split('.');
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const fraction = decimals.replace(/0+$/, '');
+    return grouped + (fraction ? ',' + fraction : '') + '\u00a0€';
+  };
+
   const payment = isFullPayment ? 'full' : 'split';
 
   function selectPlan(event: React.MouseEvent<HTMLAnchorElement>, plan: PricingInquiry['plan']) {
@@ -135,18 +145,18 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
                   key={price}
                   className={`${effects.price} text-3xl font-bold tabular-nums tracking-tight text-white sm:text-4xl`}
                 >
-                  {euro.format(price)}
+                  {formatEuro(price)}
                 </p>
                 {rsd && <p className="text-xs text-neutral-400">{rsd}</p>}
                 {!isFullPayment && (
                   <dl className="grid grid-cols-2 divide-x divide-white/10 overflow-hidden rounded-xl bg-black/20 text-sm">
                     <div className="px-3 py-2">
                       <dt className="text-xs text-neutral-400">{dict.first_payment}</dt>
-                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{euro.format(first / 100)}</dd>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{formatEuro(first / 100)}</dd>
                     </div>
                     <div className="px-3 py-2">
                       <dt className="text-xs text-neutral-400">{dict.second_payment}</dt>
-                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{euro.format((cents - first) / 100)}</dd>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{formatEuro((cents - first) / 100)}</dd>
                     </div>
                   </dl>
                 )}
