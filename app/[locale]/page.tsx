@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
 import { getServiceSearchLinks } from '@/i18n/serviceSearchContent';
+import { commercialServiceLinks, commercialServiceCopy } from '@/i18n/commercialServices';
 import { socialMetadata } from '@/i18n/socialMetadata';
 import { searchAlternates, searchSiteUrl as SITE_URL } from '@/i18n/searchUrls';
 import Link from 'next/link';
@@ -41,11 +42,11 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 // ── Per-locale page-level metadata (decoupled from layout inheritance chain) ──
 const HOME_META: Record<string, { title: string; description: string }> = {
-  en:  { title: 'Web Development & Online Booking in Montenegro | Corebit Studio', description: 'Web development studio in Tivat, Montenegro. Websites and online booking for restaurants, auto repair shops and car rental companies. Websites from €360.' },
-  ru:  { title: 'Разработка сайтов в Черногории | Corebit Studio', description: 'Веб-студия в Тивате. Создаём сайты с онлайн-бронированием и записью для ресторанов, автосервисов и прокатов авто в Черногории. Базовый сайт от €360.' },
-  cnr: { title: 'Izrada sajtova i onlajn rezervacije u Crnoj Gori | Corebit Studio', description: 'Veb studio u Tivtu. Izrađujemo sajtove sa onlajn rezervacijama za restorane, auto-servise i rent-a-car agencije u Crnoj Gori. Osnovni sajt od 360 €.' },
-  srb: { title: 'Izrada sajtova i onlajn zakazivanje za firme | Corebit Studio', description: 'Izrađujemo sajtove sa onlajn zakazivanjem za restorane, auto-servise i salone lepote u Srbiji. Pogledajte primere projekata i pakete od 360 €.' },
-  sq:  { title: 'Zhvillim faqesh dhe rezervime online në Mal të Zi | Corebit Studio', description: 'Studio uebi në Tivat. Ndërtojmë faqe me rezervime online për restorante, autoservise dhe biznese të makinave me qira në Mal të Zi. Faqe nga 360 €.' },
+  en:  { title: 'Website & Web App Development in Montenegro | Corebit Studio', description: 'Web development studio in Tivat, Montenegro. Business websites, web apps, AI integration, automation and online booking. Websites from €360.' },
+  ru:  { title: 'Создание сайтов и веб-приложений в Черногории | Corebit Studio', description: 'Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию для бизнеса. Базовый сайт от €360.' },
+  cnr: { title: 'Izrada web sajtova i aplikacija u Crnoj Gori | Corebit Studio', description: 'Veb studio u Tivtu. Izrađujemo sajtove, web aplikacije, AI integracije i automatizaciju za firme. Osnovni sajt od 360 €.' },
+  srb: { title: 'Izrada sajtova i veb aplikacija | Corebit Studio', description: 'Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju za firme. Pogledajte primere projekata i pakete od 360 €.' },
+  sq:  { title: 'Zhvillim faqesh dhe aplikacionesh web | Corebit Studio', description: 'Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim për biznese. Faqe nga 360 €.' },
 };
 
 export async function generateMetadata({
@@ -235,6 +236,15 @@ export default async function HomePage({
                 {title}<ArrowRight aria-hidden="true" size={15} className="shrink-0" />
               </Link>
             </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="commercial-services-title" className="border-y border-white/10 py-6 sm:py-8">
+        <h2 id="commercial-services-title" className="text-xl font-semibold tracking-tight sm:text-2xl">{commercialServiceCopy[locale].heading}</h2>
+        <ul className="mt-3 grid gap-x-6 sm:grid-cols-2">
+          {commercialServiceLinks(locale).map(({ href, title }) => (
+            <li key={href}><Link href={href} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400">{title}<ArrowRight aria-hidden="true" size={15} className="shrink-0" /></Link></li>
           ))}
         </ul>
       </section>

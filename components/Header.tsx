@@ -35,7 +35,7 @@ export default function Header({ dict, locale }: HeaderProps) {
   const pathname = usePathname();
   const isPolicyPage = pathname.includes('/privacy-policy') || pathname.includes('/cookie-policy') || pathname.includes('/terms-of-service');
   const homeHref = `/${locale}`;
-  const sectionBase = isPolicyPage || pathname.startsWith(`${homeHref}/portfolio/`) ? homeHref : '';
+  const sectionBase = isPolicyPage || (pathname.startsWith(`${homeHref}/portfolio/`) || pathname.startsWith(`${homeHref}/services/`)) ? homeHref : '';
   const contactHref = isPolicyPage ? homeHref : `${sectionBase}#contact`;
   const backLabel = dict.policies?.back_btn || 'Back to Home';
   const contactLabel = pathname === homeHref ? dict.hero.discussion_cta : dict.hero.cta;

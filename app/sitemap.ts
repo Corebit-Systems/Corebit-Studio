@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { searchLocales, searchSiteUrl } from '@/i18n/searchUrls';
 import slugMap from '@/i18n/slug-map.json';
+import { commercialServiceIds } from '@/i18n/commercialServices';
 import { projectReferences } from '@/components/projectReference';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of searchLocales) {
     const home = `${searchSiteUrl}/${locale}`;
     urls.add(home);
+    for (const service of commercialServiceIds) urls.add(`${home}/services/${service}`);
     for (const project of Object.keys(projectReferences)) {
       urls.add(`${home}/portfolio/${project}`);
     }
