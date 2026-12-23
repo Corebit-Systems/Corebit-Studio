@@ -16,61 +16,6 @@ import AuraVisitPlanner from '@/components/AuraVisitPlanner';
 import { readPricingSelection, type PricingSearchParams } from '@/components/pricingInquiry';
 import { isProjectReference, projectReferenceQuery, projectWorkflowAnchor, projectReferences, type ProjectReferenceId } from '@/components/projectReference';
 
-const PORTFOLIO_DETAILS: Partial<Record<ProjectReferenceId, {
-  ratingValue:   number;
-  industry:      string;
-  reviews:       Array<{ author: string; rating: number; body: string; date: string }>;
-}>> = {
-  'cupertino-roast': {
-    ratingValue: 4.9,
-    industry:    'Coffee Shop & Café',
-    reviews: [
-      { author: 'Marco Ferretti', rating: 5, body: 'Online orders increased 3× within the first month. Stunning design and blazing speed.', date: '2024-11-15' },
-      { author: 'Lena Kovač',     rating: 5, body: 'The reservation calendar alone saved us 4 hours per week. Zero complaints from guests.', date: '2024-12-02' },
-    ],
-  },
-  'shift-drive': {
-    ratingValue: 4.8,
-    industry:    'Automotive Service Center',
-    reviews: [
-      { author: 'Ivan Petrović',   rating: 5, body: 'All service bookings now come through the site. Zero phone calls for appointments.', date: '2024-10-20' },
-      { author: 'Dragan Milosav', rating: 5, body: 'SMS notifications for car pickups — clients love it. ROI in 6 weeks.', date: '2024-11-10' },
-    ],
-  },
-  'umami-bistro': {
-    ratingValue: 5.0,
-    industry:    'Restaurant & Bistro',
-    reviews: [
-      { author: 'Sofia Đurić',   rating: 5, body: 'Live table map with SVG is brilliant. Tourists book directly without calling.', date: '2025-01-08' },
-      { author: 'Alen Bešić',    rating: 5, body: 'Revenue from online reservations grew by 40% in the first quarter. Exceptional work.', date: '2025-02-14' },
-    ],
-  },
-  'aura-wellness': {
-    ratingValue: 4.9,
-    industry:    'Beauty Salon & Wellness Center',
-    reviews: [
-      { author: 'Milena Stanić',  rating: 5, body: 'Step-by-step booking reduced no-shows by 80%. Clients actually complete the form.', date: '2025-03-05' },
-      { author: 'Ana Jovanović',  rating: 5, body: 'Premium feel, zero bugs. Our clients think we hired a Silicon Valley team.', date: '2025-03-20' },
-    ],
-  },
-};
-
-const REVIEWS_LABEL: Record<string, string> = {
-  en: 'Reviews',
-  ru: 'Отзывов',
-  cnr: 'Recenzije',
-  srb: 'Recenzije',
-  sq: 'Rishikime',
-};
-
-const CLIENT_REVIEWS_TITLE: Record<string, string> = {
-  en: 'Client Reviews',
-  ru: 'Отзывы клиентов',
-  cnr: 'Recenzije klijenata',
-  srb: 'Recenzije klijenata',
-  sq: 'Rishikimet e klientëve',
-};
-
 export async function generateStaticParams() {
   const locales = ['en', 'ru', 'cnr', 'srb', 'sq'];
   const slugs   = Object.keys(projectReferences);
@@ -111,6 +56,9 @@ interface PortfolioPageDict {
   back: string;
   similar_project: string;
   preview_label: string;
+  demo_label: string;
+  demo_stack: string;
+  demo_features: string;
   polako_case: { label: string; heading: string; brief: string; live: string; view: string; metrics: string[]; report: string; desktop: string; mobile: string; architecture: { title: string; intro: string; items: [string, string][]; result: string }; priceLabel: string; priceNote: string };
   previews: Partial<Record<ProjectReferenceId, ProjectPreviewCopy>>;
   umami_booking: {
@@ -144,7 +92,6 @@ export default async function PortfolioProjectPage({
   if (!project) { notFound(); return null; }
 
   const details     = dict.portfolio_tech?.[slug];
-  const schema      = PORTFOLIO_DETAILS[slug];
   const polako = slug === 'polako' ? dict.portfolio_page.polako_case : undefined;
   const booking = slug === 'umami-bistro' ? dict.portfolio_page.umami_booking : undefined;
   const reference = slug;
@@ -168,6 +115,7 @@ export default async function PortfolioProjectPage({
       name: project.title,
       description: project.desc,
       creator: { '@id': searchOrganizationId },
+      ...(polako ? { url: 'https://www.mypolako.app/' } : { genre: 'Interactive demonstration' }),
     },
   };
 
@@ -189,6 +137,7 @@ export default async function PortfolioProjectPage({
         <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40 leading-tight">
           {project.title}
         </h1>
+        {!polako && <p className="text-sm font-semibold text-emerald-300">{dict.portfolio_page.demo_label}</p>}
         <p className="text-base sm:text-xl text-neutral-400 max-w-3xl leading-relaxed">
           {project.desc}
         </p>
@@ -200,16 +149,7 @@ export default async function PortfolioProjectPage({
             {relatedService.title}<ArrowRight aria-hidden="true" size={15} className="shrink-0" />
           </Link>
         )}
-        {schema && (
-          <div className="flex items-center gap-3 text-sm text-neutral-400">
-            <span className="text-amber-400">{'★'.repeat(Math.round(schema.ratingValue))}</span>
-            <span>{schema.ratingValue}/5</span>
-            <span>·</span>
-            <span>{REVIEWS_LABEL[locale] || 'Reviews'}: {schema.reviews.length}</span>
-            <span>·</span>
-            <span className="text-emerald-400">{schema.industry}</span>
-          </div>
-        )}
+
       </div>
 
       {polako && (
@@ -316,7 +256,7 @@ export default async function PortfolioProjectPage({
           <div className="flex flex-col h-full p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-white/[0.02] backdrop-blur-xl gap-4 sm:gap-6">
             <div className="flex items-center gap-3 text-emerald-400">
               <Cpu size={22} />
-              <h3 className="text-xl sm:text-2xl font-semibold">{dict.portfolio_page.tech_stack}</h3>
+              <h3 className="text-xl sm:text-2xl font-semibold">{polako ? dict.portfolio_page.tech_stack : dict.portfolio_page.demo_stack}</h3>
             </div>
             <ul className="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4">
               {details.stack.map((tech, i) => (
@@ -330,7 +270,7 @@ export default async function PortfolioProjectPage({
           <div className="flex flex-col h-full p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-white/[0.02] backdrop-blur-xl gap-4 sm:gap-6">
             <div className="flex items-center gap-3 text-white">
               <CheckCircle2 size={22} className="text-emerald-600" />
-              <h3 className="text-xl sm:text-2xl font-semibold">{dict.portfolio_page.features}</h3>
+              <h3 className="text-xl sm:text-2xl font-semibold">{polako ? dict.portfolio_page.features : dict.portfolio_page.demo_features}</h3>
             </div>
             <ul className="flex flex-col gap-3 sm:gap-4 mt-2 sm:mt-4">
               {details.features.map((feature, i) => (
@@ -347,26 +287,7 @@ export default async function PortfolioProjectPage({
         </div>
       )}
 
-      {/* Client testimonials from schema (visible + structured) */}
-      {schema && schema.reviews.length > 0 && (
-        <div className="flex flex-col gap-4">
-          <h2 className="text-xl sm:text-2xl font-semibold text-white">
-            {CLIENT_REVIEWS_TITLE[locale] || 'Client Reviews'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {schema.reviews.map((r, i) => (
-              <div key={i} className="p-5 sm:p-6 rounded-2xl border border-white/10 bg-white/[0.02] flex flex-col gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-amber-400 text-sm">{'★'.repeat(r.rating)}</span>
-                  <span className="text-sm text-neutral-500">{r.date}</span>
-                </div>
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed italic">"{r.body}"</p>
-                <span className="text-xs text-neutral-500 font-medium">— {r.author}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+
       {!booking && !preview && !polako && (
         <Link
           href={contactHref}

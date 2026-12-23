@@ -49,7 +49,7 @@
   },
   "portfolio": {
     "title": "Projekte të përzgjedhura",
-    "subtitle": "Faqe, platforma web dhe zgjidhje interaktive të realizuara, nga kërkesa deri te publikimi.",
+    "subtitle": "Platformë e realizuar për klientin dhe demonstrime interaktive zhvillimi.",
     "items": {
       "polako": {
         "title": "POLAKO",
@@ -57,19 +57,19 @@
       },
       "cupertino-roast": {
         "title": "Cupertino Roast",
-        "desc": "Faqe me menu interaktive për një kafene artizanale."
+        "desc": "Demo: menu interaktive kafeneje dhe zgjedhja e pijes."
       },
       "shift-drive": {
         "title": "Shift & Drive STO",
-        "desc": "Faqe autoservisi me rezervim në internet të orareve të lira te mekaniku."
+        "desc": "Demo: zgjedhja e orarit dhe kalendari i autoservisit."
       },
       "umami-bistro": {
         "title": "Umami Bistro",
-        "desc": "Faqe restoranti ku të ftuarit mund të zgjedhin dhe të rezervojnë një tavolinë në internet."
+        "desc": "Demo: plani i sallës së restorantit dhe rezervimi i tavolinës."
       },
       "aura-wellness": {
         "title": "Aura Wellness",
-        "desc": "Faqe salloni bukurie me rezervim në internet hap pas hapi."
+        "desc": "Demo: zgjedhja e trajtimit dhe orarit hap pas hapi."
       }
     }
   },
@@ -179,7 +179,10 @@
       },
       "priceLabel": "Kostoja e vlerësuar për zhvillimin e një platforme të ngjashme",
       "priceNote": "Nga 15 000 € për një projekt me përmasë të krahasueshme. Oferta përfundimtare varet nga burimet, gjuhët dhe integrimet; mirëmbajtja dhe shërbimet e jashtme llogariten veçmas."
-    }
+    },
+    "demo_label": "Demo interaktive — jo një instalim aktiv i klientit.",
+    "demo_stack": "Integrime të mundshme",
+    "demo_features": "Funksione të mundshme të sistemit të plotë"
   },
   "pricing": {
     "project_terms": {
@@ -287,7 +290,8 @@
     "prefilled_msg": "Përshëndetje! Dëshiroj të diskutoj për zhvillimin e uebit dhe zgjidhjet e automatizimit për biznesin tim...",
     "locked_label": "E kyçur",
     "or_label": "Ose lidhu përmes:",
-    "or_email_label": "Ose:"
+    "or_email_label": "Ose:",
+    "disclaimer": "Kërkesat, çmimin dhe mënyrat e disponueshme të pagesës i përcaktojmë me kontratë para fillimit."
   },
   "footer": {
     "cta_btn": "Diskuto për uebfaqen në Telegram",
@@ -372,16 +376,20 @@
     "subtitle": "Përgjigje të qarta rreth teknologjive tona, afateve dhe mbështetjes rajonale.",
     "items": [
       {
-        "q": "Çfarë teknologjish përdorni?",
-        "a": "Ne ndërtojmë me Next.js (App Router) dhe Tailwind CSS, duke shfrytëzuar rrjetet Vercel Edge për të optimizuar ngarkimin e faqeve. Për bazat e të dhënave dhe integrimet tona, ne përdorim PostgreSQL, Redis dhe sisteme të sigurta Webhook si dhe CRM integrime për rritjen e ROI."
+        "q": "Sa kushton zhvillimi i një faqeje?",
+        "a": "Faqja bazë nga 360 €. Paketa Business kushton 1.080 €, Enterprise 3.150 € para zbritjes së mundshme për pagesë të plotë. Integrimet, shërbimet e palëve të treta, hostimi dhe mirëmbajtja varen nga projekti. Para fillimit japim një ofertë me shkrim."
       },
       {
-        "q": "Sa është afati i prodhimit për modulet e automatizimit të biznesit?",
-        "a": "Modulet standarde B2B, si sistemet e rezervimit automatik dhe kalendarët e stafit, dorëzohen në 2 deri në 4 javë. Zgjidhjet e plota ndërmarrëse me integrim të plotë CRM, sisteme pagesash të sigurta dhe kalkulatorë të fitimit humbur zhvillohen për 6 deri në 8 javë, duke garantuar performancë të lartë."
+        "q": "Sa kohë duhet për publikimin e faqes?",
+        "a": "Një faqe e thjeshtë mund të jetë gati nga 7 ditë pas marrëveshjes mbi kërkesat, përmbajtjen dhe aksesin. Për rezervimet dhe aplikacionet web përcaktojmë afat të veçantë për zhvillim dhe testim. Data e dorëzimit përcaktohet në kontratë."
       },
       {
-        "q": "A ofroni mbështetje teknike lokale për kompanitë në Mal të Zi, Serbi dhe Shqipëri?",
-        "a": "Po! Ne ofrojmë mbështetje teknike të dedikuar nga distanca dhe në vend për kompanitë në Mal të Zi (Tivat, Budvë, Podgoricë), Serbi (Beograd) dhe Shqipëri (Tiranë) me kohë reagimi sipas SLA nën 2 orë, duke siguruar ROI dhe ruajtjen e të dhënave."
+        "q": "Si funksionojnë rezervimet online?",
+        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shembujt mund t’i provoni në demonstrimet interaktive."
+      },
+      {
+        "q": "A ofroni mirëmbajtje pas publikimit?",
+        "a": "Punojmë nga Tivati dhe mund të menaxhojmë projekte në distancë. Mirëmbajtjen, punën në vend nëse ofrohet, orarin dhe afatet e përgjigjes i përcaktojmë individualisht para fillimit."
       }
     ]
   },
@@ -406,7 +414,7 @@
   },
   "reviews": {
     "title": "Vlerësimet e Klientëve",
-    "subtitle": "Vendime të mbështetura nga metrikat, rritja e drejtpërdrejtë e të ardhurave dhe ROI e lartë e automatizimit.",
+    "subtitle": "Keni bashkëpunuar me ne? Dërgoni vlerësimin për verifikim para publikimit.",
     "leave_btn": "Lini një Vlerësim",
     "close_btn": "Mbyllni Formularin",
     "form_title": "Dërgoni Vlerësimin Tuaj",
@@ -419,33 +427,7 @@
     "form_success": "Faleminderit! Vlerësimi juaj është dërguar për moderim dhe do të shfaqet në faqen tonë pas verifikimit.",
     "form_error": "Diçka shkoi keq. Ju lutem provoni sërish.",
     "form_rating_aria": "Vlerëso me {stars} yje",
-    "items": [
-      {
-        "author": "Marko J., Drejtor Menaxhues",
-        "company": "Premium Restaurant & Lounge (Adriatik / Budva)",
-        "text": "Para kalimit në platformën Corebit Studio, ne humbisnim deri në 20% të rezervimeve të mbrëmjes për shkak të ngarkimit të ngadaltë të faqes sonë të vjetër në pajisjet celulare gjatë pikut të sezonit. Ekipi zhvilloi një sistem rezervimi të menjëhershëm për ne. Shpejtësia e faqes tani është e mahnitshme dhe mbështetja shumëgjuhëshe ndihmoi në tërheqjen e turistëve nga Evropa Perëndimore. Shpagim i plotë brenda muajit të parë."
-      },
-      {
-        "author": "Elena R., Pronare",
-        "company": "Boutique Hotel 5* (Gjiri i Kotorrit)",
-        "text": "Po kërkonim një kontraktor lokal që kupton specifikat e biznesit të hoteleve në Adriatik. Corebit Studio krijoi jo thjesht një prezantim të bukur, bur një infrastrukturë të plotë digjital me integrimin e sistemit tonë të brendshëm të dhomave. Numri i rezervimeve të drejtpërdrejta përmes faqes u rrit me 35%."
-      },
-      {
-        "author": "Christophe B., Drejtor Marketingu",
-        "company": "Kompani Çarteri (Qira jahtesh dhe makinash, Mali i Zi)",
-        "text": "Për biznesin tonë është kritike që klientët të dërgojnë lehtësisht kërkesa me një klikim. Zhvilluesit e Corebit integruan forma të sigurta dhe një kalkulator të zgjuar fitimi. Tani ne marrim kërkesa të pastra dhe të verifikuara direkt në emailin tonë të korporatës pa spam. E rekomandoj si një partner të besueshëm të TI-së."
-      },
-      {
-        "author": "Anja V., Drejtoreshë Operacionale",
-        "company": "Zinxhir SPA & Wellness (Podgoricë)",
-        "text": "Automatizimi shpëtoi shërbimin tonë ndaj klientit. Falë Corebit Studio, integrimi i orareve të procedurave dhe specialistëve kaloi pa asnjë problem. Faqja është e përshtatur plotësisht për telefonat inteligjentë, funksionon shpejt në 4G dhe ndërfaqja është intuitive edhe për mysafirët e moshuar."
-      },
-      {
-        "author": "Thomas M., Bashkëthemelues",
-        "company": "Projekt Ndërkombëtar FinTech (Evropa Qendrore)",
-        "text": "Ne bashkëpunojmë sipas modelit të zhvillimit agjil. Ekipi i Corebit Systems dhe njësia e tyre e studios mbulojnë detyrat më komplekse të integrimit të agregatorëve financiarë shumëkombësh. Nivel i lartë i ekspertizës teknike, kod i shkallëzueshëm (Next.js) dhe respektim i rreptë i afateve."
-      }
-    ]
+    "items": []
   },
   "before_after": {
     "title": "Krahasoni dy qasje për faqen",
@@ -473,11 +455,11 @@
     "modules": {
       "pms": {
         "title": "Sinkronizimi me PMS & Channel Manager",
-        "desc": "Përditësime të menjëhershme të ndarjes së dhomave dhe tavolinave të restoranteve në Booking, AirBnb dhe kalendarët e brendshëm."
+        "desc": "Lidhim platformat e mbështetura të rezervimeve dhe kalendarët; kontrollojmë kërkesat dhe aksesin e lejuar para ofertës."
       },
       "pay": {
         "title": "Portat e Sigurta të Pagesave",
-        "desc": "Konfigurime të pajtueshme me PCI-DSS për transfertat bankare SEPA, integrimet me Stripe dhe mekanizmat lokalë të pagesave."
+        "desc": "Vlerësojmë mundësinë e integrimit me ofruesin e pagesave, kushtet e regjistrimit dhe kërkesat e sigurisë."
       },
       "notify": {
         "title": "Motorri i Njoftimeve të Klientit",

@@ -49,7 +49,7 @@
   },
   "portfolio": {
     "title": "Selected projects",
-    "subtitle": "Delivered websites, web platforms and interactive solutions — from brief to launch.",
+    "subtitle": "A delivered client platform and interactive development demos.",
     "items": {
       "polako": {
         "title": "POLAKO",
@@ -57,19 +57,19 @@
       },
       "cupertino-roast": {
         "title": "Cupertino Roast",
-        "desc": "A website and interactive menu for an artisan coffee house."
+        "desc": "Demo: an interactive coffee shop menu and drink-selection flow."
       },
       "shift-drive": {
         "title": "Shift & Drive STO",
-        "desc": "A car service website with online booking for available mechanic time slots."
+        "desc": "Demo: workshop appointment selection and scheduling."
       },
       "umami-bistro": {
         "title": "Umami Bistro",
-        "desc": "A restaurant website where guests can pick a table and book online."
+        "desc": "Demo: a restaurant floor plan and table reservation flow."
       },
       "aura-wellness": {
         "title": "Aura Wellness",
-        "desc": "A beauty salon website with step-by-step appointment booking."
+        "desc": "Demo: step-by-step treatment and appointment selection."
       }
     }
   },
@@ -179,7 +179,10 @@
       },
       "priceLabel": "Estimated development cost for a comparable platform",
       "priceNote": "From €15,000 for a project of comparable scope. The final quote depends on sources, languages and integrations; ongoing maintenance and external services are priced separately."
-    }
+    },
+    "demo_label": "Interactive demo — not a live client installation.",
+    "demo_stack": "Example integration options",
+    "demo_features": "Possible features in a full implementation"
   },
   "pricing": {
     "project_terms": {
@@ -287,7 +290,8 @@
     "prefilled_msg": "Hello! I would like to discuss web development and automation solutions for my business...",
     "locked_label": "Locked",
     "or_label": "Or connect via:",
-    "or_email_label": "Or:"
+    "or_email_label": "Or:",
+    "disclaimer": "The scope, price and supported payment methods are agreed in the contract before work starts."
   },
   "footer": {
     "cta_btn": "Submit Your Custom Project Inquiry",
@@ -372,16 +376,20 @@
     "subtitle": "Clear answers about our process, timeline, and how we work with businesses in your region.",
     "items": [
       {
-        "q": "What do I actually get with a booking system?",
-        "a": "With our booking system, your clients book directly on your website 24/7 without phone calls or WhatsApp messages. It automatically sends SMS reminders, prevents double-bookings, and integrates seamlessly with popular CRMs. This reduces manual workload, secures client data in PostgreSQL, and yields a fast, measurable return on investment (ROI)."
+        "q": "How much does a website cost?",
+        "a": "A basic website package starts at €360. The business package is €1,080 and the enterprise package is €3,150 before any applicable full-payment discount. Complex integrations, paid external services, hosting and ongoing support depend on the agreed scope. We provide a written quote before work starts."
       },
       {
-        "q": "How quickly will my website be ready?",
-        "a": "A starter website featuring a fast contact form is ready in 7 days. A full business booking platform with SMS notifications, CRM synchronization, and a custom profit calculator takes 2 to 4 weeks. Large-scale corporate web systems are developed within 6 to 8 weeks, ensuring high page speed and fully optimized code."
+        "q": "How quickly can a website launch?",
+        "a": "A simple website may be ready from 7 days after scope, content and access are agreed. Booking systems and custom web applications need an individual timeline covering implementation and testing. The delivery date is agreed in your contract."
       },
       {
-        "q": "Do you provide support for businesses in Montenegro, Serbia, and Albania?",
-        "a": "Yes! We provide dedicated remote and on-site support for businesses in Montenegro (Tivat, Budva, Podgorica), Serbia (Belgrade), and Albania (Tirana). We guarantee response times under 2 hours via SLA, saving business owners time, maintaining database sync, and ensuring the profit-loss calculator and booking workflows perform flawlessly."
+        "q": "How does online booking work?",
+        "a": "Customers select a service and available time and send a booking request from the website. We agree which bookings require staff approval, whether reminders are needed and how availability is synchronized. See the interactive demos for example workflows."
+      },
+      {
+        "q": "Can you support my business after launch?",
+        "a": "We work from Tivat, Montenegro, and can coordinate projects remotely. Maintenance, on-site work if available, support hours and response commitments are agreed individually before work starts."
       }
     ]
   },
@@ -406,7 +414,7 @@
   },
   "reviews": {
     "title": "Client Reviews",
-    "subtitle": "Decisions backed by metrics, direct revenue growth, and robust automation ROI.",
+    "subtitle": "Have we worked together? Submit feedback for review before publication.",
     "leave_btn": "Leave a Review",
     "close_btn": "Close Form",
     "form_title": "Submit Your Review",
@@ -419,32 +427,7 @@
     "form_success": "Thank you! Your review has been submitted for moderation and will appear on the site after verification.",
     "form_error": "Something went wrong. Please try again later.",
     "form_rating_aria": "Rate {stars} Stars",
-    "items": [
-      {
-        "author": "Marko J., Managing Director",
-        "company": "Premium Restaurant & Lounge (Adriatic / Budva)",
-        "text": "Before switching to Corebit Studio, we were losing up to 20% of evening bookings due to the slow loading of our old website on mobile devices during peak season. The team built an instant booking system for us. The site speed is now astonishing, and the multi-language support has helped attract tourists from Western Europe. Full payback in the first month."
-      },
-      {
-        "author": "Elena R., Owner",
-        "company": "Boutique Hotel 5* (Boka Bay)",
-        "text": "We were looking for a local agency that understands the specifics of the hotel business on the Adriatic. Corebit Studio created not just a beautiful landing page, but a complete digital infrastructure integrated with our internal PMS. Direct bookings through the website bypassing aggregators grew by 35%."
-      },
-      {
-        "author": "Christophe B., Marketing Director",
-        "company": "Charter Company (Yacht & Car Rental, Montenegro)",
-        "text": "For our business, it is critical that clients can easily send inquiries in one click. The Corebit developers integrated secure forms and a smart profit calculator. Now we get clean, verified leads directly to our corporate email without spam. Highly recommended as a reliable IT partner."
-      },
-      {
-        "author": "Anja V., Operations Director",
-        "company": "Spa & Wellness Chain (Podgorica)",
-        "text": "Automation saved our customer service. Thanks to Corebit Studio, the integration of procedure schedules and specialists went seamlessly. The site is fully responsive, runs fast on 4G, and the interface is intuitive even for elderly guests."
-      },
-      {
-        "author": "Thomas M., Co-founder",
-        "company": "Agile software development model. The Corebit Systems team and their studio unit handle highly complex integration tasks for multinational financial aggregators. Exceptional technical expertise, scalable code (Next.js), and strict deadline compliance."
-      }
-    ]
+    "items": []
   },
   "before_after": {
     "title": "Compare two website approaches",
@@ -472,11 +455,11 @@
     "modules": {
       "pms": {
         "title": "PMS & Channel Sync",
-        "desc": "Instant updates of room allocations and restaurant tables across Booking, AirBnb, and internal calendars."
+        "desc": "Connect supported reservation platforms and calendars; the scope and approved access are checked before quoting."
       },
       "pay": {
         "title": "Secure Payment Gateways",
-        "desc": "PCI-DSS compliant setups for SEPA bank transfers, Stripe integrations, and alternate local payment mechanisms."
+        "desc": "We can assess a payment-provider integration based on its availability, onboarding requirements and security documentation."
       },
       "notify": {
         "title": "Customer Alerts Engine",
