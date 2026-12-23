@@ -82,6 +82,19 @@
     overflow-x: hidden;
   }
 
+  /* The home hero owns the first viewport, below the fixed navigation. */
+  [data-interactive-core="true"] .hero-content {
+    min-height: max(34rem, calc(100vh - 5rem));
+    min-height: max(34rem, calc(100svh - 5rem));
+  }
+
+  @media (min-width: 640px) {
+    [data-interactive-core="true"] .hero-content {
+      min-height: max(34rem, calc(100vh - 6rem));
+      min-height: max(34rem, calc(100svh - 6rem));
+    }
+  }
+
   .hero-artwork {
     height: clamp(15rem, 53vw, 27rem);
   }
@@ -152,7 +165,7 @@
 
   @keyframes hero-enter {
     from {
-      transform: translateY(14px);
+      transform: translateY(24px);
     }
     to {
       transform: translateY(0);
@@ -176,11 +189,11 @@
     }
 
     .hero-enter-detail {
-      animation-delay: .07s;
+      animation-delay: .12s;
     }
 
     .hero-enter-actions {
-      animation-delay: .14s;
+      animation-delay: .24s;
     }
 
     .section-enter {
