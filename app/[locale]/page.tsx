@@ -184,7 +184,9 @@ export default async function HomePage({
 
       <div className="flex flex-col gap-7 md:gap-12">
         <HeroSection dict={dict.hero} projectHref="#featured-project" primaryLabel={dict.hero.discussion_cta} interactiveCore />
-        <FeaturedProject locale={locale} />
+        <ScrollAnimate>
+          <FeaturedProject locale={locale} />
+        </ScrollAnimate>
       </div>
 
       <PortfolioShowcase dict={dict.portfolio} locale={locale} linkLabel={dict.hero.case_cta} />

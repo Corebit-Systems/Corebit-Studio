@@ -1,6 +1,8 @@
-import { CalendarClock, Check, Coffee, LayoutGrid, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarClock, Check, Coffee, LayoutGrid, Sparkles } from 'lucide-react';
 import BentoCard from './BentoCard';
 import Image from 'next/image';
+import Link from 'next/link';
+import motionStyles from './PortfolioMotion.module.css';
 import PortfolioGallery from './PortfolioGallery';
 import type { Locale } from '@/i18n/getDictionary';
 import { projectWorkflowAnchor, type ProjectReferenceId } from './projectReference';
@@ -12,6 +14,7 @@ export interface PortfolioShowcaseDict {
 }
 
 const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'] as const;
+const sceneArtwork = { polako: 'polako', 'cupertino-roast': 'cupertino', 'shift-drive': 'shift', 'umami-bistro': 'umami', 'aura-wellness': 'aura' } as const;
 const slots = ['10:00', '11:30', '14:00', '15:30'];
 const drinks = ['Espresso', 'Cappuccino', 'Latte'];
 const panel = 'flex min-w-0 flex-col justify-center rounded-xl border border-white/10 bg-[#0a100f] p-3 shadow-[0_12px_26px_rgba(0,0,0,.35)]';
@@ -84,19 +87,36 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
         <p className="text-base text-neutral-400 sm:text-xl">{dict.subtitle}</p>
         <PortfolioGallery locale={locale} projects={projects.map(id => ({ id, ...dict.items[id] }))} />
       </div>
+      <Link href={`/${locale}/portfolio/polako#${projectWorkflowAnchor}`} aria-label={`${dict.items.polako.title} · ${linkLabel}`} className="group relative grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] hover:border-emerald-400/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:rounded-3xl lg:grid-cols-[.75fr_1.25fr]">
+        <div className="flex flex-col justify-center gap-3 p-6 sm:p-9">
+          <span className="text-xs font-semibold uppercase tracking-[.16em] text-emerald-300">POLAKO</span>
+          <h3 className="text-2xl font-semibold text-white sm:text-3xl">{dict.items.polako.title}</h3>
+          <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">{dict.items.polako.desc}</p>
+          <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300">{linkLabel}<ArrowRight aria-hidden="true" size={17} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" /></span>
+        </div>
+        <div className={`${motionStyles.projectVisual} min-h-[15rem] sm:min-h-[23rem] lg:min-h-[26rem]`} aria-hidden="true">
+          <div className={motionStyles.polakoStage}>
+            <div className={motionStyles.desktopFrame}>
+              <div className={motionStyles.browserBar}><span /><span /><span /></div>
+              <Image src="/portfolio-scenes/polako.webp" alt="" width={1440} height={900} unoptimized />
+            </div>
+            <div className={motionStyles.mobileFrame}><Image src="/portfolio-scenes/polako-mobile.webp" alt="" width={430} height={920} unoptimized /></div>
+          </div>
+        </div>
+      </Link>
       <div className="grid items-stretch gap-4 sm:grid-cols-2 sm:gap-6">
-        {projects.map((project, index) => (
-          <div key={project} className={project === 'polako' ? 'sm:col-span-2' : ''}>
+        {projects.filter(project => project !== 'polako').map((project, index) => (
+          <div key={project}>
           <BentoCard
             href={`/${locale}/portfolio/${project}#${projectWorkflowAnchor}`}
             title={dict.items[project].title}
             description={dict.items[project].desc}
             linkLabel={linkLabel}
             visual={
-              <div className="flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_bottom,_rgba(16,185,129,.18),_transparent_72%)] px-4">
-                <div className="flex w-full justify-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.035]">
-                  <ProjectPreview project={project} />
-                </div>
+              <div className={motionStyles.projectVisual}>
+                <Image src={`/portfolio-scenes/${sceneArtwork[project]}.webp`} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className={motionStyles.sceneImage} unoptimized />
+                <div className={motionStyles.sceneShade} />
+                <div className={motionStyles.demoLayer}><ProjectPreview project={project} /></div>
               </div>
             }
             delay={0.07 * index}
