@@ -1,37 +1,38 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import { Check, ClipboardList, Code2, Globe2, Layers3, ListChecks, Rocket } from 'lucide-react';
+import { Check, ClipboardList, Code2, Layers3, ListChecks, Rocket } from 'lucide-react';
+import Image from 'next/image';
 import type { Locale } from '@/i18n/getDictionary';
-import effects from './SectionEffects.module.css';
-import styles from './DevelopmentProcess.module.css';
+import styles from './MotionStory.module.css';
 
 const stepIcons = [ClipboardList, Layers3, Code2, ListChecks, Rocket] as const;
 const lastStep = stepIcons.length - 1;
 
-const validationRows = [0, 1, 2];
-
-function ProcessScene({ step }: { step: number }) {
+function ProcessScene({ step, copy }: { step: number; copy: ProcessCopy }) {
+  const current = copy.steps[step];
   return (
-    <div aria-hidden="true" className={styles.stage}>
-      <div key={step} className={styles.projection}>
-        <div className={styles.beam} />
+    <div aria-hidden="true" className={styles.stage} data-motion-stage={step}>
+      <span className={styles.stageNumber}>{String(step + 1).padStart(2, '0')} / 05</span>
+      <div key={step} className={styles.scene}>
         {step === 0 && (
-          <div className={styles.map}>
-            <span className={styles.mapRoot}><ClipboardList size={26} /></span>
-            <span className={styles.mapTrunk} />
-            <div className={styles.mapChildren}>
-              <span /><span /><span />
+          <>
+            <div className={`${styles.panel} ${styles.backPanel}`}><ClipboardList size={26} /><span /><span /><span /></div>
+            <div className={`${styles.panel} ${styles.paper}`}>
+              <ClipboardList size={22} />
+              <h3>{current.title}</h3>
+              <p>{current.result}</p>
+              <div className={styles.paperLines}><span /><span /><span /></div>
             </div>
-          </div>
+          </>
         )}
         {step === 1 && (
           <div className={styles.devices}>
-            <div className={`${styles.window} ${styles.desktop}`}>
+            <div className={`${styles.window} ${styles.designDesk}`}>
               <div className={styles.windowBar}><i /><i /><i /></div>
-              <div className={styles.wireframe}><span /><span /><span /></div>
+              <div className={styles.wireframe}><span /><span /><span /><span /><span /></div>
             </div>
-            <div className={`${styles.window} ${styles.phone}`}>
+            <div className={`${styles.window} ${styles.designPhone}`}>
               <div className={styles.windowBar}><i /></div>
               <div className={styles.wireframe}><span /><span /><span /></div>
             </div>
@@ -39,28 +40,33 @@ function ProcessScene({ step }: { step: number }) {
         )}
         {step === 2 && (
           <div className={`${styles.window} ${styles.editor}`}>
-            <div className={styles.windowBar}><i /><i /><i /><Code2 size={16} /></div>
-            <pre>{'<Booking>\n  <Calendar />\n  <AvailableSlots />\n</Booking>'}</pre>
+            <div className={styles.windowBar}><i /><i /><i /><Code2 size={15} /></div>
+            <pre><span>{'<Booking>'}</span>{'\n  <Calendar />\n  <AvailableSlots />\n  <Notification />\n'}<span>{'</Booking>'}</span></pre>
           </div>
         )}
         {step === 3 && (
           <div className={`${styles.window} ${styles.checklist}`}>
-            <div className={styles.windowBar}><i /><i /><i /></div>
-            {validationRows.map(row => (
-              <div key={row} className={styles.checkRow} style={{ animationDelay: `${row * 110}ms` }}>
-                <Check size={16} /><span />
+            <div className={styles.windowBar}><i /><i /><i /><ListChecks size={15} /></div>
+            {[0, 1, 2, 3].map(row => (
+              <div key={row} className={styles.checkRow} style={{ animationDelay: `${row * 100}ms` }}>
+                <Check size={18} /><span />
               </div>
             ))}
           </div>
         )}
         {step === lastStep && (
-          <div className={styles.launch}>
-            <span className={styles.orbit} />
-            <span className={styles.orbit} />
-            <span className={styles.globe}><Globe2 size={52} strokeWidth={1.1} /></span>
+          <div className={styles.devices}>
+            <div className={`${styles.window} ${styles.liveDesk}`}>
+              <div className={styles.windowBar}><i /><i /><i /><span className="ml-2 text-[10px] text-emerald-200">mypolako.app</span></div>
+              <Image src="/portfolio-scenes/polako.webp" alt="" width={1440} height={900} unoptimized />
+            </div>
+            <div className={`${styles.window} ${styles.livePhone}`}>
+              <Image src="/portfolio-scenes/polako-mobile.webp" alt="" width={430} height={920} unoptimized />
+            </div>
           </div>
         )}
       </div>
+      <div className={styles.progress}><span style={{ transform: `scaleX(${(step + 1) / 5})` }} /></div>
     </div>
   );
 }
@@ -164,70 +170,35 @@ export default function DevelopmentProcess({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="development-process" aria-labelledby="development-process-title" className="mx-auto flex w-full max-w-5xl scroll-mt-28 flex-col gap-7 sm:gap-9">
+    <section id="development-process" aria-labelledby="development-process-title" className="mx-auto flex w-full scroll-mt-28 flex-col gap-7 sm:gap-9">
       <div className="space-y-3 text-center">
         <h2 id="development-process-title" className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">{copy.title}</h2>
         <p className="text-base text-neutral-400 sm:text-lg">{copy.subtitle}</p>
       </div>
-
-      <div className="grid gap-5 sm:gap-7">
-        <div
-          role="tablist"
-          aria-labelledby="development-process-title"
-          onKeyDown={navigateSteps}
-          className="relative grid gap-3 md:grid-cols-5 md:gap-0"
-        >
-          <div aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px overflow-hidden bg-white/[0.15] md:bottom-auto md:left-[10%] md:right-[10%] md:h-px md:w-auto">
-            <div
-              className="h-full w-full origin-top bg-emerald-400 motion-safe:transition-transform motion-safe:duration-300 md:hidden"
-              style={{ transform: `scaleY(${activeStep / lastStep})` }}
-            />
-            <div
-              className="hidden h-full w-full origin-left bg-emerald-400 motion-safe:transition-transform motion-safe:duration-300 md:block"
-              style={{ transform: `scaleX(${activeStep / lastStep})` }}
-            />
-          </div>
+      <div className={styles.story}>
+        <div role="tablist" aria-labelledby="development-process-title" onKeyDown={navigateSteps} className={styles.steps}>
           {copy.steps.map((step, index) => {
-            const Icon = stepIcons[index];
             const selected = index === activeStep;
-
             return (
-              <button
-                key={step.title}
-                id={`process-tab-${index}`}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                aria-controls={`process-panel-${index}`}
-                tabIndex={selected ? 0 : -1}
+              <button key={step.title} id={`process-tab-${index}`} role="tab" type="button"
+                aria-selected={selected} aria-controls={`process-panel-${index}`} tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveStep(index)}
-                className={`group relative flex min-h-14 min-w-0 items-center gap-4 rounded-lg text-left text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:text-base md:flex-col md:gap-3 md:px-1 md:text-center ${selected ? 'text-emerald-300' : 'text-neutral-300 hover:text-white'}`}
-              >
-                <span className={`relative flex size-14 shrink-0 items-center justify-center rounded-full border bg-[#0c1010] transition-colors ${selected ? 'border-emerald-400 text-emerald-300 shadow-[0_0_24px_rgba(52,211,153,.25)]' : 'border-white/[0.15] text-neutral-400 group-hover:border-emerald-400/50 group-hover:text-emerald-200'}`}>
-                  <Icon aria-hidden="true" size={21} />
-                  {selected && <span aria-hidden="true" className={effects.stepPulse} />}
-                </span>
+                className={`${styles.tab} font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400`}>
+                <span aria-hidden="true" className={styles.tabId}>{String(index + 1).padStart(2, '0')}</span>
                 <span>{step.title}</span>
               </button>
             );
           })}
         </div>
-
         <div className={styles.deck}>
-          <ProcessScene step={activeStep} />
+          <ProcessScene step={activeStep} copy={copy} />
           {copy.steps.map((step, index) => (
-            <div
-              key={step.title}
-              id={`process-panel-${index}`}
-              role="tabpanel"
-              aria-labelledby={`process-tab-${index}`}
-              hidden={index !== activeStep}
-              tabIndex={0}
-              className={`${styles.copy} focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-emerald-400 motion-safe:[animation:section-enter_.35s_ease-out]`}
-            >
+            <div key={step.title} id={`process-panel-${index}`} role="tabpanel" aria-labelledby={`process-tab-${index}`}
+              hidden={index !== activeStep} tabIndex={0}
+              className={`${styles.result} focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-emerald-400`}>
               <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{step.title}</h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-300 sm:text-base">{step.description}</p>
-              <div className="mt-4 border-t border-white/10 pt-3 sm:mt-5">
+              <div className="mt-4 border-t border-white/10 pt-3">
                 <p className="text-xs font-semibold text-emerald-300">{copy.resultLabel}</p>
                 <p className="mt-1 text-sm leading-relaxed text-white">{step.result}</p>
               </div>
