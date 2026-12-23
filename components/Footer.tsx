@@ -1,5 +1,7 @@
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
+import { commercialServiceLinks } from '@/i18n/commercialServices';
+import { searchLocales } from '@/i18n/searchUrls';
 import { studioContact } from '@/content/studioContact';
 
 interface FooterDict {
@@ -32,10 +34,12 @@ const contactLink = `${linkFocus} inline-flex min-h-11 max-w-full items-center g
 
 export default function Footer({ dict, locale }: FooterProps) {
   const home = `/${locale}`;
+  const language = searchLocales.find(value => value === locale) ?? 'en';
   const siteLinks = [
     { href: `${home}#modules`, label: dict.nav.services },
     { href: `${home}#portfolio`, label: dict.nav.portfolio },
     { href: `${home}#pricing`, label: dict.nav.pricing },
+    ...commercialServiceLinks(language).map(({ href, title }) => ({ href, label: title })),
   ];
   const policyLinks = [
     { href: `${home}/privacy-policy`, label: dict.policies?.privacy_title || 'Privacy Policy' },

@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/getDictionary';
 import { commercialServiceIds, commercialServiceCopy, commercialServiceLinks } from '@/i18n/commercialServices';
 import { searchAlternates, searchLocales, searchOrganizationId, searchSiteUrl } from '@/i18n/searchUrls';
 import { socialMetadata } from '@/i18n/socialMetadata';
+import { localSearchIds, localSearchCopy } from '@/i18n/localSearchContent';
 
 type Params = { locale: Locale; service: string };
 export const dynamicParams = false;
@@ -75,6 +76,7 @@ export default async function CommercialServicePage({ params }: { params: Promis
           <h2 className="text-xl font-semibold">{copy.related}</h2>
           <ul className="mt-4 grid gap-2">
             {commercialServiceLinks(locale).filter(link => link.id !== service).map(link => <li key={link.id}><Link href={link.href} className={linkClass}>{link.title}<ArrowRight aria-hidden="true" size={16}/></Link></li>)}
+            {service === 'website-development' && localSearchIds.map(id => <li key={id}><Link href={home + '/' + id} className={linkClass}>{localSearchCopy[locale][id][0]}<ArrowRight aria-hidden="true" size={16}/></Link></li>)}
           </ul>
         </section>
         <Link href={home + '#contact'} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200">{copy.cta}</Link>

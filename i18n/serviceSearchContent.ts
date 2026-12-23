@@ -1,5 +1,6 @@
 import type { Locale } from './getDictionary';
 import slugMap from './slug-map.json';
+import { localSearchIds, localSearchCopy } from './localSearchContent';
 import type { ProjectReferenceId } from '@/components/projectReference';
 
 export const serviceSearchIds = ['budva_restoran', 'podgorica_sto', 'budva_rent_a_car', 'tivat'] as const;
@@ -94,6 +95,11 @@ const quoteBrief: Record<Locale, { title: string; byService: Record<ServiceId, s
 };
 
 export function getServiceSearchCopy(locale: Locale, id: string | undefined) {
+  const localId = localSearchIds.find(service => service === id);
+  if (localId) {
+    const [title, description, question, answer, brief] = localSearchCopy[locale][localId];
+    return { title, description, question, answer, briefTitle: quoteBrief[locale].title, brief };
+  }
   const serviceId = serviceSearchIds.find(service => service === id);
   if (!serviceId) return undefined;
 
