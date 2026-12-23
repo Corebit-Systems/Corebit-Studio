@@ -11,6 +11,8 @@ const languages = { en: 'en', ru: 'ru', cnr: 'sr-ME', srb: 'sr-RS', sq: 'sq-AL' 
 const socialLocales = { en: 'en_US', ru: 'ru_RU', cnr: 'sr_ME', srb: 'sr_RS', sq: 'sq_AL' };
 const policySlugs = ['privacy-policy', 'cookie-policy', 'terms-of-service'];
 const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'];
+const commercialIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation'];
+const localIds = ['kotor', 'podgorica', 'montenegro'];
 const priorityServices = [
   { id: 'budva_restoran', project: 'umami-bistro' },
   { id: 'podgorica_sto', project: 'shift-drive' },
@@ -154,7 +156,10 @@ async function checkPage(path, locale, localizedPaths, type, project) {
   const schema = structuredData(html);
   checkStudioIdentity(schema, html, path);
   assert.equal(schema.some(item => item.aggregateRating), false, path);
-  if (type !== 'case' && type !== 'policy') {
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer, path);
+  for (const id of commercialIds) assert.ok(tags(footer, 'a').some(link => link.href === '/' + locale + '/services/' + id), 'Missing commercial footer link: ' + path);
+  if (type !== 'case' && type !== 'policy' && type !== 'commercial') {
     assert.ok(html.includes('id="faq"'), path);
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     assert.ok(header, `Missing navigation on ${path}`);
@@ -173,7 +178,7 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.equal(steps.length, 5, path);
     assert.equal(steps.filter(step => step['aria-selected'] === 'true').length, 1, path);
   }
-  if (type === 'service') {
+  if (type === 'service' || type === 'local') {
     const guide = html.match(/<section aria-labelledby="service-answer-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(guide?.includes('id="service-answer-title"') && guide.includes('id="service-quote-title"'), path);
     const guideLinks = tags(guide, 'a').map(link => link.href);
@@ -181,10 +186,14 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.ok(html.includes('id="contact"') && html.includes('id="pricing"'), path);
     if (project) assert.ok(guideLinks.includes(`/${locale}/portfolio/${project}#project-workflow`), path);
   }
-  if (type === 'service' || type === 'region') {
+  if (type === 'service' || type === 'region' || type === 'local' || type === 'commercial') {
     const service = schema.find(item => item['@type'] === 'Service' && item.url === canonicalOrigin + path);
     assert.equal(service?.provider?.['@id'], organizationId, path);
-    if (type === 'service') assert.equal(pageTitle, `${service.name} | Corebit Studio`, path);
+    if (type === 'service' || type === 'local') assert.equal(pageTitle, `${service.name} | Corebit Studio`, path);
+    if (type === 'commercial' && path.endsWith('/website-development')) {
+      const links = tags(html, 'a').map(link => link.href);
+      for (const id of localIds) assert.ok(links.includes('/' + locale + '/' + id), 'Missing location link: ' + path);
+    }
   }
   if (type === 'case') {
     const casePage = schema.find(item => item['@type'] === 'WebPage');
@@ -231,6 +240,7 @@ async function audit() {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   const expectedUrls = Object.keys(languages).flatMap(locale => [
     `${canonicalOrigin}/${locale}`,
+    ...commercialIds.map(id => `${canonicalOrigin}/${locale}/services/${id}`),
     ...projects.map(project => `${canonicalOrigin}/${locale}/portfolio/${project}`),
     ...slugMap.flatMap(entry => {
       const path = pathForSlug(entry, locale);
@@ -243,12 +253,14 @@ async function audit() {
   assert.deepEqual(new Set(urls), expected);
 
   const regions = fullAudit
-    ? slugMap.filter(entry => !priorityServices.some(service => service.id === entry.id))
+    ? slugMap.filter(entry => !priorityServices.some(service => service.id === entry.id) && !localIds.includes(entry.id))
         .map(entry => locale => pathForSlug(entry, locale))
-    : ['kotor', 'kotor_salon'].map(localePathsFor);
+    : ['kotor_salon'].map(localePathsFor);
   const pageGroups = [
     [locale => `/${locale}`, 'home'],
     ...servicePaths.map(({ path, project }) => [path, 'service', project]),
+    ...localIds.map(id => [localePathsFor(id), 'local']),
+    ...commercialIds.map(id => [locale => '/' + locale + '/services/' + id, 'commercial']),
     ...regions.map(path => [path, 'region']),
     ...policySlugs.map(slug => [locale => `/${locale}/${slug}`, 'policy']),
     ...projects.map(project => [locale => `/${locale}/portfolio/${project}`, 'case']),
