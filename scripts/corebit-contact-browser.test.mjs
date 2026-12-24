@@ -12,7 +12,7 @@ const localeCopy={
 try {
  for(const [locale,copy] of Object.entries(localeCopy)) {
   for(const width of [320,1440]) {
-   const page=await browser.newPage();await page.setViewport({width,height:900});
+   const context=await browser.createBrowserContext();const page=await context.newPage();await page.setViewport({width,height:900});
    await page.setRequestInterception(true);
    let submitAttempts=0;let payload='';
    page.on('request', async req=>{
@@ -81,7 +81,7 @@ try {
    }
    assert.deepEqual(errors,[],locale+' '+width);
    console.log('OK contact brief, cookie and legal',locale,width);
-   await page.close();
+   await context.close();
   }
  }
 } finally {await browser.close();}
