@@ -31,27 +31,27 @@ const LOCALE_META: Record<
 > = {
   en: {
     title:       "Corebit Studio | Website development, web apps and automation in Montenegro",
-    description: "Web studio in Tivat. We build websites, web applications, AI integration and data automation. Basic websites from €360.",
+    description: "Web studio in Tivat. We build websites, web applications, AI integration and data automation. Basic websites from €360 with full upfront payment.",
     keywords:    ['hotel web design montenegro', 'restaurant booking software budva', 'it services tivat', 'web development montenegro', 'Corebit Studio'],
   },
   ru: {
     title:       "Corebit Studio | Разработка сайтов и автоматизация в Черногории",
-    description: "Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию. Базовый сайт от 360 €.",
+    description: "Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию. Базовый сайт от 360 € при предоплате.",
     keywords:    ['разработка сайтов для отелей черногория', 'автоматизация ресторанов будва тиват', 'ит услуги черногория', 'создание сайтов черногория', 'Corebit Studio'],
   },
   cnr: {
     title:       "Corebit Studio | Izrada sajtova, veb aplikacije i automatizacija u Crnoj Gori",
-    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 €.",
+    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 € uz punu uplatu.",
     keywords:    ['izrada sajtova za hotele crna gora', 'automatizacija restorana budva tivat', 'it usluge crna gora', 'veb dizajn crna gora', 'Corebit Studio'],
   },
   srb: {
     title:       "Corebit Studio | Izrada sajtova, veb aplikacije i automatizacija",
-    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 €.",
+    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 € uz punu uplatu.",
     keywords:    ['izrada sajtova za restorane srbija', 'automatizacija auto servisa beograd', 'it usluge srbija', 'veb dizajn beograd novi sad', 'Corebit Studio'],
   },
   sq: {
     title:       "Corebit Studio | Zhvillim faqesh, aplikacione web dhe automatizim",
-    description: "Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim. Faqe bazë nga 360 €.",
+    description: "Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim. Faqe bazë nga 360 € me parapagim.",
     keywords:    ['zhvillim uebfaqesh per hotele mal i zi', 'automatizim restorantesh budva', 'sherbime it mal i zi', 'dizajn ueb mal i zi', 'Corebit Studio'],
   },
 };

@@ -9,7 +9,7 @@ import effects from './SectionEffects.module.css';
 
 interface PricingTier {
   title: string;
-  price: number;
+  price: number | null;
   audience: string;
   includes: string[];
   btn: string;
@@ -22,6 +22,13 @@ export interface PricingDict {
   toggle_split: string;
   audience_label: string;
   includes_label: string;
+  price_from: string;
+  standard_price: string;
+  discounted_price: string;
+  saving: string;
+  custom_price: string;
+  custom_payment: string;
+  custom_includes_label: string;
   first_payment: string;
   second_payment: string;
   case_label: string;
@@ -31,9 +38,9 @@ export interface PricingDict {
     items: { question: string; answer: string }[];
     contact: string;
   };
-  tier1: PricingTier;
-  tier2: PricingTier;
-  tier3: PricingTier;
+  tier1: PricingTier & { price: number };
+  tier2: PricingTier & { price: number };
+  tier3: PricingTier & { price: null };
 }
 
 interface PricingSectionProps {
@@ -55,12 +62,10 @@ const planButtons = {
 } satisfies Record<PricingInquiry['plan'], string>;
 
 const approximateRsd: Partial<Record<number, string>> = {
-  360: '~42.000 RSD',
-  324: '~38.000 RSD',
-  1080: '~126.000 RSD',
-  972: '~113.000 RSD',
-  3150: '~368.000 RSD',
-  2835: '~331.000 RSD',
+  400: '~46.800 RSD',
+  360: '~42.100 RSD',
+  1200: '~140.400 RSD',
+  1080: '~126.400 RSD',
 };
 
 const focusOutline = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400';
@@ -129,26 +134,39 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
           const tier = dict[pricingTierKeys[plan]];
           const featured = plan === 'business';
           const example = relatedProjects[plan];
-          const price = isFullPayment ? Math.floor(tier.price * 0.9) : tier.price;
-          const cents = Math.round(price * 100);
-          const first = Math.floor(cents / 2);
-          const rsd = locale === 'srb' && (approximateRsd[price] ?? `~${Math.round(price * 117).toLocaleString('sr-RS')} RSD`);
+          const custom = tier.price === null;
+          const baseCents = Math.round((tier.price ?? 0) * 100);
+          const upfrontCents = Math.round(baseCents * 0.9);
+          const cents = isFullPayment ? upfrontCents : baseCents;
+          const first = Math.floor(baseCents / 2);
+          const price = cents / 100;
+          const rsd = !custom && locale === 'srb' && (approximateRsd[price] ?? `~${Math.round(price * 117).toLocaleString('sr-RS')} RSD`);
 
           return (
             <article
               key={plan}
+              data-pricing-plan={plan}
               className={`flex min-w-0 flex-col gap-5 rounded-3xl border p-5 transition-colors sm:p-7 ${featured ? 'border-emerald-500/40 bg-emerald-500/[0.05] hover:border-emerald-500/60' : 'border-white/10 bg-white/[0.03] hover:border-white/20'}`}
             >
               <div className="space-y-2">
                 <h3 className={`text-xl font-semibold tracking-tight ${featured ? 'text-emerald-300' : 'text-white'}`}>{tier.title}</h3>
                 <p
-                  key={price}
-                  className={`${effects.price} text-3xl font-bold tabular-nums tracking-tight text-white sm:text-4xl`}
+                  key={custom ? 'custom' : price}
+                  className={`${effects.price} ${custom ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'} font-bold tabular-nums tracking-tight text-white`}
                 >
-                  {formatEuro(price)}
+                  {custom ? dict.custom_price : <><span className="text-base font-medium text-neutral-300">{dict.price_from}</span> {formatEuro(price)}</>}
                 </p>
                 {rsd && <p className="text-xs text-neutral-400">{rsd}</p>}
-                {!isFullPayment && (
+                {custom ? (
+                  <p className="text-xs leading-relaxed text-neutral-300">{dict.custom_payment}</p>
+                ) : (
+                  <p className="text-sm leading-relaxed text-neutral-300">
+                    {isFullPayment ? <span>{dict.standard_price} <s className="tabular-nums">{formatEuro(baseCents / 100)}</s></span> :
+                      <span>{dict.discounted_price} <strong className="tabular-nums">{formatEuro(upfrontCents / 100)}</strong></span>}
+                    <span className="block text-emerald-300">{dict.saving} {formatEuro((baseCents - upfrontCents) / 100)} (10%)</span>
+                  </p>
+                )}
+                {!custom && !isFullPayment && (
                   <dl className="grid grid-cols-2 divide-x divide-white/10 overflow-hidden rounded-xl bg-black/20 text-sm">
                     <div className="px-3 py-2">
                       <dt className="text-xs text-neutral-400">{dict.first_payment}</dt>
@@ -156,7 +174,7 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
                     </div>
                     <div className="px-3 py-2">
                       <dt className="text-xs text-neutral-400">{dict.second_payment}</dt>
-                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{formatEuro((cents - first) / 100)}</dd>
+                      <dd className="mt-0.5 font-semibold tabular-nums text-neutral-100">{formatEuro((baseCents - first) / 100)}</dd>
                     </div>
                   </dl>
                 )}
@@ -167,7 +185,7 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
                 <p className="text-sm leading-relaxed text-neutral-300">{tier.audience}</p>
               </div>
               <div className="space-y-2">
-                <p className="text-sm font-semibold text-white">{dict.includes_label}</p>
+                <p className="text-sm font-semibold text-white">{custom ? dict.custom_includes_label : dict.includes_label}</p>
                 <ul className="space-y-2 text-sm leading-relaxed text-neutral-300">
                   {tier.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2">

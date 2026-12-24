@@ -42,11 +42,11 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 // ── Per-locale page-level metadata (decoupled from layout inheritance chain) ──
 const HOME_META: Record<string, { title: string; description: string }> = {
-  en:  { title: 'Website & Web App Development in Montenegro | Corebit Studio', description: 'Web development studio in Tivat, Montenegro. Business websites, web apps, AI integration, automation and online booking. Websites from €360.' },
-  ru:  { title: 'Создание сайтов и веб-приложений в Черногории | Corebit Studio', description: 'Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию для бизнеса. Базовый сайт от €360.' },
-  cnr: { title: 'Izrada web sajtova i aplikacija u Crnoj Gori | Corebit Studio', description: 'Veb studio u Tivtu. Izrađujemo sajtove, web aplikacije, AI integracije i automatizaciju za firme. Osnovni sajt od 360 €.' },
-  srb: { title: 'Izrada sajtova i veb aplikacija | Corebit Studio', description: 'Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju za firme. Pogledajte primere projekata i pakete od 360 €.' },
-  sq:  { title: 'Zhvillim faqesh dhe aplikacionesh web | Corebit Studio', description: 'Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim për biznese. Faqe nga 360 €.' },
+  en:  { title: 'Website & Web App Development in Montenegro | Corebit Studio', description: 'Web studio in Tivat, Montenegro. Websites, web apps, AI, automation and online booking. Starter from €360 with full upfront payment.' },
+  ru:  { title: 'Создание сайтов и веб-приложений в Черногории | Corebit Studio', description: 'Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию для бизнеса. Базовый сайт от 360 € при предоплате.' },
+  cnr: { title: 'Izrada web sajtova i aplikacija u Crnoj Gori | Corebit Studio', description: 'Veb studio u Tivtu. Izrađujemo sajtove, web aplikacije, AI integracije i automatizaciju za firme. Osnovni sajt od 360 € uz punu uplatu.' },
+  srb: { title: 'Izrada sajtova i veb aplikacija | Corebit Studio', description: 'Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju za firme. Pogledajte primere projekata i pakete od 360 € uz punu uplatu.' },
+  sq:  { title: 'Zhvillim faqesh dhe aplikacionesh web | Corebit Studio', description: 'Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim për biznese. Faqe nga 360 € me parapagim.' },
 };
 
 export async function generateMetadata({

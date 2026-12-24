@@ -38,7 +38,7 @@ export default function RoiCalculator({ dict }: { dict: RoiCalculatorDict }) {
             <span>{dict.slider1_label}</span>
             <span aria-hidden="true" className={valueClass}>{lostClients}</span>
             <input type="range" id="roi-lost-clients" name="lost_clients" autoComplete="off"
-              min={1} max={maxClients} step={1} value={lostClients} onChange={event => setLostClients(Number(event.currentTarget.value))}
+              min={0} max={maxClients} step={1} value={lostClients} onChange={event => setLostClients(Number(event.currentTarget.value))}
               className={`col-span-2 ${rangeClass}`} />
           </label>
           <label className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-4 border-t border-emerald-200/10 pt-4 text-sm leading-relaxed text-neutral-300 sm:pt-6">

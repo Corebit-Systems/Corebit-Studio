@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
 import { getServiceSearchCopy } from '@/i18n/serviceSearchContent';
+import { getIndustryIntent, isIndustryPriority } from '@/i18n/industryIntent';
 import { socialMetadata } from '@/i18n/socialMetadata';
 import { searchAlternates, searchOrganizationId, searchSiteUrl as SITE_URL } from '@/i18n/searchUrls';
 import { SpeedCheckWidget } from '@/components/LazyWidgets';
@@ -252,6 +253,7 @@ export async function generateMetadata({
 
   const canonical = `${SITE_URL}/${locale}/${slugStr}`;
   const serviceCopy = getServiceSearchCopy(locale, resolved?.entry.id);
+  const industry = getIndustryIntent(locale, service);
   const serviceName = serviceNames[locale][service.toLowerCase()] ?? service;
   const subject = serviceName ? `${serviceName} ${where}` : where;
   const titles: Record<Locale, string> = {
@@ -276,7 +278,7 @@ export async function generateMetadata({
     sq: `Faqe interneti dhe rezervime online ${where} për restorante, autoservise, sallone dhe agjenci makinash me qira. Shikoni projektet dhe çmimet.`,
   };
   const title = `${serviceCopy?.title ?? titles[locale]} | Corebit Studio`;
-  const description = serviceCopy?.description ?? (service ? serviceDescriptions[locale] : locationDescriptions[locale]);
+  const description = serviceCopy?.description ?? (industry ? titles[locale] + '. ' + industry.description : service ? serviceDescriptions[locale] : locationDescriptions[locale]);
 
   return {
     title,
@@ -330,7 +332,7 @@ export default async function CatchAllSEOPage({
   let service = '';
 
   const resolved = resolveSlugEntry(locale, slugStr);
-  const serviceCopy = getServiceSearchCopy(locale, resolved?.entry.id);
+  const existingServiceCopy = getServiceSearchCopy(locale, resolved?.entry.id);
   if (resolved) {
     const parts = resolved.entry.id.split('_');
     const serviceKeys = ['rent', 'sto', 'restoran', 'salon', 'nekretnine', 'hoteli', 'charter', 'klinike', 'ciscenje', 'transferi'];
@@ -414,21 +416,26 @@ export default async function CatchAllSEOPage({
   };
 
   const dict = interpolate(rawDict) as unknown as PageDict;
+  const industry = getIndustryIntent(locale, service);
+  const industrySubject = (serviceNames[locale][service] ?? service) + ' ' + activeGeo.where;
+  const titlePrefix: Record<Locale, string> = { en: 'Web Design', ru: 'Разработка сайтов', cnr: 'Izrada sajtova', srb: 'Izrada sajtova', sq: 'Zhvillim faqesh interneti' };
+  const quoteHeading: Record<Locale, string> = { en: 'What to send for a quote', ru: 'Что прислать для оценки стоимости', cnr: 'Šta poslati za procjenu cijene', srb: 'Šta poslati za procenu cene', sq: 'Çfarë të dërgoni për një ofertë' };
+  const serviceCopy = existingServiceCopy ?? (industry && isIndustryPriority(resolved?.entry.id) ? {
+    ...industry, title: titlePrefix[locale] + ' ' + industrySubject, description: titlePrefix[locale] + ' ' + industrySubject + '. ' + industry.description, briefTitle: quoteHeading[locale],
+  } : undefined);
   const projectByService: Partial<Record<string, ProjectReferenceId>> = {
     restoran: 'umami-bistro',
     sto: 'shift-drive',
     salon: 'aura-wellness',
   };
-  const projectSlug = service ? projectByService[service.toLowerCase()] : 'umami-bistro';
+  const projectSlug = service ? projectByService[service.toLowerCase()] : 'polako';
   const featured = projectSlug
     ? { ...dict.portfolio.items[projectSlug], href: `/${locale}/portfolio/${projectSlug}` }
-    : service === 'rent-a-car'
-      ? { ...dict.automation.booking, href: '#modules', label: dict.automation.title, cta: dict.hero.module_cta }
-      : undefined;
+    : undefined;
   const hero = serviceCopy
     ? { ...dict.hero, title: serviceCopy.title, subtitle: serviceCopy.description }
     : service
-    ? { ...dict.hero, title: dict.hero.industry_title.replace('{industry}', replacementPhrase) }
+    ? { ...dict.hero, title: dict.hero.industry_title.replace('{industry}', replacementPhrase), ...(industry ? { subtitle: industry.description } : {}) }
     : dict.hero;
 
   const cityServiceSchema = {

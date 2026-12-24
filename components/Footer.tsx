@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { commercialServiceLinks } from '@/i18n/commercialServices';
 import { searchLocales } from '@/i18n/searchUrls';
 import { studioContact } from '@/content/studioContact';
+import { getStudioBrief } from '@/content/studioBrief';
 
 interface FooterDict {
   nav: {
@@ -34,6 +35,7 @@ const contactLink = `${linkFocus} inline-flex min-h-11 max-w-full items-center g
 
 export default function Footer({ dict, locale }: FooterProps) {
   const home = `/${locale}`;
+  const about = getStudioBrief(locale);
   const language = searchLocales.find(value => value === locale) ?? 'en';
   const siteLinks = [
     { href: `${home}#modules`, label: dict.nav.services },
@@ -115,6 +117,11 @@ export default function Footer({ dict, locale }: FooterProps) {
           </div>
         </div>
 
+        <section aria-labelledby="studio-about-title" className="mb-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-neutral-300">
+          <h2 id="studio-about-title" className="mb-2 font-semibold text-white">{about.aboutTitle}</h2>
+          <p>{about.about}</p>
+          <p className="mt-2 max-w-3xl">{about.terms}</p>
+        </section>
         <div className="border-t border-white/10 pt-4">
           <div className="flex flex-wrap items-start justify-between gap-x-6">
             <ul className="flex flex-wrap gap-x-6">

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import { getStudioBrief } from '@/content/studioBrief';
 
 interface CookieDict {
   text: string;
@@ -18,6 +19,7 @@ interface CookieBannerProps {
 
 export default function CookieBanner({ dict, locale }: CookieBannerProps) {
   const [showBanner, setShowBanner] = useState(false);
+  const labels = getStudioBrief(locale);
 
   useEffect(() => {
     const consentAccepted = localStorage.getItem('cookie_consent_accepted');
@@ -65,31 +67,31 @@ export default function CookieBanner({ dict, locale }: CookieBannerProps) {
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 blur-[50px] rounded-full pointer-events-none" />
 
           <div className="flex flex-col gap-2 relative z-10">
-            <h3 className="text-sm font-semibold tracking-tight text-white">Privacy & Cookies</h3>
+            <h3 className="text-sm font-semibold tracking-tight text-white">{labels.cookieTitle}</h3>
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
-              {dict.text}
+              {labels.cookieText}
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-4 mt-2 relative z-10">
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-2 relative z-10">
             <Link
               href={`/${locale}/cookie-policy`}
               className="inline-flex items-center min-h-[48px] min-w-[48px] py-3 px-2 text-xs text-neutral-400 hover:text-white underline font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/50 rounded -ml-1 my-1"
             >
               {dict.link}
             </Link>
-            <div className="flex gap-2 items-center">
+            <div className="flex flex-wrap gap-2 items-center">
               <button
                 onClick={handleReject}
-                className="px-4 min-h-[48px] py-3 rounded-xl border border-white/10 text-neutral-300 font-medium text-xs sm:text-sm hover:bg-white/5 active:scale-95 transition-all cursor-pointer whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-white/20 flex items-center justify-center"
+                className="px-4 min-h-[48px] py-3 rounded-xl border border-white/10 text-neutral-300 font-medium text-xs sm:text-sm hover:bg-white/5 active:scale-95 transition-all cursor-pointer  focus:outline-none focus:ring-2 focus:ring-white/20 flex items-center justify-center"
               >
-                {dict.reject || 'Reject Non-Essential'}
+                {labels.cookieReject}
               </button>
               <button
                 onClick={handleAccept}
-                className="px-4 min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-xs sm:text-sm hover:bg-neutral-200 active:scale-95 transition-all cursor-pointer whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-emerald-500/50 shadow-[0_0_15px_rgba(255,255,255,0.2)] flex items-center justify-center"
+                className="px-4 min-h-[48px] py-3 rounded-xl bg-white text-black font-semibold text-xs sm:text-sm hover:bg-neutral-200 active:scale-95 transition-all cursor-pointer  focus:outline-none focus:ring-2 focus:ring-emerald-500/50 shadow-[0_0_15px_rgba(255,255,255,0.2)] flex items-center justify-center"
               >
-                {dict.accept}
+                {labels.cookieAccept}
               </button>
             </div>
           </div>

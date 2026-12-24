@@ -27,12 +27,12 @@ export function readPricingSelection(params?: PricingSearchParams): PricingSelec
 }
 
 type PricingLabels = Record<(typeof pricingTierKeys)[PricingSelection['plan']], { title: string }>
-  & { toggle_full: string; toggle_split: string };
+  & { toggle_full: string; toggle_split: string; custom_payment: string };
 
 export function describePricingSelection(selection: PricingSelection, labels: PricingLabels): PricingInquiry {
   return {
     ...selection,
     title: labels[pricingTierKeys[selection.plan]].title,
-    paymentLabel: selection.payment === 'full' ? labels.toggle_full : labels.toggle_split,
+    paymentLabel: selection.plan === 'enterprise' ? labels.custom_payment : selection.payment === 'full' ? labels.toggle_full : labels.toggle_split,
   };
 }

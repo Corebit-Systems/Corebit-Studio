@@ -10,7 +10,7 @@
     "subtitle": "Krijojmë faqe për restorante, auto-servise dhe makina me qira, me rezervime, caktim oraresh dhe njoftime për klientët.",
     "cta": "Mëso çmimin e uebfaqes",
     "discussion_cta": "Diskuto projektin",
-    "starter": "Faqe bazë nga {price} · Gati nga 7 ditë",
+    "starter": "Faqe bazë nga {price} me pagesë 50/50 · 10% zbritje me pagesë të plotë paraprake",
     "cases_cta": "Shihni projektet",
     "case_label": "Projekt i studios",
     "case_cta": "Shihni projektin",
@@ -28,23 +28,23 @@
     ]
   },
   "automation": {
-    "title": "Module të Automatizimit",
-    "subtitle": "Kthejeni faqen tuaj në një makinë shitjeje autonome 24/7.",
+    "title": "Rezervime dhe automatizim",
+    "subtitle": "Shikoni rrjedhat e rezervimit të tavolinës, takimeve të servisit dhe orareve të stafit. Integrimet përshtaten me nevojat e biznesit.",
     "seo_tagline": "Zgjidhje softuerike në Shqipëri & Automatizim Biznesi",
     "tables": {
       "case_cta": "Shiko rezervimet te Umami Bistro",
       "title": "Rezervime të Zgjuara",
-      "desc": "Sisteme rezervimi në kohë reale dhe plane interaktive për restorante premium."
+      "desc": "Zgjedhja e tavolinës dhe kërkesa e rezervimit; rregullat e disponueshmërisë dhe konfirmimit përcaktohen për projektin."
     },
     "booking": {
       "case_cta": "Shiko kalendarin te Shift & Drive STO",
-      "title": "Rezervim Dinamik i Kohës",
-      "desc": "Uebfaqe për makina me qira {where} me kalendar disponueshmërie."
+      "title": "Rezervimi i vizitës në autoservis",
+      "desc": "Zgjedhja e shërbimit dhe orarit; kalendari mund të marrë parasysh mekanikët dhe kohëzgjatjen e punës."
     },
     "schedule": {
       "case_cta": "Shiko rezervimin e termineve te Aura Wellness",
       "title": "Planifikues të Automatizuar",
-      "desc": "Flukse takimesh pa probleme për sallone bukurie me njoftime SMS/Email."
+      "desc": "Kërkesa për takime sipas orarit të stafit dhe kohëzgjatjes; mund të shtojmë kujtues sipas nevojës."
     }
   },
   "portfolio": {
@@ -201,52 +201,59 @@
         }
       ]
     },
-    "title": "Paketat Tregtare",
-    "subtitle": "Zgjidhje inxhinierike transparente të fokusuara në ROI për biznesin tuaj.",
-    "toggle_full": "Pagesë e Plotë (-10%)",
-    "toggle_split": "Pagesë me Faza (50/50)",
+    "title": "Paketat e zhvillimit",
+    "subtitle": "Çmime fillestare për projekte të reja. Paketat Start dhe Biznes paguhen 50/50 ose me 10% zbritje me pagesë të plotë paraprake. Punën dhe çmimin përfundimtar i përcaktojmë me shkrim.",
+    "toggle_full": "Parapagim (-10%)",
+    "toggle_split": "Pagesë me faza (50/50)",
     "audience_label": "Për kë është",
     "includes_label": "Çfarë përfshihet",
-    "first_payment": "Pagesa e parë",
-    "second_payment": "Pagesa e dytë",
+    "first_payment": "Paradhënie nga",
+    "second_payment": "Pagesa e mbetur nga",
     "case_label": "Shembull projekti",
     "tier1": {
-      "title": "Entry / Kickstart",
-      "price": 360,
+      "title": "Start / Faqe bazë",
+      "price": 400,
       "audience": "Për bizneset e vogla dhe profesionistët që duan një faqe të thjeshtë.",
       "includes": [
-        "Shërbimet dhe çmimet",
-        "Kontaktet e biznesit",
-        "Pamje për celular dhe kompjuter"
+        "Faqe e thjeshtë biznesi në një gjuhë",
+        "Shërbime, çmime dhe formular kontakti",
+        "Pamje e përshtatshme dhe SEO teknike bazë"
       ],
-      "btn": "Porosit uebfaqe «Start»"
+      "btn": "Kërko ofertë Start"
     },
     "tier2": {
-      "title": "Growth / Business",
-      "price": 1080,
+      "title": "Biznes / Rezervime",
+      "price": 1200,
       "audience": "Për bizneset që pranojnë termine ose rezervime online.",
       "includes": [
-        "Kalendar për rezervime online",
-        "Kujtesa me SMS",
-        "Kërkesat në një vend"
+        "Faqe me kalendar rezervimesh për një vendndodhje",
+        "Kërkesa rezervimi dhe kujtesa sipas marrëveshjes",
+        "Kërkesat dhe oraret e lira në një vend"
       ],
-      "btn": "Porosit uebfaqe «Biznes»"
+      "btn": "Kërko ofertë Biznes"
     },
     "tier3": {
-      "title": "Enterprise Arkitekturë",
-      "price": 3150,
+      "title": "Zhvillim i personalizuar",
+      "price": null,
       "audience": "Për biznese me disa pika ose me procese komplekse rezervimi.",
       "includes": [
-        "Rezervime të përshtatura për biznesin",
-        "Menaxhimi i disa pikave",
-        "Një panel i përbashkët"
+        "Procese komplekse dhe platforma për disa pika",
+        "Panele, integrime dhe automatizim sipas marrëveshjes",
+        "Arkitekturë, zhvillim dhe testim sipas projektit"
       ],
-      "btn": "Diskuto projektin tënd"
-    }
+      "btn": "Diskuto projektin"
+    },
+    "price_from": "Nga",
+    "standard_price": "Totali 50/50 nga",
+    "discounted_price": "Parapagimi nga",
+    "saving": "Kursimi",
+    "custom_price": "Ofertë individuale",
+    "custom_payment": "Kushtet e pagesës përcaktohen në ofertë; zbritja e paketave nuk zbatohet.",
+    "custom_includes_label": "Shembuj të asaj që mund të zhvillojmë"
   },
   "leak": {
     "title": "A po humbisni klientë pa e vënë re?",
-    "subtitle": "Ngarkimi i ngadaltë dhe koordinimi manual po zvogëlojnë fitimin tuaj.",
+    "subtitle": "Një skenar i thjeshtë për të vlerësuar ndikimin e mundshëm të rezervimeve të humbura në të ardhura.",
     "text": "Ngarkimi i ngadaltë mund ta vështirësojë rezervimin. Caktimi i orareve me mesazhe mund të çojë në rezervime të humbura ose të dyfishta. Rezervimi në internet tregon oraret e lira dhe mbledh kërkesat në një vend."
   },
   "contact_form": {
@@ -291,7 +298,7 @@
     "disclaimer": "Kërkesat, çmimin dhe mënyrat e disponueshme të pagesës i përcaktojmë me kontratë para fillimit."
   },
   "footer": {
-    "cta_btn": "Diskuto për uebfaqen në Telegram",
+    "cta_btn": "Diskuto për uebfaqen",
     "rights": "© 2026 Corebit Studio. Të gjitha të drejtat e rezervuara. Tivat, Mali i Zi."
   },
   "portfolio_tech": {
@@ -374,7 +381,7 @@
     "items": [
       {
         "q": "Sa kushton zhvillimi i një faqeje?",
-        "a": "Faqja bazë nga 360 €. Paketa Business kushton 1.080 €, Enterprise 3.150 € para zbritjes së mundshme për pagesë të plotë. Integrimet, shërbimet e palëve të treta, hostimi dhe mirëmbajtja varen nga projekti. Para fillimit japim një ofertë me shkrim."
+        "a": "Faqja Start nga 400 € me pagesë 50/50 (200 € + 200 €), ose nga 360 € me pagesë të plotë paraprake. Biznes me rezervime nga 1 200 € (600 € + 600 €), ose nga 1 080 € paraprakisht. Zhvillimi i personalizuar vlerësohet individualisht. Gjuhët e tjera, funksionet, shërbimet me pagesë, hostimi dhe mbështetja varen nga projekti dhe përcaktohen në ofertën me shkrim."
       },
       {
         "q": "Sa kohë duhet për publikimin e faqes?",
@@ -382,7 +389,7 @@
       },
       {
         "q": "Si funksionojnë rezervimet online?",
-        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shembujt mund t’i provoni në demonstrimet interaktive."
+        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shikoni rrjedhat e rezervimit në portofol."
       },
       {
         "q": "A ofroni mirëmbajtje pas publikimit?",
@@ -402,11 +409,11 @@
   },
   "roi": {
     "title": "Vlerësimi i të ardhurave të humbura",
-    "slider1_label": "Sa rezervime apo klientë humbisni në muaj për shkak të koordinimit manual?",
+    "slider1_label": "Numri i vlerësuar i rezervimeve ose klientëve të humbur në muaj",
     "slider2_label": "Fatura mesatare për rezervim / klient (€)",
-    "result_label": "Humbja e vlerësuar mujore",
+    "result_label": "Të ardhura të mundshme të humbura",
     "grid_label": "Çdo qelizë përfaqëson një klient ose një rezervim",
-    "result_desc": "Sipas vlerave të futura, të ardhurat e humbura mund të jenë rreth {amount} € në muaj.",
+    "result_desc": "Sipas vlerave tuaja, të ardhurat e mundshme të humbura në këtë skenar janë {amount} € në muaj. Ky nuk është një humbje e matur, fitim apo garanci për rikuperimin e të ardhurave.",
     "cta_btn": "Mëso çmimin e uebfaqes"
   },
   "reviews": {
@@ -486,11 +493,11 @@
       },
       "notify": {
         "title": "Motorri i Njoftimeve të Klientit",
-        "desc": "Konfirmime të menjëhershme dhe të automatizuara me SMS dhe email, kujtesë rezervimesh dhe fatura të dërguara direkt."
+        "desc": "Mundësi konfirmimesh me SMS ose email, kujtuesish dhe integrimesh faturash; së pari përcaktojmë ofruesin dhe kërkesat."
       },
       "seo": {
         "title": "SEO & AEO për Kërkimin AI",
-        "desc": "Markime semantike të strukturuara që sigurojnë që marka juaj të citohet drejtpërdrejt nga botët bisedorë si ChatGPT dhe Perplexity."
+        "desc": "Përmbajtja e qartë, lidhjet e aksesueshme dhe të dhënat e strukturuara ndihmojnë kërkimin dhe përgjigjet AI; citimet dhe renditjet nuk garantohen."
       }
     }
   },
