@@ -38,16 +38,19 @@ try {
    assert.ok(await page.$eval('[data-brief-next]',el=>el.disabled));
    await page.select('[data-brief-niche]',await page.$eval('[data-brief-niche] option:nth-child(2)',el=>el.value));
    await page.waitForFunction(()=>document.querySelector('[data-brief-next]')?.disabled===false);
+   await page.$eval('[data-brief-next]',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
    await page.click('[data-brief-next]');
    await page.waitForFunction(n=>document.querySelector('[data-project-brief] [aria-live=polite]')?.textContent.includes(String(n)),{},2);
    await page.waitForSelector('[data-brief-choice]');
    await page.click('[data-brief-choice="0"]');
    await page.waitForFunction(()=>document.querySelector('[data-brief-next]')?.disabled===false);
+   await page.$eval('[data-brief-next]',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
    await page.click('[data-brief-next]');
    await page.waitForFunction(n=>document.querySelector('[data-project-brief] [aria-live=polite]')?.textContent.includes(String(n)),{},3);
    await page.waitForSelector('[data-brief-choice]');
    await page.click('[data-brief-choice="1"]');
    await page.waitForFunction(()=>document.querySelector('[data-brief-next]')?.disabled===false);
+   await page.$eval('[data-brief-next]',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
    await page.click('[data-brief-next]');
    await page.waitForFunction(()=>document.querySelector('[data-project-brief] [aria-live=polite]')?.textContent.includes('4'));
    await page.waitForSelector('[data-brief-site]');
@@ -56,6 +59,7 @@ try {
    await page.$eval('[data-brief-site]',el=>{el.focus();el.setSelectionRange(0,el.value.length);});
    await page.keyboard.type('https://example.invalid/');
    await page.type('[data-brief-notes]','Local browser test (not sent)');
+   await page.$eval('[data-brief-next]',el=>el.scrollIntoView({block:'center',behavior:'instant'}));
    await page.click('[data-brief-next]');
    await page.waitForSelector('[data-brief-summary]');
    assert.ok(await page.$eval('[data-brief-summary]',el=>el.textContent.includes('https://example.invalid/')));
