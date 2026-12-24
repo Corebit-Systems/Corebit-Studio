@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Copy, ShieldCheck, Loader2, Mail } from 'lucide-react';
 import { submitContactForm } from '@/app/actions';
 import { studioContact } from '@/content/studioContact';
+import ProjectBrief from './ProjectBrief';
 import { trackLeadEvent } from './leadAnalytics';
 import { pricingSelectionEvent, type PricingInquiry } from './pricingInquiry';
 import { contactDraftEvent, contactMessageLimit, mergeContactDraft, takeContactDraft } from './contactDraft';
@@ -349,6 +350,12 @@ export default function ContactForm({ dict, locale, example, initialPricing }: C
           </button>
         </div>
       )}
+
+      {status !== 'success' && status !== 'loading' && <ProjectBrief locale={locale} onComplete={(summary) => {
+        setMessage(current => mergeContactDraft(current, summary));
+        setStatus('idle');
+        setDraftFocusRequest(current => current + 1);
+      }} />}
 
       <p id="contact-submit-status" role="status" className="sr-only">
         {status === 'loading' ? dict.sending : ''}

@@ -17,11 +17,11 @@
     },
     {
       "title": "4. Potpuno odricanje od garancija i ograničenje odgovornosti",
-      "text": "Sajt studio.corebitsystems.io i svi njegovi materijali pružaju se pod uslovima 'kao što jeste' i 'kako je dostupno', bez bilo kakvih izričitih ili podrazumevanih garancija. Corebit Studio ne garantuje nesmetan rad sajta bez grešaka. U maksimalnoj meri dozvoljenoj zakonom, Corebit Studio ne snosi odgovornost za bilo kakvu direktnu, indirektnu, slučajnu ili posledičnu štetu nastalu korišćenjem ili nemogućnošću korišćenja ovog sajta. Ovo ograničenje odgovornosti se odnosi na prekide u radu hostinga (Vercel), baza podataka (PostgreSQL/Redis), telekomunikacionih veza, kompjuterske viruse, greške u radu eksternih API integracija (WhatsApp, Telegram ili Stripe) i gubitak poslovnih podataka ili profita."
+      "text": "Sajt studio.corebitsystems.io i svi njegovi materijali pružaju se pod uslovima 'kao što jeste' i 'kako je dostupno', bez bilo kakvih izričitih ili podrazumevanih garancija. Corebit Studio ne garantuje nesmetan rad sajta bez grešaka. U maksimalnoj meri dozvoljenoj zakonom, Corebit Studio ne snosi odgovornost za bilo kakvu direktnu, indirektnu, slučajnu ili posledičnu štetu nastalu korišćenjem ili nemogućnošću korišćenja ovog sajta. Ovo ograničenje odgovornosti se odnosi na prekide u radu hostinga (Vercel), baza podataka (PostgreSQL/Redis), telekomunikacionih veza, kompjuterske viruse, greške u radu eksternih API integracija (WhatsApp ili Stripe) i gubitak poslovnih podataka ili profita."
     },
     {
       "title": "5. Primjenjivo pravo, sudska nadležnost i rješavanje sporova",
-      "text": "Ovi Uslovi korišćenja, kao i svi sporovi ili potraživanja koji proizilaze iz korišćenja ili u vezi sa korišćenjem veb sajta studio.corebitsystems.io, regulišu se, tumače i sprovode u skladu sa zakonima Republike Srbije i relevantnim propisima Evropske unije. Svi sporovi koji se ne mogu rešiti sporazumno kroz konstruktivne pregovore ugovornih strana, biće predati na isključivo odlučivanje nadležnim privrednim sudovima u Republici Srbiji, prema mestu zvanične registracije Corebit Studio."
+      "text": "Ovi Uslovi korišćenja, kao i svi sporovi ili potraživanja koji proizilaze iz korišćenja ili u vezi sa korišćenjem veb sajta studio.corebitsystems.io, regulišu se, tumače i sprovode u skladu sa zakonima Republike Srbije i relevantnim propisima Evropske unije. Svi sporovi koji se ne mogu rešiti sporazumno kroz konstruktivne pregovore ugovornih strana, biće predati na isključivo odlučivanje nadležnim privrednim sudovima u Republici Srbiji."
     }
   ]
 }
