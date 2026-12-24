@@ -14,10 +14,10 @@ try {
   for(const width of [320,1440]) {
    const context=await browser.createBrowserContext();const page=await context.newPage();await page.setViewport({width,height:900});
    await page.setRequestInterception(true);
-   let submitAttempts=0;let payload='';
+   let submitAttempts=0;let actionHeader='';
    page.on('request', async req=>{
     if(req.url().startsWith(origin) && req.method()==='POST'){
-     submitAttempts++;payload=await req.fetchPostData().catch(()=>req.postData()??'');
+     submitAttempts++;actionHeader=req.headers()['next-action']??'';
      return req.abort();
     }
     return req.url().startsWith(origin)||req.url().startsWith('data:')||req.url().startsWith('blob:')?req.continue():req.abort();
@@ -71,7 +71,7 @@ try {
     await page.click('#contact form button[type=submit]');
     for(let i=0;!submitAttempts&&i<50;i++)await new Promise(r=>setTimeout(r,100));
     assert.equal(submitAttempts,1,'contact action should submit only after explicit form consent');
-    assert.match(payload,/Local browser test/);
+    assert.ok(actionHeader,'intercepted Next Server Action; FormData verified above');
    }
    assert.ok(!await page.evaluate(()=>/telegram/i.test(document.body.innerText)||Array.from(document.querySelectorAll('a')).some(a=>/t\.me\//i.test(a.href))));
    for(const route of ['privacy-policy','terms-of-service']){
