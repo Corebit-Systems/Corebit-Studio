@@ -1,6 +1,7 @@
 // File: c:\dev\Corebit-Studio\app\[locale]\portfolio\[slug]\page.tsx
 import type { Metadata } from 'next';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
+import { polakoEvidence } from '@/i18n/polakoEvidence';
 import { getProjectServiceLink } from '@/i18n/serviceSearchContent';
 import { socialMetadata } from '@/i18n/socialMetadata';
 import { searchAlternates, searchLanguageTags, searchOrganizationId, searchSiteUrl as SITE_URL, searchWebsiteId } from '@/i18n/searchUrls';
@@ -225,6 +226,13 @@ export default async function PortfolioProjectPage({
             {['7', '98/100', '100/100'].map((value, index) => <div key={index} className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><dt className="text-sm text-neutral-300">{polako.metrics[index]}</dt><dd className="mt-1 text-3xl font-bold text-emerald-300">{value}</dd></div>)}
           </dl>
           <a href="https://pagespeed.web.dev/analysis/https-www-mypolako-app/ls4lry3b2k6c6ap2xiqevm?hl=ru&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-neutral-300 underline underline-offset-4">{polako.report}</a>
+          <div className="mt-5 text-sm leading-relaxed text-neutral-300">
+            <p>{polakoEvidence[locale][0]}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <a href="https://www.mypolako.app/sitemap.xml" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{polakoEvidence[locale][1]}</a>
+              <a href="https://www.mypolako.app/sights" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{polakoEvidence[locale][2]}</a>
+            </div>
+          </div>
           <div className="mt-6 rounded-xl border border-emerald-300/25 bg-emerald-500/[0.06] p-4 sm:p-5">
             <p className="text-sm font-medium text-neutral-200">{polako.priceLabel}</p>
             <p className="mt-1 text-3xl font-bold text-emerald-300">€15,000+</p>

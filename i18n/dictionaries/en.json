@@ -28,23 +28,23 @@
     ]
   },
   "automation": {
-    "title": "Proprietary Automation Modules",
-    "subtitle": "Turn your website into a 24/7 autonomous sales and booking engine.",
+    "title": "Booking and automation workflows",
+    "subtitle": "Explore project workflows for reservations, service appointments and staff scheduling. We scope integrations around your business.",
     "seo_tagline": "Web Development in Montenegro & Balkan Business Automation",
     "tables": {
       "case_cta": "See table booking at Umami Bistro",
       "title": "Smart Table Reservations",
-      "desc": "Live interactive layouts and real-time booking engines for premium restaurants and cafes."
+      "desc": "Table selection and reservation requests; confirmation and availability rules are agreed per project."
     },
     "booking": {
       "case_cta": "See the calendar in Shift & Drive STO",
-      "title": "Dynamic Time-Slot Booking",
-      "desc": "Website for car rentals {where} with availability calendar."
+      "title": "Workshop visit scheduling",
+      "desc": "Service and time selection, with a calendar that can account for available mechanics and job duration."
     },
     "schedule": {
       "case_cta": "See appointment booking at Aura Wellness",
       "title": "Automated Schedulers",
-      "desc": "Seamless appointment flows for beauty salons featuring step-by-step onboarding and SMS/Email webhooks."
+      "desc": "Appointment requests with staff schedules and treatment duration; reminders can be added if needed."
     }
   },
   "portfolio": {
@@ -389,7 +389,7 @@
       },
       {
         "q": "How does online booking work?",
-        "a": "Customers select a service and available time and send a booking request from the website. We agree which bookings require staff approval, whether reminders are needed and how availability is synchronized. See the interactive demos for example workflows."
+        "a": "Customers select a service and available time and send a booking request from the website. We agree which bookings require staff approval, whether reminders are needed and how availability is synchronized. Explore booking workflows in the portfolio."
       },
       {
         "q": "Can you support my business after launch?",
@@ -492,11 +492,11 @@
       },
       "notify": {
         "title": "Customer Alerts Engine",
-        "desc": "Instant, automated SMS and email confirmations, booking reminders, and automated invoices dispatched directly."
+        "desc": "Optional SMS and email confirmations, reminders or invoice integrations; provider availability and scope are agreed first."
       },
       "seo": {
         "title": "SEO & AEO for AI Search",
-        "desc": "Structured semantic markups ensuring your brand is cited directly by conversational bots like ChatGPT and Perplexity."
+        "desc": "Clear page content, crawlable links and structured data help search and AI answers understand your site; citations and rankings are not guaranteed."
       }
     }
   },

@@ -28,23 +28,23 @@
     ]
   },
   "automation": {
-    "title": "Module të Automatizimit",
-    "subtitle": "Kthejeni faqen tuaj në një makinë shitjeje autonome 24/7.",
+    "title": "Rezervime dhe automatizim",
+    "subtitle": "Shikoni rrjedhat e rezervimit të tavolinës, takimeve të servisit dhe orareve të stafit. Integrimet përshtaten me nevojat e biznesit.",
     "seo_tagline": "Zgjidhje softuerike në Shqipëri & Automatizim Biznesi",
     "tables": {
       "case_cta": "Shiko rezervimet te Umami Bistro",
       "title": "Rezervime të Zgjuara",
-      "desc": "Sisteme rezervimi në kohë reale dhe plane interaktive për restorante premium."
+      "desc": "Zgjedhja e tavolinës dhe kërkesa e rezervimit; rregullat e disponueshmërisë dhe konfirmimit përcaktohen për projektin."
     },
     "booking": {
       "case_cta": "Shiko kalendarin te Shift & Drive STO",
-      "title": "Rezervim Dinamik i Kohës",
-      "desc": "Uebfaqe për makina me qira {where} me kalendar disponueshmërie."
+      "title": "Rezervimi i vizitës në autoservis",
+      "desc": "Zgjedhja e shërbimit dhe orarit; kalendari mund të marrë parasysh mekanikët dhe kohëzgjatjen e punës."
     },
     "schedule": {
       "case_cta": "Shiko rezervimin e termineve te Aura Wellness",
       "title": "Planifikues të Automatizuar",
-      "desc": "Flukse takimesh pa probleme për sallone bukurie me njoftime SMS/Email."
+      "desc": "Kërkesa për takime sipas orarit të stafit dhe kohëzgjatjes; mund të shtojmë kujtues sipas nevojës."
     }
   },
   "portfolio": {
@@ -389,7 +389,7 @@
       },
       {
         "q": "Si funksionojnë rezervimet online?",
-        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shembujt mund t’i provoni në demonstrimet interaktive."
+        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shikoni rrjedhat e rezervimit në portofol."
       },
       {
         "q": "A ofroni mirëmbajtje pas publikimit?",
@@ -493,11 +493,11 @@
       },
       "notify": {
         "title": "Motorri i Njoftimeve të Klientit",
-        "desc": "Konfirmime të menjëhershme dhe të automatizuara me SMS dhe email, kujtesë rezervimesh dhe fatura të dërguara direkt."
+        "desc": "Mundësi konfirmimesh me SMS ose email, kujtuesish dhe integrimesh faturash; së pari përcaktojmë ofruesin dhe kërkesat."
       },
       "seo": {
         "title": "SEO & AEO për Kërkimin AI",
-        "desc": "Markime semantike të strukturuara që sigurojnë që marka juaj të citohet drejtpërdrejt nga botët bisedorë si ChatGPT dhe Perplexity."
+        "desc": "Përmbajtja e qartë, lidhjet e aksesueshme dhe të dhënat e strukturuara ndihmojnë kërkimin dhe përgjigjet AI; citimet dhe renditjet nuk garantohen."
       }
     }
   },

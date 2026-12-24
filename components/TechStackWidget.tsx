@@ -1,9 +1,9 @@
 // File: C:\dev\Corebit-Studio\components\TechStackWidget.tsx
 import { Gauge, Layers, Brush, Cloud } from 'lucide-react';
 import type { Locale } from '@/i18n/getDictionary';
-import { dependencies } from '@/package.json';
+import packageInfo from '@/package.json';
 
-const nextMajor = dependencies.next.split('.')[0];
+const nextMajor = packageInfo.dependencies.next.split('.')[0];
 
 interface TechStackWidgetProps {
   locale: Locale;
@@ -12,6 +12,7 @@ interface TechStackWidgetProps {
 const WIDGET_TEXTS: Record<Locale, {
   title: string;
   speedLabel: string;
+  speedDesc: string;
   archLabel: string;
   styleLabel: string;
   hostLabel: string;
@@ -21,6 +22,7 @@ const WIDGET_TEXTS: Record<Locale, {
   en: {
     title: 'Corebit Tech Stack: How This Site is Engineered',
     speedLabel: 'Loading Speed',
+    speedDesc: "Performance testing",
     archLabel: 'Architecture',
     styleLabel: 'Styling Framework',
     hostLabel: 'Hosting & CDN',
@@ -30,6 +32,7 @@ const WIDGET_TEXTS: Record<Locale, {
   ru: {
     title: 'Corebit Tech Stack: как устроен этот сайт',
     speedLabel: 'Скорость загрузки',
+    speedDesc: "Тестирование производительности",
     archLabel: 'Архитектура',
     styleLabel: 'Стилизация',
     hostLabel: 'Хостинг и CDN',
@@ -39,6 +42,7 @@ const WIDGET_TEXTS: Record<Locale, {
   cnr: {
     title: 'Corebit Tech Stack: Kako je ovaj sajt dizajniran',
     speedLabel: 'Brzina učitavanja',
+    speedDesc: "Testiranje performansi",
     archLabel: 'Arhitektura',
     styleLabel: 'Stilizacija',
     hostLabel: 'Hosting i CDN',
@@ -48,6 +52,7 @@ const WIDGET_TEXTS: Record<Locale, {
   srb: {
     title: 'Corebit Tech Stack: Kako je ovaj sajt dizajniran',
     speedLabel: 'Brzina učitavanja',
+    speedDesc: "Testiranje performansi",
     archLabel: 'Arhitektura',
     styleLabel: 'Stilizacija',
     hostLabel: 'Hosting i CDN',
@@ -57,6 +62,7 @@ const WIDGET_TEXTS: Record<Locale, {
   sq: {
     title: 'Corebit Tech Stack: Si është inxhinieruar kjo faqe',
     speedLabel: 'Shpejtësia e Ngarkimit',
+    speedDesc: "Testimi i performancës",
     archLabel: 'Arkitektura',
     styleLabel: 'Stilizimi',
     hostLabel: 'Hosting & CDN',
@@ -88,7 +94,7 @@ export default function TechStackWidget({ locale }: TechStackWidgetProps) {
             </div>
             <div>
               <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">{texts.speedLabel}</p>
-              <p className="text-sm font-bold text-white mt-1">99/100 PageSpeed</p>
+              <p className="text-sm font-bold text-white mt-1">{texts.speedDesc}</p>
             </div>
           </div>
 

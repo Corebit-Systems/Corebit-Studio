@@ -13,6 +13,7 @@ const policySlugs = ['privacy-policy', 'cookie-policy', 'terms-of-service'];
 const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'];
 const commercialIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation'];
 const localIds = ['kotor', 'podgorica', 'montenegro'];
+const industryPriorityIds = ['tivat_charter','kotor_charter','budva_hoteli','kotor_hoteli','podgorica_klinike','podgorica_nekretnine','budva_nekretnine','podgorica_salon','tivat_transferi','podgorica_ciscenje','tivat_rent_a_car','tivat_hoteli'];
 const priorityServices = [
   { id: 'budva_restoran', project: 'umami-bistro' },
   { id: 'podgorica_sto', project: 'shift-drive' },
@@ -175,6 +176,11 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     }
   }
 
+  if (type === 'industry') {
+    const modules = html.match(/<section id="modules"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(modules && !/Website for car rentals|сайт для аренды машин|Sajt za rent a car|Uebfaqe për makina me qira/i.test(modules), path);
+    assert.ok(!/ensuring your brand is cited directly/i.test(html), path);
+  }
   if (type === 'home') {
     const links = tags(html, 'a').map(link => link.href);
     for (const service of servicePaths) assert.ok(links.includes(service.path(locale)), path);
@@ -184,7 +190,7 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.equal(steps.length, 5, path);
     assert.equal(steps.filter(step => step['aria-selected'] === 'true').length, 1, path);
   }
-  if (type === 'service' || type === 'local') {
+  if (type === 'service' || type === 'local' || type === 'industry') {
     const guide = html.match(/<section aria-labelledby="service-answer-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(guide?.includes('id="service-answer-title"') && guide.includes('id="service-quote-title"'), path);
     const guideLinks = tags(guide, 'a').map(link => link.href);
@@ -192,10 +198,10 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.ok(html.includes('id="contact"') && html.includes('id="pricing"'), path);
     if (project) assert.ok(guideLinks.includes(`/${locale}/portfolio/${project}#project-workflow`), path);
   }
-  if (type === 'service' || type === 'region' || type === 'local' || type === 'commercial') {
+  if (type === 'service' || type === 'region' || type === 'local' || type === 'commercial' || type === 'industry') {
     const service = schema.find(item => item['@type'] === 'Service' && item.url === canonicalOrigin + path);
     assert.equal(service?.provider?.['@id'], organizationId, path);
-    if (type === 'service' || type === 'local') assert.equal(pageTitle, `${service.name} | Corebit Studio`, path);
+    if (type === 'service' || type === 'local' || type === 'industry') assert.equal(pageTitle, `${service.name} | Corebit Studio`, path);
     if (type === 'commercial' && path.endsWith('/website-development')) {
       const links = tags(html, 'a').map(link => link.href);
       for (const id of localIds) assert.ok(links.includes('/' + locale + '/' + id), 'Missing location link: ' + path);
@@ -206,7 +212,10 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.equal(casePage?.isPartOf?.['@id'], websiteId, path);
     assert.equal(casePage?.mainEntity?.['@type'], 'CreativeWork', path);
     assert.equal(casePage.mainEntity.creator?.['@id'], organizationId, path);
-    if (path.endsWith('/polako')) assert.ok(html.includes('98/100') && html.includes('100/100') && html.includes('15,000+'), path);
+    if (path.endsWith('/polako')) {
+      assert.ok(html.includes('98/100') && html.includes('100/100') && html.includes('15,000+'), path);
+      assert.ok(html.includes('https://www.mypolako.app/sitemap.xml') && html.includes('https://www.mypolako.app/sights') && html.includes('369') && html.includes('199'), path);
+    }
     assert.ok(html.includes('id="project-workflow"'), path);
     const relatedService = servicePaths.find(service => service.project && path.endsWith(`/${service.project}`));
     if (relatedService) assert.ok(tags(html, 'a').some(link => link.href === relatedService.path(locale)), path);
@@ -260,13 +269,14 @@ async function audit() {
   assert.deepEqual(new Set(urls), expected);
 
   const regions = fullAudit
-    ? slugMap.filter(entry => !priorityServices.some(service => service.id === entry.id) && !localIds.includes(entry.id))
+    ? slugMap.filter(entry => !priorityServices.some(service => service.id === entry.id) && !localIds.includes(entry.id) && !industryPriorityIds.includes(entry.id))
         .map(entry => locale => pathForSlug(entry, locale))
     : ['kotor_salon'].map(localePathsFor);
   const pageGroups = [
     [locale => `/${locale}`, 'home'],
     ...servicePaths.map(({ path, project }) => [path, 'service', project]),
     ...localIds.map(id => [localePathsFor(id), 'local']),
+    ...industryPriorityIds.map(id => [localePathsFor(id), 'industry']),
     ...commercialIds.map(id => [locale => '/' + locale + '/services/' + id, 'commercial']),
     ...regions.map(path => [path, 'region']),
     ...policySlugs.map(slug => [locale => `/${locale}/${slug}`, 'policy']),

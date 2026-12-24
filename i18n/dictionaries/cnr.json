@@ -28,23 +28,23 @@
     ]
   },
   "automation": {
-    "title": "Sopstveni Moduli",
-    "subtitle": "Pretvorite vaš sajt u autonomnu mašinu za prodaju 24/7.",
+    "title": "Rezervacije i automatizacija",
+    "subtitle": "Pogledajte tokove rezervacija stolova, zakazivanja servisa i termina osoblja. Integracije dogovaramo prema potrebama biznisa.",
     "seo_tagline": "Automatizacija poslovanja Crna Gora & Veb Razvoj",
     "tables": {
       "case_cta": "Pogledajte rezervacije u Umami Bistrou",
       "title": "Pametne Rezervacije Stolova",
-      "desc": "Interaktivni rasporedi i sistemi za rezervaciju u realnom vremenu za premium restorane."
+      "desc": "Izbor stola i slanje upita; pravila raspoloživosti i potvrde dogovaramo po projektu."
     },
     "booking": {
       "case_cta": "Kalendar na primjeru Shift & Drive STO",
-      "title": "Dinamičko Zakazivanje",
-      "desc": "Sajt za rent a car {where} sa kalendarom zauzetosti."
+      "title": "Zakazivanje auto-servisa",
+      "desc": "Izbor usluge i termina; kalendar može uzeti u obzir raspoložive mehaničare i trajanje rada."
     },
     "schedule": {
       "case_cta": "Pogledajte zakazivanje u Aura Wellnessu",
       "title": "Automatizovani Rasporedi",
-      "desc": "Besprekorni sistemi zakazivanja za salone ljepote sa SMS/Email obavještenjima."
+      "desc": "Zahtjevi za termin prema rasporedu osoblja i trajanju tretmana; po potrebi dodajemo podsjetnike."
     }
   },
   "portfolio": {
@@ -389,7 +389,7 @@
       },
       {
         "q": "Kako funkcionišu onlajn rezervacije?",
-        "a": "Klijent bira uslugu i slobodan termin i šalje zahtjev preko sajta. Dogovaramo koje rezervacije potvrđuje osoblje, da li su potrebni podsjetnici i kako se sinhronizuje raspoloživost. Primjere možete isprobati u interaktivnim demonstracijama."
+        "a": "Klijent bira uslugu i slobodan termin i šalje zahtjev preko sajta. Dogovaramo koje rezervacije potvrđuje osoblje, da li su potrebni podsjetnici i kako se sinhronizuje raspoloživost. Pogledajte tokove rezervacija u portfoliju."
       },
       {
         "q": "Da li nudite održavanje nakon objave?",
@@ -493,11 +493,11 @@
       },
       "notify": {
         "title": "Sistem za obavještenja gostiju",
-        "desc": "Automatska i instant SMS i email obavještenja, potvrde rezervacija i slanje faktura klijentima."
+        "desc": "Moguće SMS i email potvrde, podsjetnici ili integracije faktura; prvo dogovaramo pružaoca usluge i obim."
       },
       "seo": {
         "title": "SEO & AEO optimizacija za AI",
-        "desc": "Strukturisana semantička oznaka koja omogućava da vaš brend bude direktno citiran od strane AI botova kao što su ChatGPT i Perplexity."
+        "desc": "Jasan sadržaj, dostupne veze i strukturirani podaci pomažu pretraživačima i AI odgovorima; citiranje i pozicije nijesu garantovani."
       }
     }
   },
