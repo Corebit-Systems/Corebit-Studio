@@ -287,7 +287,8 @@
     "prefilled_msg": "Përshëndetje! Dëshiroj të diskutoj për zhvillimin e uebit dhe zgjidhjet e automatizimit për biznesin tim...",
     "locked_label": "E kyçur",
     "or_label": "Ose lidhu përmes:",
-    "or_email_label": "Ose:"
+    "or_email_label": "Ose:",
+    "disclaimer": "Kërkesat, çmimin dhe mënyrat e disponueshme të pagesës i përcaktojmë me kontratë para fillimit."
   },
   "footer": {
     "cta_btn": "Diskuto për uebfaqen në Telegram",
@@ -372,16 +373,20 @@
     "subtitle": "Përgjigje të qarta rreth teknologjive tona, afateve dhe mbështetjes rajonale.",
     "items": [
       {
-        "q": "Çfarë teknologjish përdorni?",
-        "a": "Ne ndërtojmë me Next.js (App Router) dhe Tailwind CSS, duke shfrytëzuar rrjetet Vercel Edge për të optimizuar ngarkimin e faqeve. Për bazat e të dhënave dhe integrimet tona, ne përdorim PostgreSQL, Redis dhe sisteme të sigurta Webhook si dhe CRM integrime për rritjen e ROI."
+        "q": "Sa kushton zhvillimi i një faqeje?",
+        "a": "Faqja bazë nga 360 €. Paketa Business kushton 1.080 €, Enterprise 3.150 € para zbritjes së mundshme për pagesë të plotë. Integrimet, shërbimet e palëve të treta, hostimi dhe mirëmbajtja varen nga projekti. Para fillimit japim një ofertë me shkrim."
       },
       {
-        "q": "Sa është afati i prodhimit për modulet e automatizimit të biznesit?",
-        "a": "Modulet standarde B2B, si sistemet e rezervimit automatik dhe kalendarët e stafit, dorëzohen në 2 deri në 4 javë. Zgjidhjet e plota ndërmarrëse me integrim të plotë CRM, sisteme pagesash të sigurta dhe kalkulatorë të fitimit humbur zhvillohen për 6 deri në 8 javë, duke garantuar performancë të lartë."
+        "q": "Sa kohë duhet për publikimin e faqes?",
+        "a": "Një faqe e thjeshtë mund të jetë gati nga 7 ditë pas marrëveshjes mbi kërkesat, përmbajtjen dhe aksesin. Për rezervimet dhe aplikacionet web përcaktojmë afat të veçantë për zhvillim dhe testim. Data e dorëzimit përcaktohet në kontratë."
       },
       {
-        "q": "A ofroni mbështetje teknike lokale për kompanitë në Mal të Zi, Serbi dhe Shqipëri?",
-        "a": "Po! Ne ofrojmë mbështetje teknike të dedikuar nga distanca dhe në vend për kompanitë në Mal të Zi (Tivat, Budvë, Podgoricë), Serbi (Beograd) dhe Shqipëri (Tiranë) me kohë reagimi sipas SLA nën 2 orë, duke siguruar ROI dhe ruajtjen e të dhënave."
+        "q": "Si funksionojnë rezervimet online?",
+        "a": "Klienti zgjedh shërbimin dhe orarin e lirë dhe dërgon kërkesën nga faqja. Biem dakord cilat rezervime miraton stafi, nëse duhen kujtues dhe si sinkronizohet disponueshmëria. Shembujt mund t’i provoni në demonstrimet interaktive."
+      },
+      {
+        "q": "A ofroni mirëmbajtje pas publikimit?",
+        "a": "Punojmë nga Tivati dhe mund të menaxhojmë projekte në distancë. Mirëmbajtjen, punën në vend nëse ofrohet, orarin dhe afatet e përgjigjes i përcaktojmë individualisht para fillimit."
       }
     ]
   },
@@ -473,11 +478,11 @@
     "modules": {
       "pms": {
         "title": "Sinkronizimi me PMS & Channel Manager",
-        "desc": "Përditësime të menjëhershme të ndarjes së dhomave dhe tavolinave të restoranteve në Booking, AirBnb dhe kalendarët e brendshëm."
+        "desc": "Lidhim platformat e mbështetura të rezervimeve dhe kalendarët; kontrollojmë kërkesat dhe aksesin e lejuar para ofertës."
       },
       "pay": {
         "title": "Portat e Sigurta të Pagesave",
-        "desc": "Konfigurime të pajtueshme me PCI-DSS për transfertat bankare SEPA, integrimet me Stripe dhe mekanizmat lokalë të pagesave."
+        "desc": "Vlerësojmë mundësinë e integrimit me ofruesin e pagesave, kushtet e regjistrimit dhe kërkesat e sigurisë."
       },
       "notify": {
         "title": "Motorri i Njoftimeve të Klientit",
