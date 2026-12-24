@@ -3,7 +3,7 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroArtwork from '@/public/hero-emerald-core.webp';
 
@@ -54,6 +54,7 @@ export default function HeroSection({ dict, starterPrice, featured, interactiveC
     offset: ['start start', 'end start'],
   });
   const scrollOffset = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const mobileCoreOffset = useTransform(scrollYProgress, [0, 1], ['0px', '-24px']);
 
   function moveArtwork(event: PointerEvent<HTMLElement>) {
     if (coreReady || reduceMotion || event.pointerType !== 'mouse') return;
@@ -93,9 +94,9 @@ export default function HeroSection({ dict, starterPrice, featured, interactiveC
             </motion.div>
           </motion.div>
           {interactiveCore && (
-            <div className="hero-core absolute inset-y-0 right-0 w-full motion-reduce:hidden lg:w-[60%]">
+            <motion.div style={{ '--mobile-core-offset': mobileCoreOffset } as MotionStyle} className="hero-core absolute inset-y-0 right-0 w-full motion-reduce:hidden lg:w-[60%]">
               <HeroCore expanded={quoteHovered || quoteFocused} onReady={setCoreReady} />
-            </div>
+            </motion.div>
           )}
         </div>
 
@@ -120,14 +121,14 @@ export default function HeroSection({ dict, starterPrice, featured, interactiveC
                   onPointerLeave={interactiveCore ? () => setQuoteHovered(false) : undefined}
                   onFocus={interactiveCore ? event => setQuoteFocused(event.currentTarget.matches(':focus-visible')) : undefined}
                   onBlur={interactiveCore ? () => setQuoteFocused(false) : undefined}
-                  className={`group relative inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-white px-5 py-3 text-center text-base font-semibold text-black transition-colors hover:bg-emerald-50 sm:px-6 ${focusStyle}`}
+                  className={`mobile-tactile group relative inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-white px-5 py-3 text-center text-base font-semibold text-black transition-colors hover:bg-emerald-50 sm:px-6 ${focusStyle}`}
                 >
                   <span>{primaryLabel}</span>
                   <ArrowRight aria-hidden="true" size={20} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
                 </a>
                 <a
                   href={projectHref}
-                  className={`inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/20 bg-[#050506]/50 px-5 py-3 text-center text-base font-semibold text-neutral-200 transition-colors hover:border-emerald-400/50 hover:text-white sm:px-6 ${focusStyle}`}
+                  className={`mobile-tactile inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/20 bg-[#050506]/50 px-5 py-3 text-center text-base font-semibold text-neutral-200 transition-colors hover:border-emerald-400/50 hover:text-white sm:px-6 ${focusStyle}`}
                 >
                   {dict.cases_cta}
                 </a>

@@ -5,14 +5,16 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface ScrollAnimateProps {
   children: React.ReactNode;
+  mobileVisual?: boolean;
 }
 
-export default function ScrollAnimate({ children }: ScrollAnimateProps) {
+export default function ScrollAnimate({ children, mobileVisual = false }: ScrollAnimateProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (mobileVisual && !window.matchMedia('(max-width: 767px)').matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -38,12 +40,13 @@ export default function ScrollAnimate({ children }: ScrollAnimateProps) {
       }
       observer.disconnect();
     };
-  }, []);
+  }, [mobileVisual]);
 
   return (
     <div
       ref={ref}
-      className={isVisible ? 'section-enter' : undefined}
+      data-mobile-visual={mobileVisual ? (isVisible ? 'visible' : 'pending') : undefined}
+      className={!mobileVisual && isVisible ? 'section-enter' : undefined}
     >
       {children}
     </div>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import motionStyles from './PortfolioMotion.module.css';
 import PortfolioGallery from './PortfolioGallery';
+import ScrollAnimate from './ScrollAnimate';
 import type { Locale } from '@/i18n/getDictionary';
 import { projectWorkflowAnchor, type ProjectReferenceId } from './projectReference';
 
@@ -87,6 +88,7 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
         <p className="text-base text-neutral-400 sm:text-xl">{dict.subtitle}</p>
         <PortfolioGallery locale={locale} projects={projects.map(id => ({ id, ...dict.items[id] }))} />
       </div>
+      <ScrollAnimate mobileVisual>
       <Link href={`/${locale}/portfolio/polako#${projectWorkflowAnchor}`} aria-label={`${dict.items.polako.title} · ${linkLabel}`} className="group relative grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] hover:border-emerald-400/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:rounded-3xl lg:grid-cols-[.75fr_1.25fr]">
         <div className="flex flex-col justify-center gap-3 p-6 sm:p-9">
           <span className="text-xs font-semibold uppercase tracking-[.16em] text-emerald-300">POLAKO</span>
@@ -95,7 +97,7 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
           <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300">{linkLabel}<ArrowRight aria-hidden="true" size={17} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" /></span>
         </div>
         <div className={`${motionStyles.projectVisual} min-h-[15rem] sm:min-h-[23rem] lg:min-h-[26rem]`} aria-hidden="true">
-          <div className={motionStyles.polakoStage}>
+          <div className={motionStyles.polakoStage} data-mobile-motion-art>
             <div className={motionStyles.desktopFrame}>
               <div className={motionStyles.browserBar}><span /><span /><span /></div>
               <Image src="/portfolio-scenes/polako.webp" alt="" width={1440} height={900} unoptimized />
@@ -104,9 +106,10 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
           </div>
         </div>
       </Link>
+      </ScrollAnimate>
       <div className="grid items-stretch gap-4 sm:grid-cols-2 sm:gap-6">
         {projects.filter(project => project !== 'polako').map((project, index) => (
-          <div key={project}>
+          <ScrollAnimate key={project} mobileVisual>
           <BentoCard
             href={`/${locale}/portfolio/${project}#${projectWorkflowAnchor}`}
             title={dict.items[project].title}
@@ -116,12 +119,12 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
               <div className={motionStyles.projectVisual}>
                 <Image src={`/portfolio-scenes/${sceneArtwork[project]}.webp`} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className={motionStyles.sceneImage} unoptimized />
                 <div className={motionStyles.sceneShade} />
-                <div className={motionStyles.demoLayer}><ProjectPreview project={project} /></div>
+                <div className={motionStyles.demoLayer} data-mobile-motion-art><ProjectPreview project={project} /></div>
               </div>
             }
             delay={0.07 * index}
           />
-          </div>
+          </ScrollAnimate>
         ))}
       </div>
     </section>
