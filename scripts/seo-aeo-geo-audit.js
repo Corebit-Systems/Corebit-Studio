@@ -155,12 +155,18 @@ async function checkPage(path, locale, localizedPaths, type, project) {
 
   const schema = structuredData(html);
   checkStudioIdentity(schema, html, path);
-  assert.equal(schema.some(item => item.aggregateRating), false, path);
+  assert.equal(schema.some(item => item.aggregateRating || item.review), false, path);
+  assert.doesNotMatch(html, /under 2 hours via SLA|PCI-DSS|\bSEPA\b|клиентов из РФ и СНГ/, path);
+  const website = schema.find(item => item['@id'] === websiteId);
+  assert.deepEqual(new Set(website?.inLanguage), new Set(Object.values(languages)), path);
   const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
   assert.ok(footer, path);
   for (const id of commercialIds) assert.ok(tags(footer, 'a').some(link => link.href === '/' + locale + '/services/' + id), 'Missing commercial footer link: ' + path);
   if (type !== 'case' && type !== 'policy' && type !== 'commercial') {
     assert.ok(html.includes('id="faq"'), path);
+    const faq = html.match(/<section id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(faq && faq.includes('360') && faq.includes('1') && faq.includes('080') && faq.includes('150'), 'Missing visible pricing answer: ' + path);
+    assert.ok(tags(faq, 'details').length >= 4, path);
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     assert.ok(header, `Missing navigation on ${path}`);
     const navigationLinks = tags(header, 'a').map(link => link.href);
@@ -200,6 +206,7 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     assert.equal(casePage?.isPartOf?.['@id'], websiteId, path);
     assert.equal(casePage?.mainEntity?.['@type'], 'CreativeWork', path);
     assert.equal(casePage.mainEntity.creator?.['@id'], organizationId, path);
+    if (path.endsWith('/polako')) assert.ok(html.includes('98/100') && html.includes('100/100') && html.includes('15,000+'), path);
     assert.ok(html.includes('id="project-workflow"'), path);
     const relatedService = servicePaths.find(service => service.project && path.endsWith(`/${service.project}`));
     if (relatedService) assert.ok(tags(html, 'a').some(link => link.href === relatedService.path(locale)), path);

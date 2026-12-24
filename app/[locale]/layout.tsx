@@ -30,28 +30,28 @@ const LOCALE_META: Record<
   { title: string; description: string; keywords: string[] }
 > = {
   en: {
-    title:       'Corebit Studio | Web Development & IT Systems for Hotels and Restaurants in Montenegro & Europe',
-    description: 'We build high-converting websites and automation systems for premium hospitality and SMBs. Boost your bookings and revenue within 30 days.',
+    title:       "Corebit Studio | Website development, web apps and automation in Montenegro",
+    description: "Web studio in Tivat. We build websites, web applications, AI integration and data automation. Basic websites from €360.",
     keywords:    ['hotel web design montenegro', 'restaurant booking software budva', 'it services tivat', 'web development montenegro', 'Corebit Studio'],
   },
   ru: {
-    title:       'Corebit Studio | Разработка сайтов и ИТ-систем для отелей и ресторанов в Черногории',
-    description: 'Создаем высококонверсионные сайты и системы автоматизации для премиального бизнеса. Увеличьте поток бронирований и доход вашего отеля или ресторана уже через 30 дней.',
+    title:       "Corebit Studio | Разработка сайтов и автоматизация в Черногории",
+    description: "Веб-студия в Тивате. Создаём сайты, веб-приложения, ИИ-помощников и автоматизацию. Базовый сайт от 360 €.",
     keywords:    ['разработка сайтов для отелей черногория', 'автоматизация ресторанов будва тиват', 'ит услуги черногория', 'создание сайтов черногория', 'Corebit Studio'],
   },
   cnr: {
-    title:       'Corebit Studio | Izrada sajtova i IT sistema za hotele i restorane u Crnoj Gori',
-    description: 'Izrađujemo visoko-konverzione sajtove i sisteme automatizacije za crnogorski turizam i ugostiteljstvo na Jadranu. Povećajte broj direktnih rezervacija za 30% u roku od 30 dana.',
+    title:       "Corebit Studio | Izrada sajtova, veb aplikacije i automatizacija u Crnoj Gori",
+    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 €.",
     keywords:    ['izrada sajtova za hotele crna gora', 'automatizacija restorana budva tivat', 'it usluge crna gora', 'veb dizajn crna gora', 'Corebit Studio'],
   },
   srb: {
-    title:       'Corebit Studio | Izrada sajtova i IT sistema za restorane i auto servise u Srbiji',
-    description: 'Kreiramo visoko-konverzione sajtove i sisteme automatizacije za srpske restorane, auto servise i salone lepote. Više rezervacija i prijava online za 30 dana.',
+    title:       "Corebit Studio | Izrada sajtova, veb aplikacije i automatizacija",
+    description: "Veb studio u Tivtu. Izrađujemo sajtove, veb aplikacije, AI integracije i automatizaciju. Osnovni sajt od 360 €.",
     keywords:    ['izrada sajtova za restorane srbija', 'automatizacija auto servisa beograd', 'it usluge srbija', 'veb dizajn beograd novi sad', 'Corebit Studio'],
   },
   sq: {
-    title:       'Corebit Studio | Zhvillim Ueb & Sisteme IT për Hotele dhe Restorante në Mal të Zi',
-    description: 'Ne ndërtojmë uebfaqe me konvertim të lartë dhe sisteme automatizimi për hoteleri dhe biznese. Rritni rezervimet dhe të ardhurat tuaja brenda 30 ditëve.',
+    title:       "Corebit Studio | Zhvillim faqesh, aplikacione web dhe automatizim",
+    description: "Studio uebi në Tivat. Ndërtojmë faqe, aplikacione web, integrime AI dhe automatizim. Faqe bazë nga 360 €.",
     keywords:    ['zhvillim uebfaqesh per hotele mal i zi', 'automatizim restorantesh budva', 'sherbime it mal i zi', 'dizajn ueb mal i zi', 'Corebit Studio'],
   },
 };
@@ -190,6 +190,7 @@ export default async function RootLayout({
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "WhatsApp",
+      "telephone": studioContact.whatsappLabel.replaceAll(" ", ""),
       "url": studioContact.whatsappUrl,
     },
   };
@@ -200,6 +201,7 @@ export default async function RootLayout({
     "@id": searchWebsiteId,
     "name": "Corebit Studio",
     "alternateName": ["Corebit Studio Montenegro", "Corebit"],
+    "inLanguage": Object.values(searchLanguageTags),
     "url": SITE_URL,
     "publisher": { "@id": searchOrganizationId }
   };
