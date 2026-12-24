@@ -287,7 +287,8 @@
     "prefilled_msg": "Dobar dan! Želim da razgovaram o veb razvoju i automatizaciji za moj biznis...",
     "locked_label": "Zaključano",
     "or_label": "Ili se povežite putem:",
-    "or_email_label": "Ili:"
+    "or_email_label": "Ili:",
+    "disclaimer": "Obim, cijenu i dostupne načine plaćanja dogovaramo ugovorom prije početka rada."
   },
   "footer": {
     "cta_btn": "Diskutuj o sajtu na Telegramu",
@@ -372,16 +373,20 @@
     "subtitle": "Jasni odgovori o našim tehnologijama, rokovima i regionalnoj podršci.",
     "items": [
       {
-        "q": "Koje tehnologije koristite?",
-        "a": "Razvijamo ultra brze veb sajtove koristeći Next.js (App Router) i Tailwind CSS. Svi projekti su optimizovani za maksimalne LCP performanse i hostovani na globalnoj Vercel Edge mreži. Integrišemo sigurne PostgreSQL baze podataka, Redis keširanje i besprekornu sinhronizaciju sa CRM sistemima kako bismo povećali vaš ROI i poslovnu konverziju."
+        "q": "Koliko košta izrada sajta?",
+        "a": "Osnovni sajt od 360 €. Paket Business košta 1.080 €, a Enterprise 3.150 € prije eventualnog popusta za punu uplatu. Integracije, plaćene usluge trećih strana, hosting i održavanje zavise od obima projekta. Prije rada dogovaramo pisanu ponudu."
       },
       {
-        "q": "Koji je rok izrade za prilagođene module automatizacije?",
-        "a": "Standardni B2B moduli, kao što su sistemi za automatsko rezervisanje i kalendari osoblja, isporučuju se za 2 do 4 nedelje. Kompletna rješenja na nivou preduzeća sa integracijom CRM-a, platnih šluzova i kalkulatora dobiti razvijaju se za 6 do 8 nedelja, garantujući visoke performanse i uštedu vremena menadžera."
+        "q": "Za koliko vremena se sajt može objaviti?",
+        "a": "Jednostavan sajt može biti gotov od 7 dana nakon dogovora o obimu, sadržaju i pristupu. Za rezervacije i veb aplikacije dogovaramo poseban rok za razvoj i testiranje. Datum isporuke utvrđujemo ugovorom."
       },
       {
-        "q": "Da li pružaš lokalizovanu tehničku podršku u Crnoj Gori, Srbiji i Albaniji?",
-        "a": "Da! Pružamo namjensku tehničku podršku za kompanije u Crnoj Gori (Budva, Tivat, Podgorica), Srbiji (Beograd) i Albaniji (Tirana). Garantujemo vrijeme odgovora po SLA ugovoru kraće od 2 sata, štedeći radno vrijeme vaših zaposlenih, kontrolišući integraciju CRM-a i osiguravajući stabilan rad kalkulatora ROI-ja i rezervacija."
+        "q": "Kako funkcionišu onlajn rezervacije?",
+        "a": "Klijent bira uslugu i slobodan termin i šalje zahtjev preko sajta. Dogovaramo koje rezervacije potvrđuje osoblje, da li su potrebni podsjetnici i kako se sinhronizuje raspoloživost. Primjere možete isprobati u interaktivnim demonstracijama."
+      },
+      {
+        "q": "Da li nudite održavanje nakon objave?",
+        "a": "Radimo iz Tivta i možemo voditi projekte na daljinu. Održavanje, rad na lokaciji ako je dostupan, radno vrijeme i rokove odgovora dogovaramo pojedinačno prije početka rada."
       }
     ]
   },
@@ -473,11 +478,11 @@
     "modules": {
       "pms": {
         "title": "PMS & Channel Sync",
-        "desc": "Trenutno ažuriranje slobodnih soba i stolova na kanalima Booking, AirBnb i internim kalendarima."
+        "desc": "Povezivanje podržanih platformi za rezervacije i kalendara; obim i dozvoljeni pristup provjeravamo prije ponude."
       },
       "pay": {
         "title": "Sigurni platni prolazi",
-        "desc": "PCI-DSS kompatibilna rješenja za SEPA bankovne transfere, integraciju sa Stripe-om i lokalne metode plaćanja."
+        "desc": "Procjenjujemo mogućnost povezivanja platnog servisa, uslove registracije i sigurnosne zahtjeve."
       },
       "notify": {
         "title": "Sistem za obavještenja gostiju",
