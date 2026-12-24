@@ -287,7 +287,8 @@
     "prefilled_msg": "Hello! I would like to discuss web development and automation solutions for my business...",
     "locked_label": "Locked",
     "or_label": "Or connect via:",
-    "or_email_label": "Or:"
+    "or_email_label": "Or:",
+    "disclaimer": "The scope, price and supported payment methods are agreed in the contract before work starts."
   },
   "footer": {
     "cta_btn": "Submit Your Custom Project Inquiry",
@@ -372,16 +373,20 @@
     "subtitle": "Clear answers about our process, timeline, and how we work with businesses in your region.",
     "items": [
       {
-        "q": "What do I actually get with a booking system?",
-        "a": "With our booking system, your clients book directly on your website 24/7 without phone calls or WhatsApp messages. It automatically sends SMS reminders, prevents double-bookings, and integrates seamlessly with popular CRMs. This reduces manual workload, secures client data in PostgreSQL, and yields a fast, measurable return on investment (ROI)."
+        "q": "How much does a website cost?",
+        "a": "A basic website package starts at €360. The business package is €1,080 and the enterprise package is €3,150 before any applicable full-payment discount. Complex integrations, paid external services, hosting and ongoing support depend on the agreed scope. We provide a written quote before work starts."
       },
       {
-        "q": "How quickly will my website be ready?",
-        "a": "A starter website featuring a fast contact form is ready in 7 days. A full business booking platform with SMS notifications, CRM synchronization, and a custom profit calculator takes 2 to 4 weeks. Large-scale corporate web systems are developed within 6 to 8 weeks, ensuring high page speed and fully optimized code."
+        "q": "How quickly can a website launch?",
+        "a": "A simple website may be ready from 7 days after scope, content and access are agreed. Booking systems and custom web applications need an individual timeline covering implementation and testing. The delivery date is agreed in your contract."
       },
       {
-        "q": "Do you provide support for businesses in Montenegro, Serbia, and Albania?",
-        "a": "Yes! We provide dedicated remote and on-site support for businesses in Montenegro (Tivat, Budva, Podgorica), Serbia (Belgrade), and Albania (Tirana). We guarantee response times under 2 hours via SLA, saving business owners time, maintaining database sync, and ensuring the profit-loss calculator and booking workflows perform flawlessly."
+        "q": "How does online booking work?",
+        "a": "Customers select a service and available time and send a booking request from the website. We agree which bookings require staff approval, whether reminders are needed and how availability is synchronized. See the interactive demos for example workflows."
+      },
+      {
+        "q": "Can you support my business after launch?",
+        "a": "We work from Tivat, Montenegro, and can coordinate projects remotely. Maintenance, on-site work if available, support hours and response commitments are agreed individually before work starts."
       }
     ]
   },
@@ -472,11 +477,11 @@
     "modules": {
       "pms": {
         "title": "PMS & Channel Sync",
-        "desc": "Instant updates of room allocations and restaurant tables across Booking, AirBnb, and internal calendars."
+        "desc": "Connect supported reservation platforms and calendars; the scope and approved access are checked before quoting."
       },
       "pay": {
         "title": "Secure Payment Gateways",
-        "desc": "PCI-DSS compliant setups for SEPA bank transfers, Stripe integrations, and alternate local payment mechanisms."
+        "desc": "We can assess a payment-provider integration based on its availability, onboarding requirements and security documentation."
       },
       "notify": {
         "title": "Customer Alerts Engine",
