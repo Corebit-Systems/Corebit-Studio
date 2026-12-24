@@ -170,3 +170,18 @@
   from { color: #a7f3d0; transform: translateY(5px); opacity: .55; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* Shared desktop tracks keep the price, audience, scope and actions aligned,
+   regardless of locale or payment option. Mobile stays naturally stacked. */
+@media (min-width: 1024px) {
+  @supports (grid-template-rows: subgrid) {
+    .pricingGrid > .pricingCard {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+    .pricingGrid > .pricingCard > :last-child {
+      margin-top: 0;
+    }
+  }
+}
