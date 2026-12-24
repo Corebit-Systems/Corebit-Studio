@@ -228,7 +228,7 @@ export default function HeroCore({ expanded, onReady }: HeroCoreProps) {
     function animate(now: number) {
       frame = requestAnimationFrame(animate);
       const delta = lastDraw ? now - lastDraw : 16;
-      if (lastDraw && delta < (coarse ? 29 : 14)) return;
+      if (lastDraw && delta < (coarse ? 40 : 14)) return;
       lastDraw = now;
       time += Math.min(delta, 60) / 1000;
       x += (targetX - x) * 0.065;

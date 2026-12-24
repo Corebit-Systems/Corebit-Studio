@@ -207,3 +207,55 @@
     visibility: hidden;
   }
 }
+/* Mobile movement belongs to the artwork and touch controls, never the readable
+   LCP headline. Every section remains visible without JavaScript. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  [data-interactive-core="true"] .hero-enter {
+    animation-duration: .72s;
+    animation-timing-function: cubic-bezier(.16,.7,.2,1);
+  }
+
+  [data-interactive-core="true"] .hero-enter-detail { animation-delay: .08s; }
+  [data-interactive-core="true"] .hero-enter-actions { animation-delay: .16s; }
+
+  [data-interactive-core="true"] .hero-core {
+    translate: 0 var(--mobile-core-offset, 0px);
+    transform-origin: center 82%;
+  }
+
+  [data-interactive-core="true"] .hero-artwork[data-core-ready="true"] .hero-core {
+    animation: mobile-core-settle .95s cubic-bezier(.18,.72,.22,1);
+  }
+
+  [data-mobile-visual="visible"] [data-mobile-motion-art] {
+    animation: mobile-portfolio-arrive .7s cubic-bezier(.18,.74,.22,1);
+  }
+
+  .section-enter {
+    animation-name: mobile-section-arrive;
+    animation-duration: .65s;
+  }
+
+  .mobile-tactile {
+    transition: transform .18s cubic-bezier(.2,.7,.3,1), background-color .18s ease, border-color .18s ease;
+  }
+
+  .mobile-tactile:active { transform: scale(.975); }
+}
+
+@keyframes mobile-core-settle {
+  from { transform: translateY(24px) scale(.93); opacity: .7; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes mobile-portfolio-arrive {
+  from { transform: translateY(19px) scale(.94); opacity: .72; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes mobile-section-arrive {
+  from { transform: translateY(24px); opacity: .82; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping, .animate-pulse, .animate-bounce { animation: none !important; }
+}

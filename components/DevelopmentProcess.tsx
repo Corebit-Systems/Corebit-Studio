@@ -183,7 +183,7 @@ export default function DevelopmentProcess({ locale }: { locale: Locale }) {
               <button key={step.title} id={`process-tab-${index}`} role="tab" type="button"
                 aria-selected={selected} aria-controls={`process-panel-${index}`} tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveStep(index)}
-                className={`${styles.tab} font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400`}>
+                className={`mobile-tactile ${styles.tab} font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400`}>
                 <span aria-hidden="true" className={styles.tabId}>{String(index + 1).padStart(2, '0')}</span>
                 <span>{step.title}</span>
               </button>
