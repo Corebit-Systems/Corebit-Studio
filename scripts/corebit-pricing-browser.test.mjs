@@ -14,7 +14,7 @@ const browser = await puppeteer.launch({headless: true, channel: 'chrome'});
 try {
   for (const locale of locales) {
     const dict = JSON.parse(await readFile(new URL('../i18n/dictionaries/' + locale + '.json', import.meta.url)));
-    for (const width of [390, 1440]) {
+    for (const width of [390, 1024, 1440]) {
       const page = await browser.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -49,7 +49,25 @@ try {
       const response = await page.goto(origin+'/'+locale,{waitUntil:'networkidle0'});
       assert.equal(response.status(),200);
       await page.waitForSelector('#pricing');
+      async function expectAlignment() {
+        const geometry = await page.$$eval('#pricing [data-pricing-plan]', cards => cards.map(card => ({
+          card: card.getBoundingClientRect().top,
+          rows: [...card.children].map(child => child.getBoundingClientRect().top),
+          bottom: card.getBoundingClientRect().bottom,
+        })));
+        assert.equal(geometry.length, 3);
+        if (width >= 1024) {
+          for (const card of geometry.slice(1)) {
+            assert.ok(Math.abs(card.card - geometry[0].card) <= 1, 'card top');
+            assert.ok(Math.abs(card.bottom - geometry[0].bottom) <= 1, 'card bottom');
+            card.rows.forEach((top, index) => assert.ok(Math.abs(top - geometry[0].rows[index]) <= 1, `${locale} ${width} row ${index}: ${top} vs ${geometry[0].rows[index]}`));
+          }
+        } else {
+          assert.ok(geometry[1].card > geometry[0].bottom && geometry[2].card > geometry[1].bottom, 'mobile cards stack');
+        }
+      }
       await expectPrices(false);
+      await expectAlignment();
       if (width === 390) {
         await page.$eval('#faq details summary', el=>el.click());
         const faq = await page.$eval('#faq details', e=>e.innerText);
@@ -58,6 +76,7 @@ try {
       await page.$eval('#pricing button[aria-pressed="false"]', el=>el.click());
       await page.waitForFunction(() => document.querySelector('#pricing button')?.getAttribute('aria-pressed')==='true');
       await expectPrices(true);
+      await expectAlignment();
       // Portfolio -> same plan and payment mode in the contact form.
       if (width===390) {
         const href = await page.$eval(cardSelector('business')+' a[href*="/portfolio/"]',e=>e.getAttribute('href'));

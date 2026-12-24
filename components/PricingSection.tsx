@@ -129,7 +129,7 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
         </button>
       </div>
 
-      <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
+      <div className={`${effects.pricingGrid} grid w-full grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5`}>
         {pricingPlans.map((plan) => {
           const tier = dict[pricingTierKeys[plan]];
           const featured = plan === 'business';
@@ -146,7 +146,7 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
             <article
               key={plan}
               data-pricing-plan={plan}
-              className={`flex min-w-0 flex-col gap-5 rounded-3xl border p-5 transition-colors sm:p-7 ${featured ? 'border-emerald-500/40 bg-emerald-500/[0.05] hover:border-emerald-500/60' : 'border-white/10 bg-white/[0.03] hover:border-white/20'}`}
+              className={`${effects.pricingCard} flex min-w-0 flex-col gap-5 rounded-3xl border p-5 transition-colors sm:p-7 ${featured ? 'border-emerald-500/40 bg-emerald-500/[0.05] hover:border-emerald-500/60' : 'border-white/10 bg-white/[0.03] hover:border-white/20'}`}
             >
               <div className="space-y-2">
                 <h3 className={`text-xl font-semibold tracking-tight ${featured ? 'text-emerald-300' : 'text-white'}`}>{tier.title}</h3>
