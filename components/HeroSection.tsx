@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroArtwork from '@/public/hero-emerald-core.webp';
+import heroCorePoster from '@/public/hero-core-poster.webp';
 
 export interface HeroDict {
   title: string;
@@ -78,7 +79,7 @@ export default function HeroSection({ dict, starterPrice, featured, interactiveC
         className="relative isolate overflow-hidden"
       >
         <div aria-hidden="true" data-core-ready={coreReady} className="hero-artwork pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-[1800px] overflow-hidden">
-          <motion.div style={{ y: reduceMotion ? 0 : scrollOffset }} className="hero-artwork-scroll absolute inset-0">
+          {!interactiveCore && <motion.div style={{ y: reduceMotion ? 0 : scrollOffset }} className="hero-artwork-scroll absolute inset-0">
             <motion.div
               style={{ x: reduceMotion ? 0 : artworkX, y: reduceMotion ? 0 : artworkY }}
               className="hero-artwork-image absolute inset-0"
@@ -92,11 +93,16 @@ export default function HeroSection({ dict, starterPrice, featured, interactiveC
                 className="object-cover object-right"
               />
             </motion.div>
-          </motion.div>
+          </motion.div>}
           {interactiveCore && (
-            <motion.div style={{ '--mobile-core-offset': mobileCoreOffset } as MotionStyle} className="hero-core absolute inset-y-0 right-0 w-full motion-reduce:hidden lg:w-[60%]">
-              <HeroCore expanded={quoteHovered || quoteFocused} onReady={setCoreReady} />
+            <>
+              <div className="hero-core-poster absolute inset-y-0 right-0 w-full lg:w-[60%]">
+                <Image src={heroCorePoster} alt="" preload unoptimized className="hero-core-poster-image" />
+              </div>
+              <motion.div style={{ '--mobile-core-offset': mobileCoreOffset } as MotionStyle} className="hero-core absolute inset-y-0 right-0 w-full motion-reduce:hidden lg:w-[60%]">
+                <HeroCore expanded={quoteHovered || quoteFocused} onReady={setCoreReady} />
             </motion.div>
+            </>
           )}
         </div>
 
