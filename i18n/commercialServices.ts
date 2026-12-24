@@ -24,7 +24,7 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Language versions, business information and search-ready pages",
           "Contact forms and optional appointment or booking integrations"
         ],
-        "Share your existing website, business services, languages and required integrations. A basic website package starts at €360; booking systems, extra languages and external services are scoped separately."
+        "Share your existing website, business services, languages and required integrations. A basic website package starts at €360 with full upfront payment (€400 in two milestones); booking systems, extra languages and external services are scoped separately."
       ],
       [
         "Custom web application development",
@@ -79,7 +79,7 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Языковые версии, информация о бизнесе и техническое SEO",
           "Формы заявок и, по необходимости, календарь записи"
         ],
-        "Пришлите ссылку на действующий сайт, список услуг, языков и нужных подключений. Базовый пакет начинается от €360; бронирование, дополнительные языки и внешние сервисы согласуем отдельно."
+        "Пришлите ссылку на действующий сайт, список услуг, языков и нужных подключений. Базовый пакет начинается от 360 € при полной предоплате (400 € при оплате 50/50); бронирование, дополнительные языки и внешние сервисы согласуем отдельно."
       ],
       [
         "Разработка веб-приложений и PWA на заказ",
@@ -134,7 +134,7 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Jezičke verzije, poslovni podaci i tehnički SEO",
           "Obrasci za upite i opcioni kalendar rezervacija"
         ],
-        "Pošaljite postojeći sajt, spisak usluga, jezike i potrebne integracije. Osnovni paket počinje od 360 €; rezervacije, dodatni jezici i spoljni servisi dogovaraju se posebno."
+        "Pošaljite postojeći sajt, spisak usluga, jezike i potrebne integracije. Osnovni paket počinje od 360 € uz punu uplatu (400 € pri plaćanju 50/50); rezervacije, dodatni jezici i spoljni servisi dogovaraju se posebno."
       ],
       [
         "Razvoj web aplikacija i PWA po mjeri",
@@ -189,7 +189,7 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Jezičke verzije, poslovni podaci i tehnički SEO",
           "Obrasci za upite i opcioni kalendar zakazivanja"
         ],
-        "Pošaljite postojeći sajt, spisak usluga, jezike i potrebne integracije. Osnovni paket počinje od 360 €; rezervacije, dodatni jezici i spoljni servisi dogovaraju se posebno."
+        "Pošaljite postojeći sajt, spisak usluga, jezike i potrebne integracije. Osnovni paket počinje od 360 € uz punu uplatu (400 € pri plaćanju 50/50); rezervacije, dodatni jezici i spoljni servisi dogovaraju se posebno."
       ],
       [
         "Razvoj veb aplikacija i PWA po meri",
@@ -244,7 +244,7 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Versione gjuhësore, të dhëna biznesi dhe SEO teknik",
           "Formularë kontakti dhe kalendar rezervimesh sipas nevojës"
         ],
-        "Dërgoni faqen ekzistuese, shërbimet, gjuhët dhe integrimet e nevojshme. Paketa bazë fillon nga 360 €; rezervimet, gjuhët shtesë dhe shërbimet e jashtme përcaktohen veçmas."
+        "Dërgoni faqen ekzistuese, shërbimet, gjuhët dhe integrimet e nevojshme. Paketa bazë fillon nga 360 € me parapagim të plotë (400 € me pagesë 50/50); rezervimet, gjuhët shtesë dhe shërbimet e jashtme përcaktohen veçmas."
       ],
       [
         "Zhvillim aplikacionesh web dhe PWA sipas kërkesës",

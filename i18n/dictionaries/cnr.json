@@ -10,7 +10,7 @@
     "subtitle": "Izrađujemo sajtove za restorane, auto servise i rent a car, uz onlajn rezervacije, zakazivanje i obavještenja za klijente.",
     "cta": "Saznaj cijenu sajta",
     "discussion_cta": "Razgovarajmo o projektu",
-    "starter": "Početni sajt od {price} · Izrada od 7 dana",
+    "starter": "Osnovni sajt od {price} uz plaćanje 50/50 · 10% popusta za punu uplatu unaprijed",
     "cases_cta": "Pogledajte projekte",
     "case_label": "Projekat studija",
     "case_cta": "Pogledajte projekat",
@@ -201,52 +201,59 @@
         }
       ]
     },
-    "title": "Komercijalni Paketi",
-    "subtitle": "Transparentna inženjerska rješenja fokusirana na ROI vašeg poslovanja.",
-    "toggle_full": "Puna Uplata (-10%)",
-    "toggle_split": "Plaćanje na rate (50/50)",
+    "title": "Paketi izrade sajtova",
+    "subtitle": "Početne cijene za nove projekte. Start i Biznis plaćate 50/50 ili uz 10% popusta za punu uplatu unaprijed. Konačni obim i cijenu dogovaramo pisano.",
+    "toggle_full": "Uplata unaprijed (-10%)",
+    "toggle_split": "Plaćanje 50/50",
     "audience_label": "Kome odgovara",
     "includes_label": "Šta je uključeno",
-    "first_payment": "Prva uplata",
-    "second_payment": "Druga uplata",
+    "first_payment": "Avans od",
+    "second_payment": "Ostatak od",
     "case_label": "Primjer projekta",
     "tier1": {
-      "title": "Entry / Kickstart",
-      "price": 360,
+      "title": "Start / Osnovni sajt",
+      "price": 400,
       "audience": "Malim firmama i stručnjacima kojima je potreban jednostavan sajt.",
       "includes": [
-        "Usluge i cijene",
-        "Kontakt podaci firme",
-        "Prikaz na telefonu i računaru"
+        "Jednostavan sajt firme na jednom jeziku",
+        "Usluge, cijene i kontakt obrazac",
+        "Prilagodljiv prikaz i osnovni tehnički SEO"
       ],
-      "btn": "Naruči Start sajt"
+      "btn": "Zatraži ponudu Start"
     },
     "tier2": {
-      "title": "Growth / Business",
-      "price": 1080,
+      "title": "Biznis / Rezervacije",
+      "price": 1200,
       "audience": "Firmama koje primaju termine ili rezervacije preko sajta.",
       "includes": [
-        "Kalendar za onlajn rezervacije",
-        "SMS podsjetnici",
-        "Upiti na jednom mjestu"
+        "Sajt sa kalendarom rezervacija za jednu lokaciju",
+        "Zahtjevi za rezervaciju i dogovoreni podsjetnici",
+        "Upiti i slobodni termini na jednom mjestu"
       ],
-      "btn": "Naruči Biznis sajt"
+      "btn": "Zatraži ponudu Biznis"
     },
     "tier3": {
-      "title": "Enterprise Arhitektura",
-      "price": 3150,
+      "title": "Razvoj po mjeri",
+      "price": null,
       "audience": "Firmama sa više lokacija ili složenim rezervacijama.",
       "includes": [
-        "Rezervacije prilagođene poslovanju",
-        "Upravljanje sa više lokacija",
-        "Jedinstven upravljački panel"
+        "Složeni procesi i platforme za više lokacija",
+        "Paneli, integracije i automatizacija po dogovoru",
+        "Arhitektura, razvoj i testiranje prema obimu"
       ],
-      "btn": "Pošalji upit za individualni projekat"
-    }
+      "btn": "Razgovarajmo o projektu"
+    },
+    "price_from": "Od",
+    "standard_price": "Ukupno 50/50 od",
+    "discounted_price": "Uplata unaprijed od",
+    "saving": "Ušteda",
+    "custom_price": "Individualna ponuda",
+    "custom_payment": "Uslove plaćanja dogovaramo u ponudi; popust na pakete ne važi.",
+    "custom_includes_label": "Primjeri onoga što možemo izraditi"
   },
   "leak": {
     "title": "Gubite li klijente a da toga niste ni svjesni?",
-    "subtitle": "Spora učitavanja i manuelna koordinacija smanjuju vaš profit.",
+    "subtitle": "Jednostavan scenario za procjenu mogućeg uticaja propuštenih rezervacija na prihod.",
     "text": "Sporo učitavanje može otežati rezervaciju. Ručno dogovaranje termina u porukama može dovesti do propuštenih ili dvostrukih rezervacija. Onlajn rezervacije prikazuju slobodne termine i objedinjuju upite."
   },
   "contact_form": {
@@ -374,7 +381,7 @@
     "items": [
       {
         "q": "Koliko košta izrada sajta?",
-        "a": "Osnovni sajt od 360 €. Paket Business košta 1.080 €, a Enterprise 3.150 € prije eventualnog popusta za punu uplatu. Integracije, plaćene usluge trećih strana, hosting i održavanje zavise od obima projekta. Prije rada dogovaramo pisanu ponudu."
+        "a": "Start sajt od 400 € uz plaćanje 50/50 (200 € + 200 €), ili od 360 € uz punu uplatu unaprijed. Biznis sa rezervacijama od 1.200 € (600 € + 600 €), ili od 1.080 € unaprijed. Razvoj po mjeri procjenjujemo pojedinačno. Dodatni jezici, funkcije, plaćene usluge, hosting i podrška zavise od obima i navode se u pisanoj ponudi."
       },
       {
         "q": "Za koliko vremena se sajt može objaviti?",
@@ -402,11 +409,11 @@
   },
   "roi": {
     "title": "Procjena propuštenog prihoda",
-    "slider1_label": "Koliko rezervacija ili klijenata gubite mjesečno zbog ručne koordinacije?",
+    "slider1_label": "Procijenjeni broj propuštenih rezervacija ili klijenata mjesečno",
     "slider2_label": "Prosječan račun po rezervaciji / klijentu (€)",
-    "result_label": "Procjena mjesečnog gubitka",
+    "result_label": "Mogući propušteni prihod",
     "grid_label": "Svako polje predstavlja jednog klijenta ili jednu rezervaciju",
-    "result_desc": "Prema unesenim vrijednostima, propušteni prihod može iznositi oko {amount} € mjesečno.",
+    "result_desc": "Na osnovu vaših unosa, mogući propušteni prihod u ovom scenariju iznosi {amount} € mjesečno. To nije izmjereni gubitak, dobit ni garancija povrata prihoda.",
     "cta_btn": "Saznaj cijenu sajta"
   },
   "reviews": {

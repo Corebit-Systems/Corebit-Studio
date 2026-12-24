@@ -10,7 +10,7 @@
     "subtitle": "We build websites for restaurants, auto services, and car rentals, with online reservations, appointment scheduling and customer notifications.",
     "cta": "Get website price",
     "discussion_cta": "Discuss your project",
-    "starter": "Starter website from {price} · Launch from 7 days",
+    "starter": "Starter website from {price} with 50/50 payments · 10% off with full upfront payment",
     "cases_cta": "See our work",
     "case_label": "Featured project",
     "case_cta": "View case study",
@@ -201,52 +201,59 @@
         }
       ]
     },
-    "title": "Commercial Directives",
-    "subtitle": "Transparent, high-conversion engineering packages focused on business ROI.",
-    "toggle_full": "Full Payment (-10%)",
-    "toggle_split": "Milestone (50/50)",
+    "title": "Website packages",
+    "subtitle": "Starting prices for new projects. Choose 50/50 payments or save 10% by paying for Starter or Business in full upfront. We agree the final scope and price in writing.",
+    "toggle_full": "Pay upfront (-10%)",
+    "toggle_split": "Milestones (50/50)",
     "audience_label": "Best for",
     "includes_label": "What’s included",
-    "first_payment": "First payment",
-    "second_payment": "Second payment",
+    "first_payment": "Deposit from",
+    "second_payment": "Final payment from",
     "case_label": "Project example",
     "tier1": {
-      "title": "Entry / Kickstart",
-      "price": 360,
+      "title": "Starter website",
+      "price": 400,
       "audience": "Small businesses and professionals who need a simple website.",
       "includes": [
-        "Services and prices",
-        "Business contact details",
-        "Mobile and desktop layouts"
+        "A simple business website in one language",
+        "Service and price information, contact form",
+        "Responsive layout and basic technical SEO"
       ],
-      "btn": "Order Starter Website"
+      "btn": "Request Starter quote"
     },
     "tier2": {
-      "title": "Growth / Business",
-      "price": 1080,
+      "title": "Business & booking",
+      "price": 1200,
       "audience": "Businesses that take appointments or reservations online.",
       "includes": [
-        "Online booking calendar",
-        "SMS reminders",
-        "Inquiries in one place"
+        "Website with a booking calendar for one location",
+        "Booking requests and agreed reminder integration",
+        "Inquiries and availability managed in one place"
       ],
-      "btn": "Order Business Website"
+      "btn": "Request Business quote"
     },
     "tier3": {
-      "title": "Enterprise Architecture",
-      "price": 3150,
+      "title": "Custom development",
+      "price": null,
       "audience": "Multi-location businesses and teams with complex booking needs.",
       "includes": [
-        "Custom booking workflows",
-        "Manage multiple locations",
-        "One shared dashboard"
+        "Custom workflows and multi-location platforms",
+        "Dashboards, integrations and automation as agreed",
+        "Architecture, development and testing to scope"
       ],
-      "btn": "Submit Custom Project Inquiry"
-    }
+      "btn": "Discuss custom project"
+    },
+    "price_from": "From",
+    "standard_price": "50/50 total from",
+    "discounted_price": "Upfront total from",
+    "saving": "Save",
+    "custom_price": "Individual quote",
+    "custom_payment": "Payment terms agreed in the proposal; the package discount does not apply.",
+    "custom_includes_label": "Examples of what we can build"
   },
   "leak": {
     "title": "Losing Clients While You're Not Looking?",
-    "subtitle": "A slow website and manual booking processes are draining your revenue every day.",
+    "subtitle": "A simple scenario to explore how missed bookings could affect your revenue.",
     "text": "Slow pages can get in the way of a booking. Managing appointments in chat can lead to missed or duplicate reservations. Online booking shows available times and keeps inquiries together."
   },
   "contact_form": {
@@ -374,7 +381,7 @@
     "items": [
       {
         "q": "How much does a website cost?",
-        "a": "A basic website package starts at €360. The business package is €1,080 and the enterprise package is €3,150 before any applicable full-payment discount. Complex integrations, paid external services, hosting and ongoing support depend on the agreed scope. We provide a written quote before work starts."
+        "a": "A Starter website starts at €400 with 50/50 payments (€200 + €200), or €360 paid in full upfront. A Business website with booking starts at €1,200 (€600 + €600), or €1,080 upfront. Custom development is quoted individually. Extra languages, custom features, paid services, hosting and support depend on the agreed scope and are specified in a written quote."
       },
       {
         "q": "How quickly can a website launch?",
@@ -402,11 +409,11 @@
   },
   "roi": {
     "title": "Estimated missed revenue",
-    "slider1_label": "How many bookings or clients do you lose per month due to manual coordination?",
+    "slider1_label": "Estimated bookings or customers missed per month",
     "slider2_label": "Average check per booking / client (€)",
-    "result_label": "Estimated monthly loss",
+    "result_label": "Potential missed revenue",
     "grid_label": "Each cell represents one customer or booking",
-    "result_desc": "Based on your inputs, missed revenue could be about €{amount} per month.",
+    "result_desc": "This scenario estimates {amount} € of potential monthly revenue using your inputs. It is not measured loss, profit or a guarantee of recovered revenue.",
     "cta_btn": "Get website price"
   },
   "reviews": {

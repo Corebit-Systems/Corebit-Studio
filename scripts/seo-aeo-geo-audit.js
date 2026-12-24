@@ -165,7 +165,7 @@ async function checkPage(path, locale, localizedPaths, type, project) {
   if (type !== 'case' && type !== 'policy' && type !== 'commercial') {
     assert.ok(html.includes('id="faq"'), path);
     const faq = html.match(/<section id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(faq && faq.includes('360') && faq.includes('1') && faq.includes('080') && faq.includes('150'), 'Missing visible pricing answer: ' + path);
+    assert.ok(faq && /400/.test(faq) && /360/.test(faq) && /1[,.\s]200/.test(faq) && /1[,.\s]080/.test(faq) && !/3[,.\s]150/.test(faq), 'Missing or stale visible pricing answer: ' + path);
     assert.ok(tags(faq, 'details').length >= 4, path);
     const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
     assert.ok(header, `Missing navigation on ${path}`);

@@ -133,7 +133,7 @@ export async function submitContactForm(formData: FormData) {
   const paymentNames = { full: 'Full payment (-10%)', split: 'Milestone payments (50/50)' };
   const projectTitle = reference ? projectReferences[reference] : undefined;
   const packageName = pricing ? planNames[pricing.plan] : undefined;
-  const packageDetails = pricing ? `${planNames[pricing.plan]} · ${paymentNames[pricing.payment]}` : undefined;
+  const packageDetails = pricing ? (pricing.plan === 'enterprise' ? 'Custom development - individual quote and payment terms' : `${planNames[pricing.plan]} · ${paymentNames[pricing.payment]}`) : undefined;
   const inquiryContext = [packageName, projectTitle].filter(Boolean).join(' / ');
 
   // 5. Generate secure Lead ID — primary GDPR reference for this record
