@@ -1,6 +1,6 @@
 import type { Locale } from './getDictionary';
 
-export const commercialServiceIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation'] as const;
+export const commercialServiceIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation', 'website-redesign', 'booking-system-development'] as const;
 export type CommercialServiceId = (typeof commercialServiceIds)[number];
 type Service = [title: string, summary: string, intro: string, deliverables: string[], estimate: string];
 type Copy = { heading: string; cta: string; case: string; scope: string; quote: string; related: string; price: string; items: Service[] };
@@ -58,6 +58,28 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Monitoring, freshness indicators and failure handling"
         ],
         "List the sources, update frequency, required fields and intended use. We check access terms and the reliability of each source first. External APIs, hosting and ongoing maintenance are quoted separately."
+      ],
+      [
+        "Website redesign in Montenegro",
+        "Modernise an outdated business website without losing its existing search visibility, useful content or customer enquiries.",
+        "A complete rebuild is not always necessary. We review your current mobile experience, indexed pages, contact and booking flow, then propose targeted improvements or a new design. Before launch we map old URLs to their replacements and check redirects, forms and analytics.",
+        [
+          "Mobile redesign, clearer service pages and faster first loading",
+          "Migration of content, URL mapping and technical SEO checks",
+          "Testing enquiry forms and existing integrations before launch"
+        ],
+        "Share your current website, the pages that bring customers, the features you must keep and what is not working. We agree whether targeted fixes or a rebuild make sense and quote the work in writing."
+      ],
+      [
+        "Online booking system development in Montenegro",
+        "Build online reservations, appointments and scheduling around your existing business workflow, without automatically replacing your CRM or PMS.",
+        "A booking form should reduce staff workload, not create another disconnected inbox. We map the process from available slots to confirmation, cancellations and notifications. Hotels, restaurants and rentals have different availability rules, and we verify integration access before proposing real-time bookings.",
+        [
+          "Availability calendar and reservation or appointment requests",
+          "Staff approval, notifications and cancellation rules",
+          "Integration with existing booking software where supported"
+        ],
+        "Send your current website, system name, booking rules and the steps staff perform manually. We can start with a booking request and staff approval, then scope live availability, payments and integrations separately."
       ]
     ]
   },
@@ -113,6 +135,28 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Мониторинг, отметки актуальности и обработка ошибок"
         ],
         "Укажите источники, поля, частоту обновления и назначение данных. Сначала проверим условия доступа и надёжность источников. Внешние API, хостинг и сопровождение считаются отдельно."
+      ],
+      [
+        "Редизайн сайта в Черногории",
+        "Обновляем устаревшие сайты бизнеса: современный мобильный дизайн, понятные заявки и сохранение важных страниц в поиске.",
+        "Полная переделка нужна не всегда. Проверяем мобильную версию, страницы в поиске, формы и бронирование, затем предлагаем точечные улучшения или новый дизайн. Перед запуском составляем карту старых и новых адресов, проверяем перенаправления, формы и аналитику.",
+        [
+          "Мобильный дизайн, понятные услуги и ускорение первой загрузки",
+          "Перенос материалов, карта адресов и техническая проверка SEO",
+          "Проверка заявок и существующих интеграций перед запуском"
+        ],
+        "Пришлите ссылку на действующий сайт, страницы, которые приводят клиентов, обязательные функции и список проблем. Согласуем, что выгоднее: исправления или полная переделка, и дадим письменную смету."
+      ],
+      [
+        "Разработка систем онлайн-бронирования в Черногории",
+        "Создаём системы бронирования, записи и управления расписанием с учётом действующей CRM или PMS.",
+        "Система записи должна уменьшать нагрузку персонала, а не создавать ещё один почтовый ящик. Продумываем путь от доступного времени до подтверждения, отмены и уведомлений. У отелей, ресторанов и проката разные правила доступности; сначала проверяем возможности интеграций.",
+        [
+          "Календарь доступности и заявки на бронирование",
+          "Подтверждение сотрудником, уведомления и правила отмены",
+          "Подключение существующей системы бронирования при наличии доступа"
+        ],
+        "Пришлите ссылку на сайт, название используемой системы, правила бронирования и ручные операции сотрудников. Начать можно с заявки и подтверждения персоналом; доступность в реальном времени, оплаты и интеграции оцениваются отдельно."
       ]
     ]
   },
@@ -168,6 +212,28 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Nadzor, oznake ažurnosti i obrada grešaka"
         ],
         "Navedite izvore, polja, učestalost ažuriranja i namjenu. Prvo provjeravamo uslove pristupa i pouzdanost izvora. Spoljni API, hosting i održavanje procjenjuju se posebno."
+      ],
+      [
+        "Redizajn web sajta u Crnoj Gori",
+        "Modernizacija zastarjelih poslovnih sajtova uz bolji prikaz na telefonu, jasne upite i očuvanje važnih stranica u pretrazi.",
+        "Potpuna izrada od početka nije uvijek potrebna. Pregledamo prikaz na telefonu, indeksirane stranice, obrasce i rezervacije, pa predlažemo ciljane izmjene ili novi dizajn. Prije objave mapiramo stare i nove adrese i provjeravamo preusmjerenja, obrasce i analitiku.",
+        [
+          "Redizajn za mobilne uređaje, jasne usluge i brže učitavanje",
+          "Prenos sadržaja, mapiranje adresa i tehnički SEO",
+          "Provjera upita i postojećih integracija prije objave"
+        ],
+        "Pošaljite postojeći sajt, stranice koje dovode klijente, neophodne funkcije i probleme. Dogovorićemo da li su bolje ciljane popravke ili novi sajt i dati pisanu procjenu."
+      ],
+      [
+        "Razvoj sistema za onlajn rezervacije u Crnoj Gori",
+        "Sistemi rezervacija, zakazivanja i rasporeda prilagođeni poslovanju, uz postojeći CRM ili PMS gdje je moguće.",
+        "Sistem zakazivanja treba da rastereti osoblje, a ne da uvede još jedno nepovezano sanduče. Planiramo put od slobodnog termina do potvrde, otkazivanja i obavještenja. Hoteli, restorani i rent-a-car imaju različita pravila raspoloživosti; mogućnosti integracije provjeravamo unaprijed.",
+        [
+          "Kalendar raspoloživosti i zahtjevi za rezervaciju",
+          "Potvrda osoblja, obavještenja i pravila otkazivanja",
+          "Povezivanje postojećeg sistema kada je podržano"
+        ],
+        "Pošaljite sajt, naziv postojećeg sistema, pravila rezervacije i korake koje osoblje obavlja ručno. Možemo početi zahtjevom uz potvrdu osoblja; dostupnost uživo, plaćanja i integracije procjenjuju se posebno."
       ]
     ]
   },
@@ -223,6 +289,28 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Nadzor, oznake ažurnosti i obrada grešaka"
         ],
         "Navedite izvore, polja, učestalost ažuriranja i namenu. Prvo proveravamo uslove pristupa i pouzdanost izvora. Spoljni API, hosting i održavanje procenjuju se posebno."
+      ],
+      [
+        "Redizajn sajta za poslovanje u Crnoj Gori",
+        "Modernizacija zastarelih poslovnih sajtova uz bolji prikaz na telefonu, jasne upite i očuvanje važnih stranica u pretrazi.",
+        "Potpuna izrada od početka nije uvek potrebna. Pregledamo prikaz na telefonu, indeksirane stranice, obrasce i rezervacije, pa predlažemo ciljane izmene ili novi dizajn. Pre objave mapiramo stare i nove adrese i proveravamo preusmerenja, obrasce i analitiku.",
+        [
+          "Redizajn za mobilne uređaje, jasne usluge i brže učitavanje",
+          "Prenos sadržaja, mapiranje adresa i tehnički SEO",
+          "Provera upita i postojećih integracija pre objave"
+        ],
+        "Pošaljite postojeći sajt, stranice koje dovode klijente, neophodne funkcije i probleme. Dogovorićemo da li su bolje ciljane popravke ili novi sajt i dati pisanu procenu."
+      ],
+      [
+        "Razvoj sistema za onlajn rezervacije",
+        "Sistemi rezervacija, zakazivanja i rasporeda prilagođeni poslovanju, uz postojeći CRM ili PMS gde je moguće.",
+        "Sistem zakazivanja treba da rastereti osoblje, a ne da uvede još jedno nepovezano sanduče. Planiramo put od slobodnog termina do potvrde, otkazivanja i obaveštenja. Hoteli, restorani i rent-a-car imaju različita pravila dostupnosti; mogućnosti integracije proveravamo unapred.",
+        [
+          "Kalendar dostupnosti i zahtevi za rezervaciju",
+          "Potvrda osoblja, obaveštenja i pravila otkazivanja",
+          "Povezivanje postojećeg sistema kada je podržano"
+        ],
+        "Pošaljite sajt, naziv postojećeg sistema, pravila rezervacije i korake koje osoblje obavlja ručno. Možemo početi zahtevom uz potvrdu osoblja; dostupnost uživo, plaćanja i integracije procenjuju se posebno."
       ]
     ]
   },
@@ -278,6 +366,28 @@ export const commercialServiceCopy: Record<Locale, Copy> = {
           "Monitorim, shënim aktualiteti dhe trajtim gabimesh"
         ],
         "Listoni burimet, fushat, shpeshtësinë dhe qëllimin. Së pari kontrollojmë kushtet e aksesit dhe besueshmërinë. API-të e jashtme, hostimi dhe mirëmbajtja llogariten veçmas."
+      ],
+      [
+        "Ridizajnim i faqeve të internetit në Mal të Zi",
+        "Modernizojmë faqet e vjetra të biznesit për celular, kërkesa të qarta dhe ruajtjen e faqeve të rëndësishme në kërkim.",
+        "Nuk nevojitet gjithmonë një faqe krejtësisht e re. Shqyrtojmë versionin për celular, faqet e indeksuara, formularët dhe rezervimet, pastaj propozojmë përmirësime ose dizajn të ri. Para publikimit hartëzojmë adresat e vjetra dhe të reja, kontrollojmë ridrejtimet, formularët dhe analitikën.",
+        [
+          "Ridizajnim për celular, shërbime të qarta dhe ngarkim më i shpejtë",
+          "Transferim përmbajtjeje, hartë e adresave dhe SEO teknik",
+          "Kontroll i kërkesave dhe integrimeve ekzistuese para publikimit"
+        ],
+        "Dërgoni faqen ekzistuese, faqet që sjellin klientë, funksionet që duhen ruajtur dhe problemet. Përcaktojmë nëse duhen korrigjime ose një faqe e re dhe japim një ofertë me shkrim."
+      ],
+      [
+        "Zhvillim i sistemeve të rezervimit online në Mal të Zi",
+        "Sisteme rezervimi, takimesh dhe orari sipas procesit të biznesit, me CRM ose PMS ekzistues kur është e mundur.",
+        "Sistemi duhet të ulë ngarkesën e stafit, jo të krijojë një kanal tjetër të shkëputur. Planifikojmë hapat nga oraret e lira deri në konfirmim, anulim dhe njoftime. Hotelet, restorantet dhe makinat me qira kanë rregulla të ndryshme; kontrollojmë integrimet paraprakisht.",
+        [
+          "Kalendar disponueshmërie dhe kërkesa rezervimi",
+          "Konfirmim nga stafi, njoftime dhe rregulla anulimi",
+          "Integrim me sistemet ekzistuese kur mbështetet"
+        ],
+        "Dërgoni faqen, emrin e sistemit ekzistues, rregullat dhe hapat që kryen stafi manualisht. Mund të fillojmë me kërkesa që konfirmon stafi; disponueshmëria në kohë reale, pagesat dhe integrimet vlerësohen veçmas."
       ]
     ]
   }
