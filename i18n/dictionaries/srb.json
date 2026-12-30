@@ -305,8 +305,8 @@
     "cupertino-roast": {
       "stack": [
         "Next.js 14 Edge",
-        "Tailwind Custom Config",
-        "Stripe Payments",
+        "Prilagođena Tailwind konfiguracija",
+        "Plaćanja preko Stripe-a",
         "Vercel KV"
       ],
       "features": [
@@ -317,10 +317,10 @@
     },
     "shift-drive": {
       "stack": [
-        "React Server Components",
+        "Serverske komponente React-a",
         "PostgreSQL",
         "WebSockets",
-        "Framer Motion Engine"
+        "Animacije uz Framer Motion"
       ],
       "features": [
         "Izračunavanje termina u realnom vremenu",
@@ -333,7 +333,7 @@
         "Next.js App Router",
         "Redis Caching",
         "Custom Webhooks",
-        "Glassmorphism UI"
+        "Interfejs sa efektom stakla"
       ],
       "features": [
         "Interaktivni SVG planovi za rezervacije stolova",
@@ -484,7 +484,7 @@
     "ready_label": "Spremno za integraciju",
     "modules": {
       "pms": {
-        "title": "PMS & Channel Sync",
+        "title": "Sinhronizacija PMS-a i kanala prodaje",
         "desc": "Povezivanje podržanih platformi za rezervacije i kalendara; obim i dozvoljeni pristup proveravamo pre ponude."
       },
       "pay": {

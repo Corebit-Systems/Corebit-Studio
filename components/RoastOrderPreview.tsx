@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Coffee, GlassWater, Minus, Plus, ReceiptText } from 'lucide-react';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import type { Locale } from '@/i18n/getDictionary';
 import effects from './SectionEffects.module.css';
 import styles from './RoastOrderPreview.module.css';
@@ -59,6 +60,8 @@ function formatPrice(cents: number, locale: Locale) {
 
 export default function RoastOrderPreview({ locale }: { locale: Locale }) {
   const copy = copies[locale];
+  const labels = interfaceCopy(locale);
+  const drinkNames = [labels.espresso, labels.cappuccino, labels.coldBrew];
   const volume = (ml: number) => `${ml} ${locale === 'ru' ? 'мл' : 'ml'}`;
   const [chosenSizes, setChosenSizes] = useState<Size[]>([0, 0, 0]);
   const [cart, setCart] = useState<Cart>({});
@@ -66,7 +69,7 @@ export default function RoastOrderPreview({ locale }: { locale: Locale }) {
     const id = `${index}-${size}`;
     const quantity = cart[id] ?? 0;
     const variant = drink.variants[size];
-    return quantity > 0 ? [{ id, name: drink.name, size: volume(variant.ml), quantity, price: variant.price }] : [];
+    return quantity > 0 ? [{ id, name: drinkNames[index], size: volume(variant.ml), quantity, price: variant.price }] : [];
   }));
   const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
 
@@ -83,7 +86,8 @@ export default function RoastOrderPreview({ locale }: { locale: Locale }) {
 
       <div className={`${styles.counter} grid gap-4 rounded-3xl border border-emerald-300/20 p-3 sm:gap-6 sm:p-6 md:grid-cols-[1.15fr_1fr]`}>
         <ul className="min-w-0 divide-y divide-white/10">
-          {drinks.map(({ name, Icon, variants }, index) => {
+          {drinks.map(({ Icon, variants }, index) => {
+            const name = drinkNames[index];
             const size = chosenSizes[index];
             return (
               <li key={name} className="grid min-w-0 grid-cols-[auto_1fr] items-center gap-3 py-4 first:pt-1 sm:gap-4">

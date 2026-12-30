@@ -1,5 +1,6 @@
 // File: C:\dev\Corebit-Studio\components\TechStackWidget.tsx
 import { Gauge, Layers, Brush, Cloud } from 'lucide-react';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import type { Locale } from '@/i18n/getDictionary';
 import packageInfo from '@/package.json';
 
@@ -73,6 +74,7 @@ const WIDGET_TEXTS: Record<Locale, {
 
 export default function TechStackWidget({ locale }: TechStackWidgetProps) {
   const texts = WIDGET_TEXTS[locale] || WIDGET_TEXTS.en;
+  const labels = interfaceCopy(locale);
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
@@ -82,7 +84,7 @@ export default function TechStackWidget({ locale }: TechStackWidgetProps) {
 
         {/* Widget Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-6 mb-8 relative z-10">
-          <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">{texts.title}</h3>
+          <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">{labels.techTitle}</h3>
         </div>
 
         {/* Tech Stack Metrics Grid */}
@@ -126,8 +128,8 @@ export default function TechStackWidget({ locale }: TechStackWidgetProps) {
               <Cloud size={20} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">{texts.hostLabel}</p>
-              <p className="text-sm font-bold text-white mt-1">{texts.hostDesc}</p>
+              <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">{labels.hostLabel}</p>
+              <p className="text-sm font-bold text-white mt-1">{labels.hostDesc}</p>
             </div>
           </div>
         </div>

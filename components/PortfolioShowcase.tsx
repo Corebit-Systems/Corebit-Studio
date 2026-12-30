@@ -5,6 +5,7 @@ import Link from 'next/link';
 import motionStyles from './PortfolioMotion.module.css';
 import PortfolioGallery from './PortfolioGallery';
 import ScrollAnimate from './ScrollAnimate';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import type { Locale } from '@/i18n/getDictionary';
 import { projectWorkflowAnchor, type ProjectReferenceId } from './projectReference';
 
@@ -17,11 +18,12 @@ export interface PortfolioShowcaseDict {
 const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'] as const;
 const sceneArtwork = { polako: 'polako', 'cupertino-roast': 'cupertino', 'shift-drive': 'shift', 'umami-bistro': 'umami', 'aura-wellness': 'aura' } as const;
 const slots = ['10:00', '11:30', '14:00', '15:30'];
-const drinks = ['Espresso', 'Cappuccino', 'Latte'];
 const panel = 'flex min-w-0 flex-col justify-center rounded-xl border border-white/10 bg-[#0a100f] p-3 shadow-[0_12px_26px_rgba(0,0,0,.35)]';
 const active = 'border-emerald-300/55 bg-emerald-400/20 text-emerald-200 group-hover:bg-emerald-400/30';
 
-function ProjectPreview({ project }: { project: ProjectReferenceId }) {
+function ProjectPreview({ project, locale }: { project: ProjectReferenceId; locale: Locale }) {
+  const { espresso, cappuccino, latte } = interfaceCopy(locale);
+  const drinks = [espresso, cappuccino, latte];
   switch (project) {
     case 'polako':
       return <Image src="/portfolio-scenes/polako.webp" alt="" width={1440} height={900} unoptimized className="h-full w-auto max-w-full rounded-lg border border-white/15 object-contain shadow-2xl" />;
@@ -119,7 +121,7 @@ export default function PortfolioShowcase({ dict, locale, linkLabel }: { dict: P
               <div className={motionStyles.projectVisual}>
                 <Image src={`/portfolio-scenes/${sceneArtwork[project]}.webp`} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className={motionStyles.sceneImage} unoptimized />
                 <div className={motionStyles.sceneShade} />
-                <div className={motionStyles.demoLayer} data-mobile-motion-art><ProjectPreview project={project} /></div>
+                <div className={motionStyles.demoLayer} data-mobile-motion-art><ProjectPreview project={project} locale={locale} /></div>
               </div>
             }
             delay={0.07 * index}

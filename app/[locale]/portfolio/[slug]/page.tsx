@@ -1,5 +1,6 @@
 // File: c:\dev\Corebit-Studio\app\[locale]\portfolio\[slug]\page.tsx
 import type { Metadata } from 'next';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
 import { polakoEvidence } from '@/i18n/polakoEvidence';
 import { getProjectServiceLink } from '@/i18n/serviceSearchContent';
@@ -351,7 +352,7 @@ export default async function PortfolioProjectPage({
         </div>
       ) : (
         <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] text-neutral-400 text-center">
-          Technical details coming soon.
+          {interfaceCopy(locale).technicalSoon}
         </div>
       )}
 

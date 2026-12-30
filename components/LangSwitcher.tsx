@@ -1,4 +1,6 @@
 'use client';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
+
 
 import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
@@ -104,7 +106,7 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2.5 min-h-[48px] px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-sm font-semibold backdrop-blur-md"
-        aria-label="Change Language"
+        aria-label={interfaceCopy(currentLocale).language}
         aria-expanded={isOpen}
       >
         <ActiveFlag />

@@ -305,8 +305,8 @@
     "cupertino-roast": {
       "stack": [
         "Next.js 14 Edge",
-        "Tailwind Custom Config",
-        "Stripe Payments",
+        "Konfigurim i personalizuar i Tailwind",
+        "Pagesa me Stripe",
         "Vercel KV"
       ],
       "features": [
@@ -317,10 +317,10 @@
     },
     "shift-drive": {
       "stack": [
-        "React Server Components",
+        "Komponentët server të React",
         "PostgreSQL",
         "WebSockets",
-        "Framer Motion Engine"
+        "Animacione me Framer Motion"
       ],
       "features": [
         "Llogaritje e sloteve kohore në kohë reale",
@@ -333,11 +333,11 @@
         "Next.js App Router",
         "Redis Caching",
         "Custom Webhooks",
-        "Glassmorphism UI"
+        "Ndërfaqe me efekt xhami"
       ],
       "features": [
         "Planet SVG interaktive për rezervimet e tavolinave",
-        "Instant waitlist queue management",
+        "Menaxhim i menjëhershëm i listës së pritjes",
         "Sinkronizim i panelit të menaxherit"
       ]
     },

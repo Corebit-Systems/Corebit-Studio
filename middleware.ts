@@ -47,7 +47,9 @@ export function middleware(request: NextRequest) {
       url.pathname = normalizedPathname;
       return NextResponse.redirect(url, { status: 308 });
     }
-    return NextResponse.next();
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-pathname', normalizedPathname);
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const locale = getLocale(request.headers.get('accept-language'));
