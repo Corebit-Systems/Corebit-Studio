@@ -14,6 +14,7 @@ const paths=['','/portfolio/polako','/portfolio/umami-bistro','/portfolio/shift-
 function flatten(value,prefix=''){return value&&typeof value==='object'?Object.entries(value).flatMap(([k,v])=>flatten(v,`${prefix}.${k}`)):[prefix];}
 const english=flatten(readJson('../i18n/dictionaries/en.json'));
 const cases=[];
+const englishPortfolioLeaks=['Coffee Shop & Café','Automotive Service Center','Restaurant & Bistro','Beauty Salon & Wellness Center','Online orders increased 3×','All service bookings now come through','Live table map with SVG is brilliant','Step-by-step booking reduced no-shows'];
 for(const [locale,expected] of Object.entries(locales)){
  const d=readJson(`../i18n/dictionaries/${locale}.json`);
  const keys=new Set(flatten(d));assert.ok(english.every(key=>keys.has(key)),`${locale}: missing dictionary entries`);
@@ -26,6 +27,7 @@ for(let i=0;i<cases.length;i+=8){await Promise.all(cases.slice(i,i+8).map(async 
  assert.equal(r.status,title?404:200,url);
  if(title)assert.ok(html.includes(title),`${url}: 404 language`);
  else{assert.ok(html.includes(`aria-label="${expected[2]}"`),`${url}: localized language switcher`);if(!p)for(const label of expected)assert.ok(html.includes(label),`${url}: missing ${label}`);}
+ if(locale!=='en'&&p.startsWith('/portfolio/')&&!title){const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');for(const phrase of englishPortfolioLeaks)assert.ok(!visible.includes(phrase),`${url}: English review leak: ${phrase}`);}
  assert.ok(!html.includes('Free Technical Resource')&&!html.includes('Download Free Blueprint'),`${url}: old English labels`);
  checked++;
 }));}
