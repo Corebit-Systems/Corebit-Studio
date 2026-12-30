@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import LangSwitcher from './LangSwitcher';
 
 // ФИКС: Строгая типизация — убран [key: string]: any
@@ -136,7 +137,7 @@ export default function Header({ dict, locale }: HeaderProps) {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden relative w-12 h-12 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl"
-            aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-label={isOpen ? interfaceCopy(locale).menuClose : interfaceCopy(locale).menuOpen}
             aria-expanded={isOpen}
           >
             <div className="relative w-6 h-4 flex flex-col justify-between">

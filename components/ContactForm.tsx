@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Copy, ShieldCheck, Loader2, Mail } from 'lucide-react';
 import { submitContactForm } from '@/app/actions';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { studioContact } from '@/content/studioContact';
 import ProjectBrief from './ProjectBrief';
 import { trackLeadEvent } from './leadAnalytics';
@@ -517,7 +518,7 @@ export default function ContactForm({ dict, locale, example, initialPricing }: C
           <AnimatePresence mode="wait">
             {isRateLimited ? (
               <motion.span key="limited" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                {dict.locked_label || 'Locked'} ({countdown}s)
+                {dict.locked_label || 'Locked'} ({countdown} {interfaceCopy(locale).seconds})
               </motion.span>
             ) : status === 'loading' ? (
               <motion.span

@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import { Check, Download, Mail, Loader2, ArrowRight } from 'lucide-react';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { Locale } from '@/i18n/getDictionary';
 
 interface LeadMagnetProps {
@@ -110,6 +111,7 @@ export default function LeadMagnet({ locale }: { locale: Locale }) {
   const [error, setError] = useState<string | null>(null);
 
   const texts = LEAD_TEXTS[locale] || LEAD_TEXTS.en;
+  const labels = interfaceCopy(locale);
 
   const handleToggle = (index: number) => {
     const updated = [...checkedItems];
@@ -121,6 +123,11 @@ export default function LeadMagnet({ locale }: { locale: Locale }) {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setError(texts.errorEmail);
+      return;
+    }
+
+    if (!checkedItems.some(Boolean)) {
+      setError(labels.checklistEmpty);
       return;
     }
 
@@ -145,11 +152,10 @@ export default function LeadMagnet({ locale }: { locale: Locale }) {
         setIsSuccess(true);
         setEmail('');
       } else {
-        const data = await res.json().catch(() => ({}));
-        setError(data.error || 'Failed to process. Please try again.');
+        setError(res.status === 429 ? labels.tooMany : labels.checklistError);
       }
     } catch (err) {
-      setError('Network error. Please try again.');
+      setError(labels.networkError);
     } finally {
       setIsSubmitting(false);
     }
@@ -165,7 +171,7 @@ export default function LeadMagnet({ locale }: { locale: Locale }) {
         <div className="flex-1 flex flex-col gap-6">
           <div>
             <span className="text-xs sm:text-sm font-bold tracking-wider text-emerald-500 uppercase">
-              Free Technical Resource
+              {labels.resourceBadge}
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mt-1">
               {texts.title}
@@ -212,8 +218,8 @@ export default function LeadMagnet({ locale }: { locale: Locale }) {
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
-                  Download Free Blueprint
+                <label htmlFor="lead-email" className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+                  {labels.checklistDownload}
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" size={18} />

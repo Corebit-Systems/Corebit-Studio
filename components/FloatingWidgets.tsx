@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { ArrowUp, MessageCircle, MessageSquare } from 'lucide-react';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { Locale } from '@/i18n/getDictionary';
 import { studioContact } from '@/content/studioContact';
 
@@ -113,7 +114,7 @@ export default function FloatingWidgets({ locale }: FloatingWidgetsProps) {
         <button
           onClick={scrollToTop}
           className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white backdrop-blur-md shadow-lg transition-all hover:bg-white/10 hover:border-white/20 active:scale-95 cursor-pointer group hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(255,255,255,0.15)] animate-pulse"
-          aria-label="Scroll to top"
+          aria-label={interfaceCopy(locale).scrollTop}
         >
           <ArrowUp size={20} className="group-hover:-translate-y-0.5 transition-transform" />
         </button>

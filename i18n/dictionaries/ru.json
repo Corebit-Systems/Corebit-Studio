@@ -305,8 +305,8 @@
     "cupertino-roast": {
       "stack": [
         "Next.js 14 Edge",
-        "Tailwind Custom Config",
-        "Stripe Payments",
+        "Индивидуальная настройка Tailwind",
+        "Платежи через Stripe",
         "Vercel KV"
       ],
       "features": [
@@ -317,10 +317,10 @@
     },
     "shift-drive": {
       "stack": [
-        "React Server Components",
+        "Серверные компоненты React",
         "PostgreSQL",
         "WebSockets",
-        "Framer Motion Engine"
+        "Анимация на Framer Motion"
       ],
       "features": [
         "Расчёт временных слотов в реальном времени",
@@ -333,7 +333,7 @@
         "Next.js App Router",
         "Мгновенная доставка данных",
         "SMS/email-алерты в реальном времени",
-        "Glassmorphism UI"
+        "Интерфейс с эффектом стекла"
       ],
       "features": [
         "Интерактивные SVG-планы зала для бронирования столиков",

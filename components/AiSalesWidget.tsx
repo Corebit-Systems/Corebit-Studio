@@ -7,6 +7,7 @@ import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, type UIMessage } from 'ai';
 import { Send, X, Share2, Sparkles, User, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { stageContactDraft } from './contactDraft';
 
 const getMessageText = (message: UIMessage) => message.parts
@@ -115,6 +116,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const texts = WIDGET_TEXTS[locale] || WIDGET_TEXTS.en;
+  const labels = interfaceCopy(locale);
 
   // Initialize useChat hook
   const { messages, sendMessage, status, error } = useChat<UIMessage>({
@@ -176,7 +178,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
     } else {
       // Fallback: Copy to clipboard
       navigator.clipboard.writeText(content);
-      alert('Copied to clipboard!');
+      alert(labels.copied);
     }
   };
 
@@ -217,7 +219,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
               <button 
                 onClick={() => setIsOpen(false)}
                 className="w-12 h-12 rounded-full border border-white/5 hover:border-white/20 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close chat"
+                aria-label={labels.chatClose}
               >
                 <X size={20} />
               </button>
@@ -245,7 +247,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
                             onClick={() => handleShare(getMessageText(m))}
                             className="flex items-center gap-1 text-[10px] text-emerald-400 hover:text-emerald-300 self-start transition-colors px-3 py-3.5 -my-3.5 -mx-2 cursor-pointer min-h-[48px]"
                           >
-                            <Share2 size={10} /> Поделиться расчетом
+                            <Share2 size={10} /> {labels.chatShare}
                           </button>
                         )}
                       </div>
@@ -311,7 +313,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
                     type="submit"
                     disabled={!input.trim() || isLoading}
                     className="absolute right-1 top-1/2 -translate-y-1/2 w-12 h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 text-white disabled:text-zinc-500 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                    aria-label="Send message"
+                    aria-label={labels.chatSend}
                   >
                     <Send size={18} />
                   </button>
@@ -334,7 +336,7 @@ export default function AiSalesWidget({ locale }: AiSalesWidgetProps) {
         <button
           onClick={() => setIsOpen(true)}
           className="flex items-center justify-center w-14 h-14 rounded-full bg-zinc-950 border border-white/10 text-emerald-400 hover:text-white hover:border-emerald-500/30 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] transition-all hover:scale-105 active:scale-95 relative group cursor-pointer"
-          aria-label="Open AI Sales Assistant"
+          aria-label={labels.chatOpen}
         >
           <Sparkles size={24} className="group-hover:rotate-12 transition-transform duration-300" />
           <span className="absolute inset-0 rounded-full border border-emerald-500/20 animate-ping opacity-50 pointer-events-none" />

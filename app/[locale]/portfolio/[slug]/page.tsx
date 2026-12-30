@@ -1,5 +1,6 @@
 // File: c:\dev\Corebit-Studio\app\[locale]\portfolio\[slug]\page.tsx
 import type { Metadata } from 'next';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
 import { polakoEvidence } from '@/i18n/polakoEvidence';
 import { getProjectServiceLink } from '@/i18n/serviceSearchContent';
@@ -54,6 +55,97 @@ const PORTFOLIO_DETAILS: Partial<Record<ProjectReferenceId, {
       { author: 'Ana Jovanović',  rating: 5, body: 'Premium feel, zero bugs. Our clients think we hired a Silicon Valley team.', date: '2025-03-20' },
     ],
   },
+};
+
+const PORTFOLIO_REVIEW_COPY: Partial<Record<Locale, Partial<Record<ProjectReferenceId, [string, string, string]>>>> = {
+  "ru": {
+    "cupertino-roast": [
+      "Кофейня и кафе",
+      "За первый месяц онлайн-заказы выросли в три раза. Потрясающий дизайн и молниеносная скорость.",
+      "Один только календарь бронирования экономит нам четыре часа в неделю. Ни одной жалобы от гостей."
+    ],
+    "shift-drive": [
+      "Автосервис",
+      "Все записи на обслуживание теперь поступают через сайт. Ни одного телефонного звонка для записи.",
+      "SMS-уведомления о готовности автомобилей очень нравятся клиентам. Окупаемость за шесть недель."
+    ],
+    "umami-bistro": [
+      "Ресторан и бистро",
+      "Интерактивная схема столов на SVG просто великолепна. Туристы бронируют напрямую, без звонков.",
+      "Выручка от онлайн-бронирований выросла на 40% за первый квартал. Исключительная работа."
+    ],
+    "aura-wellness": [
+      "Салон красоты и велнес-центр",
+      "Пошаговое бронирование сократило число неявок на 80%. Клиенты действительно заполняют форму до конца.",
+      "Премиальный вид и ни одной ошибки. Наши клиенты думают, что мы наняли команду из Кремниевой долины."
+    ]
+  },
+  "cnr": {
+    "cupertino-roast": [
+      "Kafić i kafeterija",
+      "Onlajn porudžbine porasle su tri puta tokom prvog mjeseca. Odličan dizajn i izuzetna brzina.",
+      "Samo kalendar rezervacija štedi nam četiri sata nedjeljno. Nijedna žalba gostiju."
+    ],
+    "shift-drive": [
+      "Auto-servis",
+      "Sva zakazivanja servisa sada dolaze preko sajta. Nema telefonskih poziva za zakazivanje.",
+      "Klijentima se dopadaju SMS obavještenja o preuzimanju automobila. Povrat investicije za šest nedjelja."
+    ],
+    "umami-bistro": [
+      "Restoran i bistro",
+      "Interaktivni SVG plan stolova je sjajan. Turisti rezervišu direktno, bez poziva.",
+      "Prihod od onlajn rezervacija porastao je za 40% tokom prvog kvartala. Izuzetan rad."
+    ],
+    "aura-wellness": [
+      "Salon ljepote i velnes centar",
+      "Zakazivanje korak po korak smanjilo je broj nedolazaka za 80%. Klijenti zaista popunjavaju cijeli formular.",
+      "Premijum izgled, bez grešaka. Naši klijenti misle da smo angažovali tim iz Silicijumske doline."
+    ]
+  },
+  "srb": {
+    "cupertino-roast": [
+      "Kafić i kafeterija",
+      "Onlajn porudžbine porasle su tri puta tokom prvog meseca. Odličan dizajn i izuzetna brzina.",
+      "Samo kalendar rezervacija štedi nam četiri sata nedeljno. Nijedna žalba gostiju."
+    ],
+    "shift-drive": [
+      "Auto-servis",
+      "Sva zakazivanja servisa sada dolaze preko sajta. Nema telefonskih poziva za zakazivanje.",
+      "Klijentima se dopadaju SMS obaveštenja o preuzimanju automobila. Povrat investicije za šest nedelja."
+    ],
+    "umami-bistro": [
+      "Restoran i bistro",
+      "Interaktivni SVG plan stolova je sjajan. Turisti rezervišu direktno, bez poziva.",
+      "Prihod od onlajn rezervacija porastao je za 40% tokom prvog kvartala. Izuzetan rad."
+    ],
+    "aura-wellness": [
+      "Salon lepote i velnes centar",
+      "Zakazivanje korak po korak smanjilo je broj nedolazaka za 80%. Klijenti zaista popunjavaju ceo formular.",
+      "Premijum izgled, bez grešaka. Naši klijenti misle da smo angažovali tim iz Silicijumske doline."
+    ]
+  },
+  "sq": {
+    "cupertino-roast": [
+      "Kafene",
+      "Porositë në internet u trefishuan gjatë muajit të parë. Dizajn i shkëlqyer dhe shpejtësi mbresëlënëse.",
+      "Vetëm kalendari i rezervimeve na kursen katër orë në javë. Asnjë ankesë nga klientët."
+    ],
+    "shift-drive": [
+      "Autoservis",
+      "Të gjitha rezervimet për shërbim tani vijnë nga faqja. Asnjë telefonatë për të caktuar orar.",
+      "Klientëve u pëlqejnë njoftimet SMS për marrjen e makinave. Kthimi i investimit për gjashtë javë."
+    ],
+    "umami-bistro": [
+      "Restorant dhe bistro",
+      "Plani interaktiv i tavolinave me SVG është fantastik. Turistët rezervojnë drejtpërdrejt, pa telefonuar.",
+      "Të ardhurat nga rezervimet në internet u rritën me 40% në tremujorin e parë. Punë e jashtëzakonshme."
+    ],
+    "aura-wellness": [
+      "Sallon bukurie dhe qendër mirëqenieje",
+      "Rezervimi hap pas hapi uli mungesat me 80%. Klientët e plotësojnë formularin deri në fund.",
+      "Pamje premium, pa gabime. Klientët tanë mendojnë se kemi punësuar një ekip nga Silicon Valley."
+    ]
+  }
 };
 
 const REVIEWS_LABEL: Record<string, string> = {
@@ -145,7 +237,13 @@ export default async function PortfolioProjectPage({
   if (!project) { notFound(); return null; }
 
   const details     = dict.portfolio_tech?.[slug];
-  const schema      = PORTFOLIO_DETAILS[slug];
+  const originalSchema = PORTFOLIO_DETAILS[slug];
+  const translatedReview = PORTFOLIO_REVIEW_COPY[locale]?.[slug];
+  const schema = originalSchema && translatedReview ? {
+    ...originalSchema,
+    industry: translatedReview[0],
+    reviews: originalSchema.reviews.map((review, index) => ({ ...review, body: translatedReview[index + 1] ?? review.body })),
+  } : originalSchema;
   const polako = slug === 'polako' ? dict.portfolio_page.polako_case : undefined;
   const booking = slug === 'umami-bistro' ? dict.portfolio_page.umami_booking : undefined;
   const reference = slug;
@@ -351,7 +449,7 @@ export default async function PortfolioProjectPage({
         </div>
       ) : (
         <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] text-neutral-400 text-center">
-          Technical details coming soon.
+          {interfaceCopy(locale).technicalSoon}
         </div>
       )}
 

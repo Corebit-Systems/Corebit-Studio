@@ -83,8 +83,7 @@ export default function ReviewsAccordion({ dict }: ReviewsAccordionProps) {
         setText('');
         setBTrap('');
       } else {
-        const data = await response.json().catch(() => ({}));
-        setErrorMessage(data.error || (dict.form_error || 'Something went wrong. Please try again.'));
+        setErrorMessage(dict.form_error || 'Something went wrong. Please try again.');
         setStatus('error');
       }
     } catch {
