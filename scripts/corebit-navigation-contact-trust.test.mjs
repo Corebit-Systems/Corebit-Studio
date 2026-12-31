@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const read=p=>readFile(new URL(p, import.meta.url),'utf8');
+const locales={"en":["Services","Projects","Calls (Montenegro)","WhatsApp (Bulgarian number)"],"ru":["Услуги","Проекты","Звонки (Черногория)","WhatsApp (болгарский номер)"],"cnr":["Usluge","Projekti","Pozivi (Crna Gora)","WhatsApp (bugarski broj)"],"srb":["Usluge","Projekti","Pozivi (Crna Gora)","WhatsApp (bugarski broj)"],"sq":["Shërbimet","Projektet","Telefonata (Mali i Zi)","WhatsApp (numër bullgar)"]};
+test('navigation and existing contact methods are clearly labelled in every locale',async()=>{
+  const contact=await read('../content/studioContact.ts');
+  assert.ok(contact.includes('+382 68 914 816'));
+  assert.ok(contact.includes('+359 88 290 5657'));
+  const labels=await read('../i18n/interfaceCopy.ts');
+  for(const [locale,[services,projects,phone,whatsapp]] of Object.entries(locales)){
+    const d=JSON.parse(await read('../i18n/dictionaries/'+locale+'.json'));
+    assert.equal(d.nav.services, services);
+    assert.equal(d.nav.portfolio, projects);
+    assert.ok(labels.includes(JSON.stringify(phone)));
+    assert.ok(labels.includes(JSON.stringify(whatsapp)));
+    assert.deepEqual([d.pricing.tier1.price,d.pricing.tier2.price,d.pricing.tier3.price],[400,1200,null]);
+  }
+  const footer=await read('../components/Footer.tsx');
+  assert.ok(footer.includes('contactCopy.phoneCalls'));
+  assert.ok(footer.includes('contactCopy.whatsAppNumber'));
+  assert.ok(footer.includes('studioContact.telephone') && footer.includes('studioContact.whatsappUrl'));
+});

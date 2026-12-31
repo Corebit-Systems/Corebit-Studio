@@ -4,6 +4,7 @@ import { commercialServiceLinks } from '@/i18n/commercialServices';
 import { searchLocales } from '@/i18n/searchUrls';
 import { studioContact } from '@/content/studioContact';
 import { getStudioBrief } from '@/content/studioBrief';
+import { interfaceCopy } from '@/i18n/interfaceCopy';
 
 interface FooterDict {
   nav: {
@@ -36,6 +37,7 @@ const contactLink = `${linkFocus} inline-flex min-h-11 max-w-full items-center g
 export default function Footer({ dict, locale }: FooterProps) {
   const home = `/${locale}`;
   const about = getStudioBrief(locale);
+  const contactCopy = interfaceCopy(locale);
   const language = searchLocales.find(value => value === locale) ?? 'en';
   const siteLinks = [
     { href: `${home}#modules`, label: dict.nav.services },
@@ -92,7 +94,7 @@ export default function Footer({ dict, locale }: FooterProps) {
               <li>
                 <a href={`tel:${studioContact.telephone}`} className={contactLink}>
                   <Phone aria-hidden="true" size={16} className="shrink-0 text-emerald-400" />
-                  <span>{studioContact.phoneLabel}</span>
+                  <span>{contactCopy.phoneCalls} <span className="text-neutral-400">·</span> {studioContact.phoneLabel}</span>
                 </a>
               </li>
               <li>
@@ -104,7 +106,7 @@ export default function Footer({ dict, locale }: FooterProps) {
                   className={contactLink}
                 >
                   <MessageCircle aria-hidden="true" size={16} className="shrink-0 text-emerald-400" />
-                  <span>WhatsApp <span className="text-neutral-400">·</span> {studioContact.whatsappLabel}</span>
+                  <span>{contactCopy.whatsAppNumber} <span className="text-neutral-400">·</span> {studioContact.whatsappLabel}</span>
                 </a>
               </li>
               <li>
