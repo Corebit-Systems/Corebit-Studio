@@ -30,7 +30,7 @@
   "automation": {
     "title": "Rezervacije i automatizacija",
     "subtitle": "Pogledajte tokove rezervacija stolova, zakazivanja servisa i termina osoblja. Integracije dogovaramo prema potrebama biznisa.",
-    "seo_tagline": "Automatizacija poslovanja Crna Gora & Veb Razvoj",
+    "seo_tagline": "Izrada sajtova i automatizacija poslovanja {geo.where}",
     "tables": {
       "case_cta": "Pogledajte rezervacije u Umami Bistrou",
       "title": "Pametne Rezervacije Stolova",
