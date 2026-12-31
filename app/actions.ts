@@ -23,6 +23,7 @@ import { sendClientAcknowledgement, sendContactNotification } from '@/lib/email/
 import type { SupportedLocale } from '@/lib/email/templates';
 import slugMap from '@/i18n/slug-map.json';
 import { searchSiteUrl } from '@/i18n/searchUrls';
+import { isCommercialLandingPath } from '@/i18n/commercialServices';
 
 // ── In-memory sliding-window rate limiter ────────────────────────────────────
 // This limiter and the browser cooldown complement platform-level rate limits.
@@ -133,9 +134,9 @@ export async function submitContactForm(formData: FormData) {
   const { name, email, message, locale: userLocale, pricing, reference } = parsed.data;
   const submittedLanding = formData.get('landingPath');
   // Accept only known canonical, locale-matched paths, not arbitrary URL inputs.
-  const landingPath = typeof submittedLanding === 'string' && slugMap.some(entry =>
+  const landingPath = typeof submittedLanding === 'string' && (slugMap.some(entry =>
     submittedLanding === `/${userLocale}/${entry.slugs[userLocale as keyof typeof entry.slugs]}`
-  ) ? submittedLanding : undefined;
+  ) || isCommercialLandingPath(userLocale, submittedLanding)) ? submittedLanding : undefined;
   const planNames = { starter: 'Starter', business: 'Business', enterprise: 'Enterprise' };
   const paymentNames = { full: 'Full payment (-10%)', split: 'Milestone payments (50/50)' };
   const projectTitle = reference ? projectReferences[reference] : undefined;

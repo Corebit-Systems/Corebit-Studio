@@ -49,6 +49,7 @@ export default async function CommercialServicePage({ params }: { params: Promis
     provider: { '@id': searchOrganizationId },
   };
   const home = '/' + locale;
+  const contactHref = home + '?landingService=' + service + '#contact';
   const bookingGuides = service === 'booking-system-development' ? getBookingServiceSearchLinks(locale) : undefined;
   const linkClass = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400';
   return (
@@ -58,7 +59,7 @@ export default async function CommercialServicePage({ params }: { params: Promis
       <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300 sm:text-xl">{summary}</p>
       <div className="mt-8 flex flex-wrap gap-4">
-        <Link href={home + '#contact'} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200">{copy.cta}<ArrowRight aria-hidden="true" size={18}/></Link>
+        <Link href={contactHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200">{copy.cta}<ArrowRight aria-hidden="true" size={18}/></Link>
         <Link href={home + '/portfolio/polako'} className={linkClass}>{copy.case}<ArrowRight aria-hidden="true" size={16}/></Link>
       </div>
       <div className="mt-16 space-y-8">
@@ -91,7 +92,7 @@ export default async function CommercialServicePage({ params }: { params: Promis
             {service === 'website-development' && localSearchIds.map(id => <li key={id}><Link href={home + '/' + id} className={linkClass}>{localSearchCopy[locale][id][0]}<ArrowRight aria-hidden="true" size={16}/></Link></li>)}
           </ul>
         </section>
-        <Link href={home + '#contact'} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200">{copy.cta}</Link>
+        <Link href={contactHref} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 py-3 font-semibold text-black hover:bg-neutral-200">{copy.cta}</Link>
       </div>
     </article>
   );

@@ -1,7 +1,18 @@
 import type { Locale } from './getDictionary';
+import { searchLocales } from './searchUrls';
 
 export const commercialServiceIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation', 'website-redesign', 'booking-system-development'] as const;
 export type CommercialServiceId = (typeof commercialServiceIds)[number];
+
+// Only known service IDs can carry enquiry context; never propagate a raw URL.
+export function commercialLandingPath(locale: string, service: unknown): string | undefined {
+  const id = commercialServiceIds.find(candidate => candidate === service);
+  return id && searchLocales.some(candidate => candidate === locale) ? `/${locale}/services/${id}` : undefined;
+}
+
+export function isCommercialLandingPath(locale: string, path: unknown): path is string {
+  return typeof path === 'string' && commercialServiceIds.some(id => commercialLandingPath(locale, id) === path);
+}
 type Service = [title: string, summary: string, intro: string, deliverables: string[], estimate: string];
 type Copy = { heading: string; cta: string; case: string; scope: string; quote: string; related: string; price: string; items: Service[] };
 
