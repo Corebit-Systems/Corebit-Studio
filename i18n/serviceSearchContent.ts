@@ -118,6 +118,19 @@ export function getServiceSearchLinks(locale: Locale) {
   };
 }
 
+// Booking visitors need the existing, concrete industry guides rather than
+// being sent back to a generic service or home page. Reuse the localized slug
+// registry and curated copy; do not introduce another set of landing URLs.
+export function getBookingServiceSearchLinks(locale: Locale) {
+  return {
+    title: copy[locale].title,
+    links: serviceSearchIds.filter(id => id !== 'tivat').flatMap(id => {
+      const link = getServiceSearchLink(locale, id);
+      return link ? [link] : [];
+    }),
+  };
+}
+
 function getServiceSearchLink(locale: Locale, id: ServiceId) {
   const slug = slugMap.find(entry => entry.id === id)?.slugs[locale];
   if (!slug) return undefined;

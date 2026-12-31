@@ -7,6 +7,7 @@ import { commercialServiceIds, commercialServiceCopy, commercialServiceLinks } f
 import { searchAlternates, searchLocales, searchOrganizationId, searchSiteUrl } from '@/i18n/searchUrls';
 import { socialMetadata } from '@/i18n/socialMetadata';
 import { localSearchIds, localSearchCopy } from '@/i18n/localSearchContent';
+import { getBookingServiceSearchLinks } from '@/i18n/serviceSearchContent';
 
 type Params = { locale: Locale; service: string };
 export const dynamicParams = false;
@@ -48,6 +49,7 @@ export default async function CommercialServicePage({ params }: { params: Promis
     provider: { '@id': searchOrganizationId },
   };
   const home = '/' + locale;
+  const bookingGuides = service === 'booking-system-development' ? getBookingServiceSearchLinks(locale) : undefined;
   const linkClass = 'inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400';
   return (
     <article className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-20">
@@ -72,6 +74,16 @@ export default async function CommercialServicePage({ params }: { params: Promis
           <p className="mt-4 max-w-3xl leading-relaxed text-neutral-300">{estimate}</p>
           {service === 'website-development' && <Link className={linkClass} href={home + '#pricing'}>{copy.price}<ArrowRight aria-hidden="true" size={16}/></Link>}
         </section>
+        {bookingGuides && (
+          <section aria-labelledby="booking-industry-guides-title" className="pb-6">
+            <h2 id="booking-industry-guides-title" className="text-xl font-semibold">{bookingGuides.title}</h2>
+            <ul className="mt-4 grid gap-2">
+              {bookingGuides.links.map(({ href, title }) => (
+                <li key={href}><Link href={href} className={linkClass}>{title}<ArrowRight aria-hidden="true" size={16}/></Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="pb-6">
           <h2 className="text-xl font-semibold">{copy.related}</h2>
           <ul className="mt-4 grid gap-2">
