@@ -54,11 +54,11 @@ const CnrFlag = () => (
 );
 
 const locales = [
-  { code: 'en', label: 'English', flag: EnFlag },
-  { code: 'ru', label: 'Русский', flag: RuFlag },
-  { code: 'sq', label: 'Shqip', flag: SqFlag },
-  { code: 'srb', label: 'Српски', flag: SrbFlag },
-  { code: 'cnr', label: 'Црногорски', flag: CnrFlag }
+  { code: 'en', display: 'EN', label: 'English', flag: EnFlag },
+  { code: 'ru', display: 'RU', label: 'Русский', flag: RuFlag },
+  { code: 'sq', display: 'SQ', label: 'Shqip', flag: SqFlag },
+  { code: 'srb', display: 'SR', label: 'Српски', flag: SrbFlag },
+  { code: 'cnr', display: 'ME', label: 'Црногорски', flag: CnrFlag }
 ] as const;
 
 export default function LangSwitcher({ currentLocale }: { currentLocale: string }) {
@@ -110,7 +110,7 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
         aria-expanded={isOpen}
       >
         <ActiveFlag />
-        <span className="uppercase text-neutral-200 leading-none">{activeLoc.code}</span>
+        <span className="uppercase text-neutral-200 leading-none">{activeLoc.display}</span>
       </button>
 
       {isOpen && (

@@ -504,7 +504,7 @@ export default async function CatchAllSEOPage({
       <PortfolioShowcase dict={dict.portfolio} locale={locale} linkLabel={dict.hero.case_cta} />
 
       <SpeedCheckWidget dict={dict.speed_check} />
-      <RoiCalculator dict={dict.roi} />
+      <RoiCalculator dict={dict.roi} locale={locale} />
       <PricingSection dict={dict.pricing} locale={locale} />
 
       <section className="flex flex-col md:flex-row items-center gap-8 md:gap-16 p-6 sm:p-8 md:p-12 rounded-2xl sm:rounded-[3rem] bg-red-950/10 border border-red-900/20 backdrop-blur-xl relative overflow-hidden">

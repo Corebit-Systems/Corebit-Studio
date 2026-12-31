@@ -272,7 +272,7 @@ export default async function HomePage({
       <SpeedCheckWidget dict={dict.speed_check} />
 
       {/* Interactive Profit Leakage Calculator */}
-      <RoiCalculator dict={dict.roi} />
+      <RoiCalculator dict={dict.roi} locale={locale} />
 
       {/* Checklist Lead Magnet */}
       <LeadMagnet locale={locale} />

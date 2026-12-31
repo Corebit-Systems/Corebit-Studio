@@ -66,6 +66,11 @@ try {
           assert.ok(geometry[1].card > geometry[0].bottom && geometry[2].card > geometry[1].bottom, 'mobile cards stack');
         }
       }
+      const tags = {en:'en',ru:'ru',cnr:'sr-ME',srb:'sr-RS',sq:'sq-AL'};
+      const expectedAmount = new Intl.NumberFormat(tags[locale], {style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0}).format(1200);
+      const normalizeCurrency = text=>text.trim().replace(/\s/g,' ');
+      assert.equal(normalizeCurrency(await page.$eval('#loss-calculator output', el=>el.innerText)), normalizeCurrency(expectedAmount));
+      assert.ok(normalizeCurrency(await page.$eval('#loss-calculator',el=>el.innerText)).includes(normalizeCurrency(dict.roi.result_desc.replace('{amount}',expectedAmount))));
       await expectPrices(false);
       await expectAlignment();
       if (width === 390) {
@@ -97,7 +102,7 @@ try {
         await page.waitForFunction(()=>document.querySelector('#roi-lost-clients')?.value==='0');
         const result = await page.$eval('#loss-calculator output',e=>e.innerText.trim());
         assert.equal(amount(result),0);
-        assert.ok(!result.startsWith('-'), 'zero should not appear as a loss');
+        assert.ok(!/^[-−]/.test(result), 'zero should not appear as a loss');
       }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),locale+' overflow');
       assert.deepEqual(errors,[],locale+' page errors');
