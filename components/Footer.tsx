@@ -1,5 +1,6 @@
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
+import FooterContactLink from './FooterContactLink';
 import { commercialServiceLinks } from '@/i18n/commercialServices';
 import { searchLocales } from '@/i18n/searchUrls';
 import { studioContact } from '@/content/studioContact';
@@ -67,12 +68,12 @@ export default function Footer({ dict, locale }: FooterProps) {
             >
               Corebit Studio
             </Link>
-            <Link
-              href={`${home}#contact`}
+            <FooterContactLink
+              locale={locale}
               className="inline-flex min-h-11 items-center rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] px-4 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400/40 hover:bg-emerald-500/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
             >
               {dict.hero.cta}
-            </Link>
+            </FooterContactLink>
           </div>
 
           <ul className="flex flex-wrap gap-x-5 md:flex-col md:items-start">

@@ -13,6 +13,13 @@ export function commercialLandingPath(locale: string, service: unknown): string 
 export function isCommercialLandingPath(locale: string, path: unknown): path is string {
   return typeof path === 'string' && commercialServiceIds.some(id => commercialLandingPath(locale, id) === path);
 }
+// The global header/footer must carry the same context as the article CTA.
+// Match only exact, canonical service routes; never copy a visitor's query or a raw URL.
+export function commercialContactHref(locale: string, pathname: string): string | undefined {
+  const id = commercialServiceIds.find(candidate => commercialLandingPath(locale, candidate) === pathname);
+  return id ? `/${locale}?landingService=${id}#contact` : undefined;
+}
+
 type Service = [title: string, summary: string, intro: string, deliverables: string[], estimate: string];
 type Copy = { heading: string; cta: string; case: string; scope: string; quote: string; related: string; price: string; items: Service[] };
 
