@@ -30,7 +30,7 @@
   "automation": {
     "title": "Rezervime dhe automatizim",
     "subtitle": "Shikoni rrjedhat e rezervimit të tavolinës, takimeve të servisit dhe orareve të stafit. Integrimet përshtaten me nevojat e biznesit.",
-    "seo_tagline": "Zgjidhje softuerike në Shqipëri & Automatizim Biznesi",
+    "seo_tagline": "Zhvillim faqesh dhe automatizim biznesi {geo.where}",
     "tables": {
       "case_cta": "Shiko rezervimet te Umami Bistro",
       "title": "Rezervime të Zgjuara",
