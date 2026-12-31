@@ -21,6 +21,8 @@ import { getEmailConfig } from '@/lib/email/config';
 import { checkSlidingWindowRateLimit, getClientIp } from '@/lib/email/security';
 import { sendClientAcknowledgement, sendContactNotification } from '@/lib/email/service';
 import type { SupportedLocale } from '@/lib/email/templates';
+import slugMap from '@/i18n/slug-map.json';
+import { searchSiteUrl } from '@/i18n/searchUrls';
 
 // ── In-memory sliding-window rate limiter ────────────────────────────────────
 // This limiter and the browser cooldown complement platform-level rate limits.
@@ -129,6 +131,11 @@ export async function submitContactForm(formData: FormData) {
   }
 
   const { name, email, message, locale: userLocale, pricing, reference } = parsed.data;
+  const submittedLanding = formData.get('landingPath');
+  // Accept only known canonical, locale-matched paths, not arbitrary URL inputs.
+  const landingPath = typeof submittedLanding === 'string' && slugMap.some(entry =>
+    submittedLanding === `/${userLocale}/${entry.slugs[userLocale as keyof typeof entry.slugs]}`
+  ) ? submittedLanding : undefined;
   const planNames = { starter: 'Starter', business: 'Business', enterprise: 'Enterprise' };
   const paymentNames = { full: 'Full payment (-10%)', split: 'Milestone payments (50/50)' };
   const projectTitle = reference ? projectReferences[reference] : undefined;
@@ -167,7 +174,7 @@ export async function submitContactForm(formData: FormData) {
     projectTitle,
     packageDetails,
     inquiryContext: inquiryContext || undefined,
-    source: 'contact_form',
+    source: landingPath ? `contact_form (${searchSiteUrl}${landingPath})` : 'contact_form',
   });
 
   if (!notifyResult.success) {
