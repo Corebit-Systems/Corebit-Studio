@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { interfaceCopy } from '@/i18n/interfaceCopy';
+import { commercialContactHref } from '@/i18n/commercialServices';
 import LangSwitcher from './LangSwitcher';
 
 // ФИКС: Строгая типизация — убран [key: string]: any
@@ -37,7 +38,7 @@ export default function Header({ dict, locale }: HeaderProps) {
   const isPolicyPage = pathname.includes('/privacy-policy') || pathname.includes('/cookie-policy') || pathname.includes('/terms-of-service');
   const homeHref = `/${locale}`;
   const sectionBase = isPolicyPage || (pathname.startsWith(`${homeHref}/portfolio/`) || pathname.startsWith(`${homeHref}/services/`)) ? homeHref : '';
-  const contactHref = isPolicyPage ? homeHref : `${sectionBase}#contact`;
+  const contactHref = isPolicyPage ? homeHref : commercialContactHref(locale, pathname) ?? `${sectionBase}#contact`;
   const backLabel = dict.policies?.back_btn || 'Back to Home';
   const contactLabel = pathname === homeHref ? dict.hero.discussion_cta : dict.hero.cta;
 

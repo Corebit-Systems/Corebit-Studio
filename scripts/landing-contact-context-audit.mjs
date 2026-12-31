@@ -27,11 +27,18 @@ for(const locale of locales){
     const html = await source.text();
     const href = `/${locale}?landingService=${id}#contact`;
     const actual = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    assert.equal(actual.filter(link => link === href).length, 2, path);
+    assert.equal(actual.filter(link => link === href).length, 4, path);
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(header?.includes('href="' + href + '"'), 'missing contextual header CTA: ' + path);
+    assert.ok(footer?.includes('href="' + href + '"'), 'missing contextual footer CTA: ' + path);
+    assert.ok(!actual.includes('/' + locale + '#contact'), 'generic CTA bypasses context: ' + path);
     const response = await fetch(origin + href);
     assert.equal(response.status, 200, href);
     const targetHtml = await response.text();
     assert.ok(targetHtml.includes(`rel="canonical" href="${canonical}/${locale}"`), href);
+    const targetFooter = targetHtml.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(targetFooter?.includes('href="#contact"'), 'footer must preserve existing service query: ' + href);
     for (const [i, link] of getContactLinks(targetHtml).entries())
       assert.ok(new URL(link).searchParams.get(i ? 'body' : 'text').endsWith(canonical + path), href);
   }
@@ -48,4 +55,4 @@ for(const locale of locales){
   assert.ok(getContactLinks(await home.text()).every(link=>link && !decodeURIComponent(link).includes(canonical+'/'+locale)));
   console.log('PASS landing contact context',locale);
 }
-console.log('PASS 25 city/industry pages, 30 commercial service CTA/target pairs, 20 rejected query cases and 5 unchanged home pages; no form submissions.');
+console.log('PASS 25 city/industry pages, 30 commercial service pages with four contextual CTAs and target pairs, 20 rejected query cases and 5 unchanged home pages; no form submissions.');
