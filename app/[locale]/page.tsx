@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getDictionary, Locale } from '@/i18n/getDictionary';
 import { getServiceSearchLinks } from '@/i18n/serviceSearchContent';
-import { commercialServiceLinks, commercialServiceCopy } from '@/i18n/commercialServices';
+import { commercialServiceLinks, commercialServiceCopy, commercialLandingPath } from '@/i18n/commercialServices';
 import { socialMetadata } from '@/i18n/socialMetadata';
 import { searchAlternates, searchSiteUrl as SITE_URL } from '@/i18n/searchUrls';
 import Link from 'next/link';
@@ -126,7 +126,7 @@ export default async function HomePage({
   searchParams
 }: {
   params: Promise<{ locale: Locale }>;
-  searchParams?: Promise<PricingSearchParams & { city?: string | string[]; [projectReferenceQuery]?: string | string[] }>;
+  searchParams?: Promise<PricingSearchParams & { city?: string | string[]; landingService?: string | string[]; [projectReferenceQuery]?: string | string[] }>;
 }) {
   const { locale } = await params;
   const rawDict = await getDictionary(locale);
@@ -298,6 +298,7 @@ export default async function HomePage({
       <ContactForm
         dict={dict.contact_form}
         locale={locale}
+        landingPath={commercialLandingPath(locale, query?.landingService)}
         example={isProjectReference(example) ? example : undefined}
         initialPricing={pricingSelection && describePricingSelection(pricingSelection, dict.pricing)}
       />

@@ -4,6 +4,8 @@ const origin = process.env.SEO_AUDIT_URL || 'http://localhost:3232';
 const canonical = 'https://studio.corebitsystems.io';
 const map = JSON.parse(await readFile(new URL('../i18n/slug-map.json', import.meta.url), 'utf8'));
 const locales = ['en','ru','cnr','srb','sq'];
+const commercialIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation', 'website-redesign', 'booking-system-development'];
+const invalidIds = ['not-an-existing-service', 'https://example.invalid/secret', 'booking-system-development&private=not-a-source'];
 const ids = ['podgorica_restoran','tivat_hoteli','budva_rent_a_car','kotor_sto','herceg_novi_transferi'];
 function getContactLinks(html){
   assert.ok(html.includes('id="contact"'), 'Missing contact section');
@@ -18,9 +20,32 @@ for(const locale of locales){
     assert.ok(links.every(Boolean),path);
     for(const [i,link] of links.entries()) assert.ok(new URL(link).searchParams.get(i?'body':'text').endsWith(canonical+path),path);
   }
+  for (const id of commercialIds) {
+    const path = `/${locale}/services/${id}`;
+    const source = await fetch(origin + path);
+    assert.equal(source.status, 200, path);
+    const html = await source.text();
+    const href = `/${locale}?landingService=${id}#contact`;
+    const actual = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(actual.filter(link => link === href).length, 2, path);
+    const response = await fetch(origin + href);
+    assert.equal(response.status, 200, href);
+    const targetHtml = await response.text();
+    assert.ok(targetHtml.includes(`rel="canonical" href="${canonical}/${locale}"`), href);
+    for (const [i, link] of getContactLinks(targetHtml).entries())
+      assert.ok(new URL(link).searchParams.get(i ? 'body' : 'text').endsWith(canonical + path), href);
+  }
+  for (const id of invalidIds) {
+    const response = await fetch(origin + '/' + locale + '?landingService=' + encodeURIComponent(id));
+    assert.equal(response.status, 200);
+    assert.ok(getContactLinks(await response.text()).every(link => link && !decodeURIComponent(link).includes(canonical + '/' + locale)), id);
+  }
+  // Duplicate parameters are an array, not a valid single service identifier.
+  const duplicate = await fetch(origin + '/' + locale + '?landingService=website-development&landingService=booking-system-development');
+  assert.ok(getContactLinks(await duplicate.text()).every(link => link && !decodeURIComponent(link).includes(canonical + '/' + locale)), 'duplicate source');
   const home = await fetch(origin+'/'+locale);
   assert.equal(home.status,200);
   assert.ok(getContactLinks(await home.text()).every(link=>link && !decodeURIComponent(link).includes(canonical+'/'+locale)));
   console.log('PASS landing contact context',locale);
 }
-console.log('PASS 25 commercial pages and 5 unchanged home pages; no form submissions.');
+console.log('PASS 25 city/industry pages, 30 commercial service CTA/target pairs, 20 rejected query cases and 5 unchanged home pages; no form submissions.');
