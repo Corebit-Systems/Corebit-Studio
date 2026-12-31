@@ -53,6 +53,7 @@ interface ContactFormProps {
   locale: string;
   example?: ProjectReferenceId;
   initialPricing?: PricingInquiry;
+  landingPath?: string;
 }
 
 const cooldownMs = 60_000;
@@ -78,7 +79,7 @@ function clearPricingQuery() {
   window.history.replaceState(null, '', url);
 }
 
-export default function ContactForm({ dict, locale, example, initialPricing }: ContactFormProps) {
+export default function ContactForm({ dict, locale, example, initialPricing, landingPath }: ContactFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorType, setErrorType] = useState<'rate' | 'general' | null>(null);
   const [invalidFields, setInvalidFields] = useState<ContactField[]>([]);
@@ -99,6 +100,7 @@ export default function ContactForm({ dict, locale, example, initialPricing }: C
     projectTitle && `${dict.project_reference}: ${projectTitle}`,
     selectedPlan && `${dict.selected_plan}: ${selectedPlan.title}`,
     selectedPlan?.paymentLabel,
+    landingPath && `https://studio.corebitsystems.io${landingPath}`,
   ].filter(Boolean);
   const whatsappMessage = [dict.prefilled_msg, ...contactContext].filter(Boolean).join('\n');
   const emailSubject = [dict.email_subject, selectedPlan?.title, projectTitle].filter(Boolean).join(' · ');
@@ -243,6 +245,7 @@ export default function ContactForm({ dict, locale, example, initialPricing }: C
     const formData = new FormData(form);
     // Always include locale in payload so the server knows which language to reply in
     formData.set('locale', locale);
+    if (landingPath) formData.set('landingPath', landingPath);
     if (reference) {
       formData.set('reference', reference);
     }
