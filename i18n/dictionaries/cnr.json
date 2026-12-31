@@ -413,7 +413,7 @@
     "slider2_label": "Prosječan račun po rezervaciji / klijentu (€)",
     "result_label": "Mogući propušteni prihod",
     "grid_label": "Svako polje predstavlja jednog klijenta ili jednu rezervaciju",
-    "result_desc": "Na osnovu vaših unosa, mogući propušteni prihod u ovom scenariju iznosi {amount} € mjesečno. To nije izmjereni gubitak, dobit ni garancija povrata prihoda.",
+    "result_desc": "Na osnovu vaših unosa, mogući propušteni prihod u ovom scenariju iznosi {amount} mjesečno. To nije izmjereni gubitak, dobit ni garancija povrata prihoda.",
     "cta_btn": "Saznaj cijenu sajta"
   },
   "reviews": {

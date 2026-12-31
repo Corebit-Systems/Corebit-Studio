@@ -413,7 +413,7 @@
     "slider2_label": "Average check per booking / client (€)",
     "result_label": "Potential missed revenue",
     "grid_label": "Each cell represents one customer or booking",
-    "result_desc": "This scenario estimates {amount} € of potential monthly revenue using your inputs. It is not measured loss, profit or a guarantee of recovered revenue.",
+    "result_desc": "This scenario estimates {amount} of potential monthly revenue using your inputs. It is not measured loss, profit or a guarantee of recovered revenue.",
     "cta_btn": "Get website price"
   },
   "reviews": {

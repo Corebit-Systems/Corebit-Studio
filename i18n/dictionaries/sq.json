@@ -413,7 +413,7 @@
     "slider2_label": "Fatura mesatare për rezervim / klient (€)",
     "result_label": "Të ardhura të mundshme të humbura",
     "grid_label": "Çdo qelizë përfaqëson një klient ose një rezervim",
-    "result_desc": "Sipas vlerave tuaja, të ardhurat e mundshme të humbura në këtë skenar janë {amount} € në muaj. Ky nuk është një humbje e matur, fitim apo garanci për rikuperimin e të ardhurave.",
+    "result_desc": "Sipas vlerave tuaja, të ardhurat e mundshme të humbura në këtë skenar janë {amount} në muaj. Ky nuk është një humbje e matur, fitim apo garanci për rikuperimin e të ardhurave.",
     "cta_btn": "Mëso çmimin e uebfaqes"
   },
   "reviews": {
