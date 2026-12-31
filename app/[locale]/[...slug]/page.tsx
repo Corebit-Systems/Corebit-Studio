@@ -438,6 +438,26 @@ export default async function CatchAllSEOPage({
     ? { ...dict.hero, title: dict.hero.industry_title.replace('{industry}', replacementPhrase), ...(industry ? { subtitle: industry.description } : {}) }
     : dict.hero;
 
+  // Existing local service pages form a navigable cluster instead of sitemap-only pages.
+  const clusteredCities = ['podgorica', 'tivat', 'budva', 'kotor', 'herceg_novi'];
+  const localHeading: Record<Locale, [string,string]> = {
+    en: ['Website development by industry', 'Explore website development in this city'],
+    ru: ['Разработка сайтов по отраслям', 'Разработка сайтов в этом городе'],
+    cnr: ['Izrada sajtova po djelatnostima', 'Izrada sajtova u ovom gradu'],
+    srb: ['Izrada sajtova po delatnostima', 'Izrada sajtova u ovom gradu'],
+    sq: ['Zhvillim faqesh sipas aktiviteteve', 'Zhvillim faqesh në këtë qytet'],
+  };
+  const cityEntry = resolved && clusteredCities.includes(city) ? slugMap.find(entry => entry.id === city) : undefined;
+  const clusterLinks = cityEntry ? (service
+    ? [{ href: '/' + locale + '/' + cityEntry.slugs[locale], title: getServiceSearchCopy(locale, city)?.title ?? activeGeo.name }]
+    : ['restoran','hoteli','rent-a-car','sto','salon','nekretnine','charter','klinike','ciscenje','transferi'].flatMap(key => {
+      const target = slugMap.find(entry => entry.id === city + '_' + key.replaceAll('-', '_'));
+      const targetSlug = target?.slugs[locale];
+      if (!targetSlug) return [];
+      const description = getServiceSearchCopy(locale, target.id);
+      return [{href: '/' + locale + '/' + targetSlug, title: description?.title ?? titlePrefix[locale] + ' ' + serviceNames[locale][key] + ' ' + activeGeo.where}];
+    })) : [];
+
   const cityServiceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -477,6 +497,18 @@ export default async function CatchAllSEOPage({
             </a>
           </div>
         </section>
+      )}
+      {clusterLinks.length > 0 && (
+        <nav aria-labelledby="local-industry-links-title" className="mx-auto w-full max-w-4xl border-b border-white/10 pb-6 sm:pb-8">
+          <h2 id="local-industry-links-title" className="text-xl font-semibold tracking-tight">{localHeading[locale][service ? 1 : 0]}</h2>
+          <ul className="mt-3 grid gap-x-6 sm:grid-cols-2">
+            {clusterLinks.map(({href,title}) => <li key={href}>
+              <a href={href} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-300 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400">
+                {title}<ArrowRight aria-hidden="true" size={15} className="shrink-0" />
+              </a>
+            </li>)}
+          </ul>
+        </nav>
       )}
       <ScrollAnimate>
         <BeforeAfterSlider dict={dict.before_after} />
