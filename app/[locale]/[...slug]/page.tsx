@@ -192,6 +192,25 @@ const serviceReplacements: Record<string, Record<string, string>> = {
   }
 };
 
+
+function getLocationSearchCopy(locale: Locale, where: string) {
+  const titles: Record<Locale, string> = {
+    en: `Web Design ${where}`,
+    ru: `Разработка сайтов ${where}`,
+    cnr: `Izrada sajtova ${where}`,
+    srb: `Izrada sajtova ${where}`,
+    sq: `Zhvillim faqesh interneti ${where}`,
+  };
+  const locationDescriptions: Record<Locale, string> = {
+    en: `Websites and online booking ${where} for restaurants, auto repair shops, salons and car rental companies. View projects and prices.`,
+    ru: `Сайты с онлайн-бронированием ${where} для ресторанов, автосервисов, салонов и проката авто. Посмотрите проекты и цены.`,
+    cnr: `Sajtovi i online rezervacije ${where} za restorane, auto servise, salone i rent-a-car agencije. Pogledajte projekte i cijene.`,
+    srb: `Sajtovi i online rezervacije ${where} za restorane, auto servise, salone i rent-a-car agencije. Pogledajte projekte i cene.`,
+    sq: `Faqe interneti dhe rezervime online ${where} për restorante, autoservise, sallone dhe agjenci makinash me qira. Shikoni projektet dhe çmimet.`,
+  };
+  return { title: titles[locale], description: locationDescriptions[locale] };
+}
+
 export async function generateStaticParams() {
   const params: Array<{ locale: string; slug: string[] }> = [];
 
@@ -270,15 +289,10 @@ export async function generateMetadata({
     srb: `Dizajn i izrada sajtova ${subject}. Pogledajte primere projekata, cene i sadržaj paketa.`,
     sq: `Dizajnim dhe zhvillim faqesh interneti ${subject}. Shikoni shembuj projektesh, çmimet dhe çfarë përfshijnë paketat.`,
   };
-  const locationDescriptions: Record<Locale, string> = {
-    en: `Websites and online booking ${where} for restaurants, auto repair shops, salons and car rental companies. View projects and prices.`,
-    ru: `Сайты с онлайн-бронированием ${where} для ресторанов, автосервисов, салонов и проката авто. Посмотрите проекты и цены.`,
-    cnr: `Sajtovi i online rezervacije ${where} za restorane, auto servise, salone i rent-a-car agencije. Pogledajte projekte i cijene.`,
-    srb: `Sajtovi i online rezervacije ${where} za restorane, auto servise, salone i rent-a-car agencije. Pogledajte projekte i cene.`,
-    sq: `Faqe interneti dhe rezervime online ${where} për restorante, autoservise, sallone dhe agjenci makinash me qira. Shikoni projektet dhe çmimet.`,
-  };
-  const title = `${serviceCopy?.title ?? titles[locale]} | Corebit Studio`;
-  const description = serviceCopy?.description ?? (industry ? titles[locale] + '. ' + industry.description : service ? serviceDescriptions[locale] : locationDescriptions[locale]);
+
+  const locationCopy = getLocationSearchCopy(locale, where);
+  const title = `${serviceCopy?.title ?? (service ? titles[locale] : locationCopy.title)} | Corebit Studio`;
+  const description = serviceCopy?.description ?? (industry ? titles[locale] + '. ' + industry.description : service ? serviceDescriptions[locale] : locationCopy.description);
 
   return {
     title,
@@ -432,11 +446,12 @@ export default async function CatchAllSEOPage({
   const featured = projectSlug
     ? { ...dict.portfolio.items[projectSlug], href: `/${locale}/portfolio/${projectSlug}` }
     : undefined;
+  const locationCopy = getLocationSearchCopy(locale, activeGeo.where);
   const hero = serviceCopy
     ? { ...dict.hero, title: serviceCopy.title, subtitle: serviceCopy.description }
     : service
     ? { ...dict.hero, title: dict.hero.industry_title.replace('{industry}', replacementPhrase), ...(industry ? { subtitle: industry.description } : {}) }
-    : dict.hero;
+    : { ...dict.hero, title: locationCopy.title, subtitle: locationCopy.description };
 
   // Existing local service pages form a navigable cluster instead of sitemap-only pages.
   const clusteredCities = ['podgorica', 'tivat', 'budva', 'kotor', 'herceg_novi'];
