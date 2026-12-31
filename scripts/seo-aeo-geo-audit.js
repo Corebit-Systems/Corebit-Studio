@@ -12,7 +12,7 @@ const socialLocales = { en: 'en_US', ru: 'ru_RU', cnr: 'sr_ME', srb: 'sr_RS', sq
 const policySlugs = ['privacy-policy', 'cookie-policy', 'terms-of-service'];
 const projects = ['polako', 'cupertino-roast', 'shift-drive', 'umami-bistro', 'aura-wellness'];
 const commercialIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation', 'website-redesign', 'booking-system-development'];
-const localIds = ['kotor', 'podgorica', 'montenegro'];
+const localIds = ['kotor', 'podgorica', 'budva', 'herceg_novi', 'montenegro'];
 const industryPriorityIds = ['tivat_charter','kotor_charter','budva_hoteli','kotor_hoteli','podgorica_klinike','podgorica_nekretnine','budva_nekretnine','podgorica_salon','tivat_transferi','podgorica_ciscenje','tivat_rent_a_car','tivat_hoteli'];
 const priorityServices = [
   { id: 'budva_restoran', project: 'umami-bistro' },
