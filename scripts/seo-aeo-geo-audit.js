@@ -202,6 +202,12 @@ async function checkPage(path, locale, localizedPaths, type, project) {
     const service = schema.find(item => item['@type'] === 'Service' && item.url === canonicalOrigin + path);
     assert.equal(service?.provider?.['@id'], organizationId, path);
     if (type === 'service' || type === 'local' || type === 'industry') assert.equal(pageTitle, `${service.name} | Corebit Studio`, path);
+    if (type === 'commercial' && path.endsWith('/booking-system-development')) {
+      const guide = html.match(/<section aria-labelledby="booking-industry-guides-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      assert.ok(guide, 'Missing booking industry guide links: ' + path);
+      const guideLinks = tags(guide, 'a').map(link => link.href);
+      assert.deepEqual(guideLinks, ['budva_restoran', 'podgorica_sto', 'budva_rent_a_car'].map(id => localePathsFor(id)(locale)), path);
+    }
     if (type === 'commercial' && path.endsWith('/website-development')) {
       const links = tags(html, 'a').map(link => link.href);
       for (const id of localIds) assert.ok(links.includes('/' + locale + '/' + id), 'Missing location link: ' + path);
