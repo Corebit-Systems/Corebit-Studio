@@ -2,6 +2,8 @@ import type { Locale } from './getDictionary';
 
 const labels = {
   "en": {
+    "phoneCalls": "Calls (Montenegro)",
+    "whatsAppNumber": "WhatsApp (Bulgarian number)",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "language": "Change language",
@@ -28,6 +30,8 @@ const labels = {
     "coldBrew": "Cold Brew"
   },
   "ru": {
+    "phoneCalls": "Звонки (Черногория)",
+    "whatsAppNumber": "WhatsApp (болгарский номер)",
     "menuOpen": "Открыть меню",
     "menuClose": "Закрыть меню",
     "language": "Изменить язык",
@@ -54,6 +58,8 @@ const labels = {
     "coldBrew": "Колд-брю"
   },
   "cnr": {
+    "phoneCalls": "Pozivi (Crna Gora)",
+    "whatsAppNumber": "WhatsApp (bugarski broj)",
     "menuOpen": "Otvori meni",
     "menuClose": "Zatvori meni",
     "language": "Promijeni jezik",
@@ -80,6 +86,8 @@ const labels = {
     "coldBrew": "Hladno kuvana kafa"
   },
   "srb": {
+    "phoneCalls": "Pozivi (Crna Gora)",
+    "whatsAppNumber": "WhatsApp (bugarski broj)",
     "menuOpen": "Otvori meni",
     "menuClose": "Zatvori meni",
     "language": "Promeni jezik",
@@ -106,6 +114,8 @@ const labels = {
     "coldBrew": "Hladno kuvana kafa"
   },
   "sq": {
+    "phoneCalls": "Telefonata (Mali i Zi)",
+    "whatsAppNumber": "WhatsApp (numër bullgar)",
     "menuOpen": "Hap menunë",
     "menuClose": "Mbyll menunë",
     "language": "Ndrysho gjuhën",
