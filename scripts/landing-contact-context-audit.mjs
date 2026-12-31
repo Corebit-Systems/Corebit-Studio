@@ -6,7 +6,7 @@ const map = JSON.parse(await readFile(new URL('../i18n/slug-map.json', import.me
 const locales = ['en','ru','cnr','srb','sq'];
 const commercialIds = ['website-development', 'web-app-development', 'ai-integration', 'data-automation', 'website-redesign', 'booking-system-development'];
 const invalidIds = ['not-an-existing-service', 'https://example.invalid/secret', 'booking-system-development&private=not-a-source'];
-const ids = ['podgorica_restoran','tivat_hoteli','budva_rent_a_car','kotor_sto','herceg_novi_transferi'];
+const ids = ['podgorica_restoran','tivat_hoteli','budva_rent_a_car','kotor_sto','herceg_novi_transferi','montenegro_restoran','budva_restoran','podgorica_sto','tivat','belgrade'];
 function getContactLinks(html){
   assert.ok(html.includes('id="contact"'), 'Missing contact section');
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
@@ -16,7 +16,13 @@ for(const locale of locales){
   for (const id of ids){
     const path = `/${locale}/${map.find(x=>x.id===id).slugs[locale]}`;
     const response=await fetch(origin+path); assert.equal(response.status,200,path);
-    const links=getContactLinks(await response.text());
+    const html=await response.text();
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1];
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(header?.includes('href="#contact"'), 'local header must keep source: ' + path);
+    assert.ok(footer?.includes('href="#contact"'), 'local footer must keep source: ' + path);
+    assert.ok(!footer?.includes('href="/' + locale + '#contact"'), 'generic footer bypass: ' + path);
+    const links=getContactLinks(html);
     assert.ok(links.every(Boolean),path);
     for(const [i,link] of links.entries()) assert.ok(new URL(link).searchParams.get(i?'body':'text').endsWith(canonical+path),path);
   }
@@ -53,6 +59,12 @@ for(const locale of locales){
   const home = await fetch(origin+'/'+locale);
   assert.equal(home.status,200);
   assert.ok(getContactLinks(await home.text()).every(link=>link && !decodeURIComponent(link).includes(canonical+'/'+locale)));
+  for (const path of [`/${locale}/privacy-policy`, `/${locale}/portfolio/polako`]) {
+    const page = await fetch(origin + path);
+    assert.equal(page.status, 200, path);
+    const footer = (await page.text()).match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer?.includes('href="/' + locale + '#contact"'), 'unchanged generic footer: ' + path);
+  }
   console.log('PASS landing contact context',locale);
 }
-console.log('PASS 25 city/industry pages, 30 commercial service pages with four contextual CTAs and target pairs, 20 rejected query cases and 5 unchanged home pages; no form submissions.');
+console.log('PASS 50 city/industry pages with local header/footer and attributed drafts, 30 commercial service pages with four contextual CTAs and target pairs, 20 rejected query cases, 5 unchanged home pages and 10 unchanged policy/portfolio pages; no form submissions.');
