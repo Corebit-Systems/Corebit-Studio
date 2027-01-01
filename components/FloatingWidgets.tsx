@@ -1,7 +1,7 @@
 // File: C:\dev\Corebit-Studio\components\FloatingWidgets.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { ArrowUp, MessageCircle, MessageSquare } from 'lucide-react';
 import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { Locale } from '@/i18n/getDictionary';
@@ -46,6 +46,8 @@ const WIDGET_TEXTS: Record<Locale, {
 export default function FloatingWidgets({ locale }: FloatingWidgetsProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const contactMenuId = useId();
 
   useEffect(() => {
     // Console Easter Egg for developers/geeks
@@ -77,11 +79,33 @@ export default function FloatingWidgets({ locale }: FloatingWidgetsProps) {
     <div data-floating-launcher={menuOpen ? 'open' : 'closed'} className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
       {/* Floating Action Button with hover mini-menu */}
       <div 
-        className="relative flex flex-col items-center"
-        onMouseLeave={() => setMenuOpen(false)}
+        className="relative flex flex-col-reverse items-center"
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || !menuOpen) return;
+          event.preventDefault();
+          setMenuOpen(false);
+          triggerRef.current?.focus();
+        }}
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}
       >
+        {/* Main Menu Button */}
+        <button
+          type="button"
+          ref={triggerRef}
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? contactMenuId : undefined}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all hover:scale-105 active:scale-95 relative group cursor-pointer"
+          aria-label={texts.contactTooltip}
+        >
+          <MessageCircle size={24} className={`transition-transform duration-300 ${menuOpen ? 'rotate-90' : ''}`} />
+          {/* Pulsing Outer Ring */}
+          <span className="absolute inset-0 rounded-full border border-emerald-500/50 animate-ping opacity-75 pointer-events-none" />
+        </button>
         {menuOpen && (
-          <div className="flex flex-col gap-2 mb-2 transition-all duration-300">
+          <div id={contactMenuId} className="flex flex-col gap-2 mb-2 transition-all duration-300">
             {/* WhatsApp Button */}
             <a
               href={waLink}
@@ -96,17 +120,6 @@ export default function FloatingWidgets({ locale }: FloatingWidgetsProps) {
           </div>
         )}
 
-        {/* Main Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          onMouseEnter={() => setMenuOpen(true)}
-          className="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all hover:scale-105 active:scale-95 relative group cursor-pointer"
-          aria-label={texts.contactTooltip}
-        >
-          <MessageCircle size={24} className={`transition-transform duration-300 ${menuOpen ? 'rotate-90' : ''}`} />
-          {/* Pulsing Outer Ring */}
-          <span className="absolute inset-0 rounded-full border border-emerald-500/50 animate-ping opacity-75 pointer-events-none" />
-        </button>
       </div>
 
       {/* Scroll To Top Button with levitation effect */}

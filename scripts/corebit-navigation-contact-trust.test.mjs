@@ -57,3 +57,14 @@ test('collapsed review form cannot receive focus and disclosure restores focus',
   assert.ok(reviews.includes('aria-controls="review-submission"'));
   assert.ok(reviews.includes('(isFormOpen ? reviewCloseRef : reviewTriggerRef).current?.focus()'));
 });
+
+
+test('floating contact disclosure gets keyboard focus in reading order and closes on Escape', async () => {
+  const widget = await read('../components/FloatingWidgets.tsx');
+  assert.ok(widget.indexOf('aria-expanded={menuOpen}') < widget.indexOf('data-whatsapp-source="floating_widget"'));
+  assert.ok(widget.includes('flex-col-reverse'));
+  assert.ok(widget.includes('aria-controls={menuOpen ? contactMenuId : undefined}'));
+  assert.ok(widget.includes("event.key !== 'Escape'"));
+  assert.ok(widget.includes('triggerRef.current?.focus()'));
+  assert.ok(!widget.includes('onMouseEnter={() => setMenuOpen(true)}'));
+});
