@@ -21,3 +21,13 @@ test('navigation and existing contact methods are clearly labelled in every loca
   assert.ok(footer.includes('contactCopy.whatsAppNumber'));
   assert.ok(footer.includes('studioContact.telephone') && footer.includes('studioContact.whatsappUrl'));
 });
+
+test('language disclosure supports Escape, focus-out, and selected language semantics',async()=>{
+  const switcher=await read('../components/LangSwitcher.tsx');
+  assert.ok(switcher.includes("event.key !== 'Escape' || !isOpen"));
+  assert.ok(switcher.includes('triggerRef.current?.focus()'));
+  assert.ok(switcher.includes('!event.currentTarget.contains(event.relatedTarget)'));
+  assert.ok(switcher.includes('aria-controls={isOpen ? menuId : undefined}'));
+  assert.ok(switcher.includes('id={menuId}'));
+  assert.ok(switcher.includes("aria-current={currentLocale === loc.code ? 'true' : undefined}"));
+});
