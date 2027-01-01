@@ -111,7 +111,7 @@ export default function ContactForm({ dict, locale, example, initialPricing, pri
     selectedPlan && `${dict.selected_plan}: ${selectedPlan.title}`,
     selectedPlan?.paymentLabel,
     landingPath && `https://studio.corebitsystems.io${landingPath}`,
-  ].filter(Boolean);
+  ].filter((line): line is string => typeof line === 'string' && Boolean(line));
   const whatsappMessage = [dict.prefilled_msg, ...contactContext].filter(Boolean).join('\n');
   const emailSubject = [dict.email_subject, selectedPlan?.title, projectTitle].filter(Boolean).join(' · ');
   const emailBody = [dict.prefilled_msg, contactContext.join('\r\n')].filter(Boolean).join('\r\n\r\n');
@@ -375,7 +375,7 @@ export default function ContactForm({ dict, locale, example, initialPricing, pri
         </div>
       )}
 
-      {status !== 'success' && status !== 'loading' && <ProjectBrief locale={locale} onComplete={(summary) => {
+      {status !== 'success' && status !== 'loading' && <ProjectBrief locale={locale} contextLines={contactContext} onComplete={(summary) => {
         setMessage(current => mergeContactDraft(current, summary));
         setStatus('idle');
         setDraftFocusRequest(current => current + 1);
