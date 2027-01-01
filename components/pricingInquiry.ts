@@ -2,7 +2,7 @@ export const pricingPlans = ['starter', 'business', 'enterprise'] as const;
 export const paymentOptions = ['full', 'split'] as const;
 export const pricingSelectionEvent = 'corebit:pricing-selection';
 
-type PricingSelection = {
+export type PricingSelection = {
   plan: typeof pricingPlans[number];
   payment: typeof paymentOptions[number];
 };
@@ -26,8 +26,14 @@ export function readPricingSelection(params?: PricingSearchParams): PricingSelec
   return plan && payment ? { plan, payment } : undefined;
 }
 
-type PricingLabels = Record<(typeof pricingTierKeys)[PricingSelection['plan']], { title: string }>
+export type PricingLabels = Record<(typeof pricingTierKeys)[PricingSelection['plan']], { title: string }>
   & { toggle_full: string; toggle_split: string; custom_payment: string };
+
+export function pricingSelectionFromSearch(search: string): PricingSelection | undefined {
+  const params = new URLSearchParams(search);
+  return readPricingSelection({ plan: params.getAll('plan').length === 1 ? params.get('plan')! : undefined,
+    payment: params.getAll('payment').length === 1 ? params.get('payment')! : undefined });
+}
 
 export function describePricingSelection(selection: PricingSelection, labels: PricingLabels): PricingInquiry {
   return {
