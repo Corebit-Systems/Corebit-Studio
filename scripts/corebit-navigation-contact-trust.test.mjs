@@ -31,3 +31,12 @@ test('language disclosure supports Escape, focus-out, and selected language sema
   assert.ok(switcher.includes('id={menuId}'));
   assert.ok(switcher.includes("aria-current={currentLocale === loc.code ? 'true' : undefined}"));
 });
+
+test('mobile navigation closes on Escape and desktop breakpoint, restoring scroll through existing state',async()=>{
+  const header=await read('../components/Header.tsx');
+  assert.ok(header.includes("event.key !== 'Escape' || event.defaultPrevented"));
+  assert.ok(header.includes('menuTriggerRef.current?.focus()'));
+  assert.ok(header.includes("window.matchMedia('(min-width: 768px)')"));
+  assert.ok(header.includes("desktop.removeEventListener('change', closeOnDesktop)"));
+  assert.ok(header.includes('aria-controls={isOpen ? mobileMenuId : undefined}'));
+});
