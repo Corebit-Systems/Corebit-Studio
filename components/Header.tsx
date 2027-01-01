@@ -1,7 +1,7 @@
 // File: C:\dev\Corebit-Studio\components\Header.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -44,6 +44,29 @@ export default function Header({ dict, locale }: HeaderProps) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuId = useId();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      setIsOpen(false);
+      menuTriggerRef.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    desktop.addEventListener('change', closeOnDesktop);
+    closeOnDesktop();
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [isOpen]);
 
   // Блокировка скролла при открытом мобильном меню (Apple UX)
   useEffect(() => {
@@ -136,10 +159,13 @@ export default function Header({ dict, locale }: HeaderProps) {
 
           {/* Мобильный бургер — минимум 48x48px для пальца */}
           <button
+            ref={menuTriggerRef}
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden relative w-12 h-12 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl"
             aria-label={isOpen ? interfaceCopy(locale).menuClose : interfaceCopy(locale).menuOpen}
             aria-expanded={isOpen}
+            aria-controls={isOpen ? mobileMenuId : undefined}
           >
             <div className="relative w-6 h-4 flex flex-col justify-between">
               <motion.span
@@ -167,6 +193,7 @@ export default function Header({ dict, locale }: HeaderProps) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id={mobileMenuId}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { delay: 0.2, duration: 0.3 } }}
