@@ -9,7 +9,7 @@ import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { studioContact } from '@/content/studioContact';
 import ProjectBrief from './ProjectBrief';
 import { trackLeadEvent } from './leadAnalytics';
-import { describePricingSelection, pricingSelectionFromSearch, pricingSelectionEvent, type PricingInquiry, type PricingLabels } from './pricingInquiry';
+import { describePricingSelection, pricingSelectionFromSearch, pricingSelectionEvent, readPricingSelection, type PricingInquiry, type PricingLabels } from './pricingInquiry';
 import { contactDraftEvent, contactMessageLimit, mergeContactDraft, takeContactDraft } from './contactDraft';
 import { contactEmailMaxLength, contactFields, contactMessageMinLength, contactNameMaxLength, contactNamePattern, hasContactMarkup, type ContactField } from './contactFields';
 import { projectReferences, projectReferenceQuery, type ProjectReferenceId } from './projectReference';
@@ -72,12 +72,21 @@ function isContactFieldValid(field: ContactField, input: HTMLInputElement | HTML
   }
 }
 
+function persistPricingQuery(inquiry: PricingInquiry) {
+  const selection = readPricingSelection(inquiry);
+  if (!selection) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('plan', selection.plan);
+  url.searchParams.set('payment', selection.payment);
+  window.history.replaceState(window.history.state, '', url);
+}
+
 function clearPricingQuery() {
   const url = new URL(window.location.href);
   if (!url.searchParams.has('plan') && !url.searchParams.has('payment')) return;
   url.searchParams.delete('plan');
   url.searchParams.delete('payment');
-  window.history.replaceState(null, '', url);
+  window.history.replaceState(window.history.state, '', url);
 }
 
 export default function ContactForm({ dict, locale, example, initialPricing, pricingLabels, landingPath }: ContactFormProps) {
@@ -128,8 +137,9 @@ export default function ContactForm({ dict, locale, example, initialPricing, pri
 
   useEffect(() => {
     const handleSelection = (event: Event) => {
-      setSelectedPlan((event as CustomEvent<PricingInquiry>).detail);
-      clearPricingQuery();
+      const inquiry = (event as CustomEvent<PricingInquiry>).detail;
+      setSelectedPlan(inquiry);
+      persistPricingQuery(inquiry);
       setStatus((current) => current === 'success' ? 'idle' : current);
     };
     window.addEventListener(pricingSelectionEvent, handleSelection);
