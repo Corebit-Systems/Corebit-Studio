@@ -96,6 +96,10 @@ try {
         await page.$eval(cardSelector('enterprise')+" [data-pricing-quote]",e=>e.click());
         await page.waitForFunction(note=>document.querySelector('#contact')?.innerText.includes(note),{},dict.pricing.custom_payment);
         assert.ok((await page.$eval('#contact',e=>e.innerText)).includes(dict.pricing.tier3.title));
+        // Normal click updates the shareable address without navigating away.
+        assert.match(page.url(), /plan=enterprise&payment=full/);
+        await page.reload({waitUntil:'networkidle0'});
+        await page.waitForFunction(title=>document.querySelector('#contact')?.innerText.includes(title),{},dict.pricing.tier3.title);
         // Portable direct quote keeps the selected plan without activating a real submission.
         const quote = await page.$eval(cardSelector('business')+' [data-pricing-quote]', el=>el.href);
         assert.match(quote,/plan=business&payment=full/);
