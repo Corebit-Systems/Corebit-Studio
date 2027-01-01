@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Star, MessageSquare, ShieldCheck, Loader2 } from 'lucide-react';
 
@@ -35,6 +35,20 @@ interface ReviewsAccordionProps {
 export default function ReviewsAccordion({ dict }: ReviewsAccordionProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const reviewTriggerRef = useRef<HTMLButtonElement>(null);
+  const reviewCloseRef = useRef<HTMLButtonElement>(null);
+  const pendingReviewFocus = useRef(false);
+
+  const toggleForm = (open: boolean) => {
+    pendingReviewFocus.current = true;
+    setIsFormOpen(open);
+  };
+
+  useEffect(() => {
+    if (!pendingReviewFocus.current) return;
+    pendingReviewFocus.current = false;
+    (isFormOpen ? reviewCloseRef : reviewTriggerRef).current?.focus();
+  }, [isFormOpen]);
   
   // Feedback Form State
   const [name, setName] = useState('');
@@ -160,7 +174,11 @@ export default function ReviewsAccordion({ dict }: ReviewsAccordionProps) {
       <div className="flex flex-col items-center mt-4">
         {!isFormOpen && status !== 'success' && (
           <button
-            onClick={() => setIsFormOpen(true)}
+            type="button"
+            ref={reviewTriggerRef}
+            aria-expanded={false}
+            aria-controls="review-submission"
+            onClick={() => toggleForm(true)}
             className="px-6 py-3 min-h-[48px] rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 text-white font-medium transition-all text-sm flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 active:scale-95"
           >
             {dict.leave_btn}
@@ -177,6 +195,8 @@ export default function ReviewsAccordion({ dict }: ReviewsAccordionProps) {
 
         {/* Collapsible Submission Form */}
         <div
+          id="review-submission"
+          inert={!isFormOpen || status === 'success'}
           className={`w-full max-w-2xl grid transition-all duration-500 ease-in-out ${
             isFormOpen && status !== 'success' ? 'grid-rows-[1fr] mt-6' : 'grid-rows-[0fr]'
           }`}
@@ -194,7 +214,8 @@ export default function ReviewsAccordion({ dict }: ReviewsAccordionProps) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setIsFormOpen(false)}
+                  ref={reviewCloseRef}
+                  onClick={() => toggleForm(false)}
                   className="text-xs text-neutral-400 hover:text-white transition-colors p-3 -m-3 min-h-[48px] inline-flex items-center"
                 >
                   {dict.close_btn}

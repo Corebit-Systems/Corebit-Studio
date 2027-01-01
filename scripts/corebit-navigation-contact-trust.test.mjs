@@ -50,3 +50,10 @@ test('mobile menu reserves real consent banner space without changing consent ch
   assert.ok(banner.includes('max-h-[50dvh] md:max-h-none'));
   assert.ok(banner.includes('onClick={handleReject}') && banner.includes('onClick={handleAccept}'));
 });
+
+test('collapsed review form cannot receive focus and disclosure restores focus', async () => {
+  const reviews = await read('../components/ReviewsAccordion.tsx');
+  assert.ok(reviews.includes("inert={!isFormOpen || status === 'success'}"));
+  assert.ok(reviews.includes('aria-controls="review-submission"'));
+  assert.ok(reviews.includes('(isFormOpen ? reviewCloseRef : reviewTriggerRef).current?.focus()'));
+});
