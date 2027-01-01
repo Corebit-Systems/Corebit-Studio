@@ -40,3 +40,13 @@ test('mobile navigation closes on Escape and desktop breakpoint, restoring scrol
   assert.ok(header.includes("desktop.removeEventListener('change', closeOnDesktop)"));
   assert.ok(header.includes('aria-controls={isOpen ? mobileMenuId : undefined}'));
 });
+
+test('mobile menu reserves real consent banner space without changing consent choices', async () => {
+  const header = await read('../components/Header.tsx');
+  const banner = await read('../components/CookieBanner.tsx');
+  assert.ok(header.includes('h-[calc(100dvh-var(--cookie-banner-clearance,0px))]'));
+  assert.ok(banner.includes('new ResizeObserver(update)'));
+  assert.ok(banner.includes("root.style.removeProperty('--cookie-banner-clearance')"));
+  assert.ok(banner.includes('max-h-[50dvh] md:max-h-none'));
+  assert.ok(banner.includes('onClick={handleReject}') && banner.includes('onClick={handleAccept}'));
+});

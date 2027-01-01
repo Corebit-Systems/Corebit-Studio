@@ -197,7 +197,7 @@ export default function Header({ dict, locale }: HeaderProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { delay: 0.2, duration: 0.3 } }}
-            className="fixed top-0 left-0 w-full h-[100dvh] bg-[#050506]/97 backdrop-blur-3xl z-[55] flex flex-col px-6 pt-28 pb-8 overflow-y-auto overflow-x-hidden"
+            className="fixed top-0 left-0 w-full h-[calc(100dvh-var(--cookie-banner-clearance,0px))] bg-[#050506]/97 backdrop-blur-3xl z-[55] flex flex-col px-6 pt-28 pb-8 overflow-y-auto overflow-x-hidden"
           >
             <motion.nav
               variants={containerVars}
