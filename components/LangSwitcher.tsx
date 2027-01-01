@@ -3,7 +3,7 @@ import { interfaceCopy } from '@/i18n/interfaceCopy';
 
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import type { Locale } from '@/i18n/getDictionary';
 import { searchLanguageTags, searchLocales } from '@/i18n/searchUrls';
 
@@ -66,6 +66,8 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -93,6 +95,7 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
     const target = alternate?.href ? new URL(alternate.href).pathname : segments.join('/');
     const { search, hash } = window.location;
     if (newLocale !== currentLocale) router.push(`${target}${search}${hash}`);
+    else triggerRef.current?.focus();
     setIsOpen(false);
   };
 
@@ -101,20 +104,33 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
   const ActiveFlag = activeLoc.flag;
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative" ref={dropdownRef}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !isOpen) return;
+        event.preventDefault();
+        event.stopPropagation();
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
+    >
       <button 
         type="button"
+        ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2.5 min-h-[48px] px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-sm font-semibold backdrop-blur-md"
         aria-label={interfaceCopy(currentLocale).language}
         aria-expanded={isOpen}
+        aria-controls={isOpen ? menuId : undefined}
       >
         <ActiveFlag />
         <span className="uppercase text-neutral-200 leading-none">{activeLoc.display}</span>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2.5 w-44 flex flex-col bg-[#0a0a0a]/65 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.55)] z-50 transition-all animate-in fade-in slide-in-from-top-2 duration-200">
+        <div id={menuId} className="absolute right-0 mt-2.5 w-44 flex flex-col bg-[#0a0a0a]/65 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.55)] z-50 transition-all animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-1.5 flex flex-col gap-0.5">
             {locales.map((loc) => {
               const Flag = loc.flag;
@@ -122,6 +138,8 @@ export default function LangSwitcher({ currentLocale }: { currentLocale: string 
                 <button
                   type="button"
                   key={loc.code}
+                  aria-current={currentLocale === loc.code ? 'true' : undefined}
+                  lang={searchLanguageTags[loc.code]}
                   onClick={() => switchLang(loc.code)}
                   className={`flex items-center gap-2.5 w-full min-h-[48px] px-4 py-3 rounded-xl text-sm transition-all text-left ${
                     currentLocale === loc.code 
