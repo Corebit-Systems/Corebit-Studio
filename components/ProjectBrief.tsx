@@ -17,7 +17,7 @@ function safeSite(value: string) {
   } catch { return null; }
 }
 
-export default function ProjectBrief({ locale, onComplete }: { locale: string; onComplete: (summary: string) => void }) {
+export default function ProjectBrief({ locale, contextLines, onComplete }: { locale: string; contextLines: string[]; onComplete: (summary: string) => void }) {
   const t = getStudioBrief(locale);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
@@ -35,6 +35,9 @@ export default function ProjectBrief({ locale, onComplete }: { locale: string; o
     `${t.sectionLabels[2]}: ${languages.join(', ')}`, safeSite(site) ? `${t.sectionLabels[3]}: ${safeSite(site)}` : '',
     notes.trim() ? `${t.sectionLabels[4]}: ${notes.trim().replace(/[<>]/g, '')}` : ''
   ].filter(Boolean).join('\n').slice(0, contactMessageLimit);
+  // Keep the contact form's already validated context in the WhatsApp brief.
+  // The email/form path carries this context separately, so its message stays unchanged.
+  const shareSummary = [summary, contextLines.join('\n')].filter(Boolean).join('\n\n');
   const changeStep = (next: number) => { setStep(next); requestAnimationFrame(() => panelRef.current?.focus()); };
   function toggle(value: string, current: string[], update: (values: string[]) => void) {
     update(current.includes(value) ? current.filter(x => x !== value) : [...current, value]);
@@ -81,11 +84,11 @@ export default function ProjectBrief({ locale, onComplete }: { locale: string; o
           {step === 4 && (
             <div className="space-y-3 text-sm text-neutral-300">
               <p>{t.review}</p>
-              <p className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-white/10 bg-black/20 p-3 text-xs leading-relaxed" data-brief-summary>{summary}</p>
+              <p className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-white/10 bg-black/20 p-3 text-xs leading-relaxed" data-brief-summary>{shareSummary}</p>
               <button type="button" onClick={() => { onComplete(summary); setOpen(false); }} className={primaryClass+' w-full'} data-brief-complete>{t.form}</button>
               <p className="text-xs">{t.whatsappNotice}</p>
               <label className="flex items-start gap-2 text-xs leading-relaxed"><input type="checkbox" checked={shareConsent} onChange={e=>setShareConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-emerald-400" data-brief-consent /><span>{t.consent} <a href={`/${locale}/privacy-policy`} target="_blank" rel="noopener noreferrer" className="underline text-emerald-300">{t.privacy}</a>.</span></label>
-              {shareConsent ? <a data-brief-whatsapp href={`${studioContact.whatsappUrl}?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer" data-whatsapp-source="contact_form" className={primaryClass+' w-full'}>{t.whatsapp}</a> : <button disabled type="button" className={controlClass+' w-full'}>{t.whatsapp}</button>}
+              {shareConsent ? <a data-brief-whatsapp href={`${studioContact.whatsappUrl}?text=${encodeURIComponent(shareSummary)}`} target="_blank" rel="noopener noreferrer" data-whatsapp-source="contact_form" className={primaryClass+' w-full'}>{t.whatsapp}</a> : <button disabled type="button" className={controlClass+' w-full'}>{t.whatsapp}</button>}
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
