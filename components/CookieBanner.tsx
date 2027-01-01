@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { getStudioBrief } from '@/content/studioBrief';
@@ -20,6 +20,26 @@ interface CookieBannerProps {
 export default function CookieBanner({ dict, locale }: CookieBannerProps) {
   const [showBanner, setShowBanner] = useState(false);
   const labels = getStudioBrief(locale);
+
+  // Reserve exactly the space occupied by the banner in the mobile menu.
+  // Keep it reserved until the exit animation actually removes the banner.
+  const bannerObserver = useRef<ResizeObserver | null>(null);
+  const measureBanner = useCallback((node: HTMLDivElement | null) => {
+    const root = document.documentElement;
+    bannerObserver.current?.disconnect();
+    bannerObserver.current = null;
+    if (!node) {
+      root.style.removeProperty('--cookie-banner-clearance');
+      return;
+    }
+    const update = () => {
+      const bottom = Number.parseFloat(getComputedStyle(node).bottom) || 0;
+      root.style.setProperty('--cookie-banner-clearance', `${Math.ceil(node.offsetHeight + bottom)}px`);
+    };
+    update();
+    bannerObserver.current = new ResizeObserver(update);
+    bannerObserver.current.observe(node);
+  }, []);
 
   useEffect(() => {
     const consentAccepted = localStorage.getItem('cookie_consent_accepted');
@@ -57,11 +77,13 @@ export default function CookieBanner({ dict, locale }: CookieBannerProps) {
     <AnimatePresence>
       {showBanner && (
         <motion.div
+          ref={measureBanner}
+          data-cookie-banner
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 50, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 left-4 right-4 md:left-auto md:right-6 lg:right-8 md:max-w-[480px] z-50 p-5 sm:p-6 rounded-2xl border border-white/10 bg-[#050506]/70 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col gap-4 pointer-events-auto overflow-hidden"
+          className="fixed bottom-6 left-4 right-4 md:left-auto md:right-6 lg:right-8 md:max-w-[480px] z-[51] md:z-50 max-h-[50dvh] md:max-h-none p-5 sm:p-6 rounded-2xl border border-white/10 bg-[#050506]/70 backdrop-blur-3xl shadow-[0_8px_32px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col gap-4 pointer-events-auto overflow-y-auto overflow-x-hidden md:overflow-hidden"
         >
           {/* Subtle glow effect behind */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 blur-[50px] rounded-full pointer-events-none" />
