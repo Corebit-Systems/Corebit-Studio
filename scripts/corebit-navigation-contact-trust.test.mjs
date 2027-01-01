@@ -80,3 +80,11 @@ test('portable pricing quote links carry only explicit validated selection and l
   assert.ok(inquiry.includes("params.getAll('plan').length === 1"));
   assert.ok(local.includes('pricingLabels={dict.pricing}'));
 });
+
+
+test('header recovery links use the localized homepage for unknown routes', async () => {
+  const header = await read('../components/Header.tsx');
+  assert.ok(header.includes('slugMap.some(entry => pathname === `/${language}/${entry.slugs[language]}`)'));
+  assert.ok(header.includes("const sectionBase = pathname === homeHref || isLocalLanding ? '' : homeHref"));
+  assert.ok(header.includes('commercialContactHref(locale, pathname) ?? `${sectionBase}#contact`'));
+});

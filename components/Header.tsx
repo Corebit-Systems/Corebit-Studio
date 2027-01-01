@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { commercialContactHref } from '@/i18n/commercialServices';
+import slugMap from '@/i18n/slug-map.json';
+import { searchLocales } from '@/i18n/searchUrls';
 import LangSwitcher from './LangSwitcher';
 
 // ФИКС: Строгая типизация — убран [key: string]: any
@@ -37,7 +39,10 @@ export default function Header({ dict, locale }: HeaderProps) {
   const pathname = usePathname();
   const isPolicyPage = pathname.includes('/privacy-policy') || pathname.includes('/cookie-policy') || pathname.includes('/terms-of-service');
   const homeHref = `/${locale}`;
-  const sectionBase = isPolicyPage || (pathname.startsWith(`${homeHref}/portfolio/`) || pathname.startsWith(`${homeHref}/services/`)) ? homeHref : '';
+  // Only the homepage and registered city/industry landing pages have these sections.
+  const language = searchLocales.find(candidate => candidate === locale);
+  const isLocalLanding = language !== undefined && slugMap.some(entry => pathname === `/${language}/${entry.slugs[language]}`);
+  const sectionBase = pathname === homeHref || isLocalLanding ? '' : homeHref;
   const contactHref = isPolicyPage ? homeHref : commercialContactHref(locale, pathname) ?? `${sectionBase}#contact`;
   const backLabel = dict.policies?.back_btn || 'Back to Home';
   const contactLabel = pathname === homeHref ? dict.hero.discussion_cta : dict.hero.cta;
