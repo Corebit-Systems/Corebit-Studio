@@ -290,7 +290,9 @@ export default async function HomePage({
       <FAQSection dict={dict.faq} />
 
       {/* 10. Pricing & TechStackWidget */}
-      <PricingSection dict={dict.pricing} locale={locale} initialPayment={pricingSelection?.payment} />
+      <PricingSection dict={dict.pricing} locale={locale} initialPayment={pricingSelection?.payment}
+        quoteExample={isProjectReference(example) ? example : undefined}
+        quoteLandingService={commercialLandingPath(locale, query?.landingService) && typeof query?.landingService === 'string' ? query.landingService : undefined} />
 
       <TechStackWidget locale={locale} />
 
