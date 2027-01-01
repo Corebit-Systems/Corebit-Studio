@@ -93,9 +93,14 @@ try {
         await page.goto(origin+a,{waitUntil:'networkidle0'});
         await page.waitForSelector('#contact');
         assert.ok((await page.$eval('#contact',e=>e.innerText)).includes(dict.pricing.toggle_full));
-        await page.$eval(cardSelector('enterprise')+" a[href='#contact']",e=>e.click());
+        await page.$eval(cardSelector('enterprise')+" [data-pricing-quote]",e=>e.click());
         await page.waitForFunction(note=>document.querySelector('#contact')?.innerText.includes(note),{},dict.pricing.custom_payment);
         assert.ok((await page.$eval('#contact',e=>e.innerText)).includes(dict.pricing.tier3.title));
+        // Portable direct quote keeps the selected plan without activating a real submission.
+        const quote = await page.$eval(cardSelector('business')+' [data-pricing-quote]', el=>el.href);
+        assert.match(quote,/plan=business&payment=full/);
+        await page.goto(quote,{waitUntil:'networkidle0'});
+        await page.waitForFunction(title=>document.querySelector('#contact')?.innerText.includes(title),{},dict.pricing.tier2.title);
         // Calculator allows no missed bookings and does not claim actual ROI.
         await page.$eval('#roi-lost-clients',el=>{el.focus();});
         await page.keyboard.press('Home');

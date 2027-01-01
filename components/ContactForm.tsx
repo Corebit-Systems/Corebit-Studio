@@ -9,7 +9,7 @@ import { interfaceCopy } from '@/i18n/interfaceCopy';
 import { studioContact } from '@/content/studioContact';
 import ProjectBrief from './ProjectBrief';
 import { trackLeadEvent } from './leadAnalytics';
-import { pricingSelectionEvent, type PricingInquiry } from './pricingInquiry';
+import { describePricingSelection, pricingSelectionFromSearch, pricingSelectionEvent, type PricingInquiry, type PricingLabels } from './pricingInquiry';
 import { contactDraftEvent, contactMessageLimit, mergeContactDraft, takeContactDraft } from './contactDraft';
 import { contactEmailMaxLength, contactFields, contactMessageMinLength, contactNameMaxLength, contactNamePattern, hasContactMarkup, type ContactField } from './contactFields';
 import { projectReferences, projectReferenceQuery, type ProjectReferenceId } from './projectReference';
@@ -53,6 +53,7 @@ interface ContactFormProps {
   locale: string;
   example?: ProjectReferenceId;
   initialPricing?: PricingInquiry;
+  pricingLabels?: PricingLabels;
   landingPath?: string;
 }
 
@@ -79,7 +80,7 @@ function clearPricingQuery() {
   window.history.replaceState(null, '', url);
 }
 
-export default function ContactForm({ dict, locale, example, initialPricing, landingPath }: ContactFormProps) {
+export default function ContactForm({ dict, locale, example, initialPricing, pricingLabels, landingPath }: ContactFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorType, setErrorType] = useState<'rate' | 'general' | null>(null);
   const [invalidFields, setInvalidFields] = useState<ContactField[]>([]);
@@ -115,6 +116,15 @@ export default function ContactForm({ dict, locale, example, initialPricing, lan
       window.history.replaceState(null, '', url);
     }
   };
+
+  useEffect(() => {
+    // Static commercial pages have no request searchParams; read only the validated
+    // plan/payment pair on hydration for a copied quote link or new tab.
+    if (!initialPricing && pricingLabels) {
+      const selection = pricingSelectionFromSearch(window.location.search);
+      if (selection) setSelectedPlan(describePricingSelection(selection, pricingLabels));
+    }
+  }, [initialPricing, pricingLabels]);
 
   useEffect(() => {
     const handleSelection = (event: Event) => {

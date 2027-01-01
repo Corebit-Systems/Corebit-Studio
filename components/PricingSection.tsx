@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { describePricingSelection, pricingPlans, pricingSelectionEvent, pricingTierKeys, type PricingInquiry } from './pricingInquiry';
+import { describePricingSelection, pricingPlans, pricingSelectionEvent, pricingTierKeys, pricingSelectionFromSearch, type PricingInquiry } from './pricingInquiry';
 import { projectReferences, type ProjectReferenceId } from './projectReference';
 import effects from './SectionEffects.module.css';
 
@@ -47,6 +47,8 @@ interface PricingSectionProps {
   dict: PricingDict;
   locale: string;
   initialPayment?: PricingInquiry['payment'];
+  quoteExample?: ProjectReferenceId;
+  quoteLandingService?: string;
 }
 
 const relatedProjects = {
@@ -70,8 +72,14 @@ const approximateRsd: Partial<Record<number, string>> = {
 
 const focusOutline = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400';
 
-export default function PricingSection({ dict, locale, initialPayment }: PricingSectionProps) {
+export default function PricingSection({ dict, locale, initialPayment, quoteExample, quoteLandingService }: PricingSectionProps) {
   const [isFullPayment, setIsFullPayment] = useState(initialPayment === 'full');
+  useEffect(() => {
+    if (!initialPayment) {
+      const selection = pricingSelectionFromSearch(window.location.search);
+      if (selection) setIsFullPayment(selection.payment === 'full');
+    }
+  }, [initialPayment]);
   const euro = new Intl.NumberFormat(locale === 'cnr' ? 'sr-Latn-ME' : locale === 'srb' ? 'sr-Latn-RS' : locale, {
     style: 'currency',
     currency: 'EUR',
@@ -91,12 +99,22 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
 
   const payment = isFullPayment ? 'full' : 'split';
 
+  function quoteHref(plan: PricingInquiry['plan']) {
+    const params = new URLSearchParams({ plan, payment });
+    if (quoteExample) params.set('example', quoteExample);
+    if (quoteLandingService) params.set('landingService', quoteLandingService);
+    return '?' + params.toString() + '#contact';
+  }
+
   function selectPlan(event: React.MouseEvent<HTMLAnchorElement>, plan: PricingInquiry['plan']) {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
 
+    event.preventDefault();
     window.dispatchEvent(new CustomEvent<PricingInquiry>(pricingSelectionEvent, {
       detail: describePricingSelection({ plan, payment }, dict),
     }));
+    if (window.location.hash !== '#contact') window.location.hash = '#contact';
+    else document.getElementById('contact')?.scrollIntoView();
   }
 
   return (
@@ -198,7 +216,8 @@ export default function PricingSection({ dict, locale, initialPayment }: Pricing
 
               <div className="mt-auto flex flex-col gap-2">
                 <a
-                  href="#contact"
+                  href={quoteHref(plan)}
+                  data-pricing-quote
                   onClick={(event) => selectPlan(event, plan)}
                   className={`flex min-h-[52px] items-center justify-center rounded-2xl px-3 py-3 text-center text-sm font-bold transition-colors ${planButtons[plan]} ${focusOutline}`}
                 >

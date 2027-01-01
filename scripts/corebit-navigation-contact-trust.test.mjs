@@ -68,3 +68,15 @@ test('floating contact disclosure gets keyboard focus in reading order and close
   assert.ok(widget.includes('triggerRef.current?.focus()'));
   assert.ok(!widget.includes('onMouseEnter={() => setMenuOpen(true)}'));
 });
+
+test('portable pricing quote links carry only explicit validated selection and local contact restores it', async () => {
+  const pricing = await read('../components/PricingSection.tsx');
+  const contact = await read('../components/ContactForm.tsx');
+  const inquiry = await read('../components/pricingInquiry.ts');
+  const local = await read('../app/[locale]/[...slug]/page.tsx');
+  assert.ok(pricing.includes('new URLSearchParams({ plan, payment })'));
+  assert.ok(pricing.includes('href={quoteHref(plan)}'));
+  assert.ok(contact.includes('pricingSelectionFromSearch(window.location.search)'));
+  assert.ok(inquiry.includes("params.getAll('plan').length === 1"));
+  assert.ok(local.includes('pricingLabels={dict.pricing}'));
+});
