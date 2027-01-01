@@ -572,7 +572,7 @@ export default async function CatchAllSEOPage({
       <TechEcosystem dict={dict.ecosystem} />
       <ReviewsAccordion dict={(dict as any).reviews} />
       <FAQSection dict={dict.faq} />
-      <ContactForm dict={dict.contact_form} locale={locale} landingPath={`/${locale}/${slugStr}`} />
+      <ContactForm dict={dict.contact_form} locale={locale} pricingLabels={dict.pricing} landingPath={`/${locale}/${slugStr}`} />
     </div>
   );
 }
